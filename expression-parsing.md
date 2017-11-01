@@ -5,19 +5,19 @@ Writing an expression grammar is a tedious task. A recursive descent parser is h
 
 An expression operation is noted using the [Operation(token, arity, associativity, precedence)] attribute where
 
-token is the int value of a token
-arity is the arity of the expression :
- - 1 for an unary operation
- - 2 for a binary operation
-associativity is an Associativity enum member
- - Associativity.Right for right associativity
- -  Associativity.Left for left associativity
-precedence is an int stating the precedence level : the higher the int is the higher the precedence is.
+ * ```token``` is the int value of a token
+ * ```arity``` is the arity of the expression :
+   - 1 for an unary operation
+   - 2 for a binary operation
+ * ```associativity``` is an Associativity enum member
+   - ```Associativity.Right``` for right associativity
+   -  ```Associativity.Left``` for left associativity
+ * ```precedence``` is an int stating the precedence level : the higher the int is the higher the precedence is.
 Each attribute is associated to a method that will act as the syntax tree visitor for the matching operation.
 
 for example here is a basic example for a numeric expression parser :
 
-``` 
+```c# 
 public class SimpleExpressionParser
     {
     
@@ -59,8 +59,44 @@ public class SimpleExpressionParser
             return -value;
         }
 ``` 
+The expression parser generator need to identify a production rule for operands (int bool or string scalar values for example). the [Operand] attribute must indicate the Production rule producing basic operands 
+
+```c# 
+    [Operand]
+    [Production("operand : INT")]
+    public int operand(Token<ExpressionToken> value)
+    {
+        return value.IntValue;
+    }
+```
+
+
 ## under the hood
-operations generate basic production rules.
-LL grammar only manage right associative operator
+
+### expression production rules
+Under the hood, for each precedence level CSLY generates dedicated production rules. Let say we have 2 precedence level P1 (operator "+") and P2(operator "*") with P2 > P1 then CSLY generates the following rules :
+
+```yacc 
+> > ** P1 ***
+> > P1 : P2 "+" P1
+> > P1 : P2
+
+> > ** P2 **
+> > P2 : operand "*" operand
+> > P2: operand
+
+```
+
+This scheme can be reproduced with as many precedence level as needed.
+
+:warning: LL grammars can only produce right associative operator as LL grammar can not be left recursive.
+nevertheless CSLY can handle left associativity as explained below
 
 ### about left associativity
+As stated above LL grammar (the ones handled by CSLY) cannot managed left associative operator. Hence for a naive expression parser 1 - 2 - 3  will be understood as 1 - (2 - 3) = 0 and not (1 - 2) - 3 = -4 as expected.
+
+To cope with this CSLY acts like this : 
+ 1. produce a syntaxic tree (right associative)
+ 2. if needed (i.e. a left associative operation is found in the syntaxic tree) : reanrage the tree to produce a left associative tree.
+
+the rearangement process is quite simple.
