@@ -3,7 +3,7 @@
 CSLY comes with  two kinds of lexer :
  * a regex based lexer inpired by this  [post](https://blogs.msdn.microsoft.com/drew/2009/12/31/a-simple-lexer-in-c-that-uses-regular-expressions/) 
 So it's not a very efficient lexer. Indeed this lexer is slow and is the bottleneck of the whole lexer/parser.  
- * from version 2.0.0, a "generic" lexer that restrict the lexer possibilities but offers way better performance. 
+ * **from version 2.0.0**, a "generic" lexer that restrict the lexer possibilities but offers way better performance. 
 
 
 ### General configuration ###
