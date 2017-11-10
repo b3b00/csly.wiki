@@ -1,1 +1,138 @@
-.
+.## Parser ##
+
+### Parser typing ###
+
+A parser is  of type Parser<TIn,TOut> where :
+* TIn is the enum token type as seen before 
+* TOut is the type of object produced bye the parser. Classicaly it will be an Asbtract Syntax Tree (AST) or it may be an int for an expression parser.
+
+
+
+### Grammar definition ###
+
+The grammar defining the parser is defined using C# attribute ```[Production("some grammar rule")]``` mapped to methods ( in the same class used for the lexer)
+
+The rules follow the classical BNF notation.
+A terminal notation must exactly matches (case sensitive) an enum value.
+Once the wytaxic tree build, the methods of each rule will be used as a syntaxic tree visitor.
+Each methods takes as many parameters as rule clauses. Each parameter can be typed according to the return value of the clause :
+- for a terminal : the ```Token<T>``` corresponding to the token
+- for a non terminal : the result of the evaluation of the non terminal, i.e the value returned by the matching static method. As the parser output is typed (TOut as seen before) , the result of an evaluation for a non terminal is necessarily of type TOut.
+
+  
+### partial example for a mathematical expression evaluator ###
+
+a mathematical parser calculate a mathematical expression. It takes a string as input and return a numeric value. So each method of the parser will return a numeric value (an int for simplicity concern)
+
+
+```c#
+
+
+         [Production("primary: INT")]
+        public int Primary(Token<ExpressionToken> intToken)
+        {
+            return intToken.IntValue;
+        }
+
+        [Production("primary: LPAREN expression RPAREN")]
+        public int Group(object discaredLParen, int groupValue ,object discardedRParen)
+        {
+            return groupValue;
+        }
+
+
+
+        [Production("expression : term PLUS expression")]
+        [Production("expression : term MINUS expression")]
+
+        public int Expression(int left, Token<ExpressionToken> operatorToken, int  right)
+        {
+            object result = 0;
+            
+
+            switch (operatorToken.TokenID)
+            {
+                case ExpressionToken.PLUS:
+                    {
+                        result = left + right;
+                        break;
+                    }
+                case ExpressionToken.MINUS:
+                    {
+                        result = left - right;
+                        break;
+                    }
+                default:
+                    {
+                        break;
+                    }
+            }
+            return result;
+        }
+
+       
+
+``` 
+## Building a parser and using it ##
+
+as we 've seen above a parser is declared on a single class with static methods that address :
+
+- lexer configuration (with the ```[LexerConfiguration]``` attribute )
+
+- grammar rules (with the ```[Production("")]``` attribute )
+
+Once the class with all its methods has been written, it can be used to build the effective parser instance calling ParserBuilder.BuildParser. the builder methods takes 3 parameters :
+
+
+1. an instance of the class containing the lexer and parser definition
+2. the kind of parser. Currently only a recursive descent parsers are available. this implementation is limited to LL grammar by construction (no left recursion).There are 2 possible types :
+	- ```ParserType.LL_RECURSIVE_DESCENT``` : a [BNF](https://fr.wikipedia.org/wiki/Forme_de_Backus-Naur) notation grammar parser
+    - ```ParserType.EBNF_LL_RECURSIVE_DESCENT``` : a [EBNF](https://fr.wikipedia.org/wiki/Extended_Backus-Naur_Form) notation grammar parser. EBNF notation provides additional multiplier notation (* and + for now)
+3. the root rule for the parser.   
+
+the parser is typed according to the token type.
+
+```c#
+ExpressionParser expressionParserDefinition = new ExpressionParser()
+// here see the typing :
+//  ExpressionToken is the token enum type
+//  int is the type of a parse evaluation
+Parser<ExpressionToken,int> Parser = ParserBuilder.BuildParser<ExpressionToken,int>(expressionParserDefinition,
+                                                                            ParserType.LL_RECURSIVE_DESCENT,
+                                                                            "expression");
+
+
+then calling 
+```C#parser.Parse("some source code")``` 
+will return the evaluation of the syntax tree.
+the parser returns a ParseResult instance containing the evaluation value or a list of errors.
+
+```c#
+
+	string expression = "1 + 1";
+
+    ParseResult<ExpressionToken> r = Parser.Parse(expression);
+
+
+    if (!r.IsError && r.Result != null && r.Result is int)
+    {
+        Console.WriteLine($"result of {expression}  is {(int)r.Result}");
+    }
+    else
+    {
+        if (r.Errors !=null && r.Errors.Any())
+        {
+        	// display errors
+            r.Errors.ForEach(error => Console.WriteLine(error.ErrorMessage));
+        }
+    }
+```
+
+### access lexer and parsers
+One build a parser expose :
+
+- a main API through the ```Parse(string content)``` method (chain lexical analysis, syntax parsing and finally call your parsing methods)
+
+- the lexer through the Lexer property
+
+- the syntax parser  through the SyntaxParser property (which type is a ```ISyntaxParser```)
