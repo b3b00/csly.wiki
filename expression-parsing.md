@@ -99,4 +99,4 @@ To cope with this CSLY acts like this :
  1. produce a syntaxic tree (right associative)
  2. if needed (i.e. a left associative operation is found in the syntaxic tree) : reanrage the tree to produce a left associative tree.
 
-the rearangement process is quite simple.
+the rearangement process is quite simple. TODO explain the process using tree graphs
