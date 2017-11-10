@@ -3,7 +3,7 @@
 ### Parser typing ###
 
 A parser is  of type Parser<TIn,TOut> where :
-* TIn is the enum token type as seen before 
+* TIn is the enum token type as seen in [lexer page](https://github.com/b3b00/csly/wiki/Lexer)
 * TOut is the type of object produced bye the parser. Classicaly it will be an Asbtract Syntax Tree (AST) or it may be an int for an expression parser.
 
 
