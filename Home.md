@@ -27,7 +27,7 @@ The class describes
 * a parser component allows to write parsers with
    - [BNF notation](https://github.com/b3b00/csly/wiki/BNF-Parser)
    - [EBNF notation](https://github.com/b3b00/csly/wiki/EBNF-Parser)
- * finallly an [expression parsing](https://github.com/b3b00/csly/wiki/expression-parsing) component silplifies the write of expression parsers.
+ * finallly an [expression parsing](https://github.com/b3b00/csly/wiki/expression-parsing) component simplifies the parse of expressions.
 
 ## Installation
 
