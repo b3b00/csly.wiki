@@ -8,8 +8,8 @@ this wiki presents the main functionnality of CSLY.
 ## Why?
 
 I needed a solution for building  parsers and found all existing solution either 
- - too complicated to integrate with an additional build step as with [ANTLR](http://www.antlr.org/) )  
- - or too different from the classical BNF notation (as parser combinators like [sprache](https://github.com/sprache/Sprache) or [Eto.Parse](https://github.com/picoe/Eto.Parse)). These tools are great, but I don't feel comfortable with them.
+ - too complicated to integrate with an additional build step as with [ANTLR](http://www.antlr.org/)   
+ - or too different from the classical BNF notation as parser combinators like [sprache](https://github.com/sprache/Sprache) or [Eto.Parse](https://github.com/picoe/Eto.Parse). These tools are great, but I don't feel comfortable with them.
 
 ## General principle
 
