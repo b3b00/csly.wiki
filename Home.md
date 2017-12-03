@@ -22,7 +22,7 @@ The class describes
  
 ## How to use
 
-#LY is acomposite library : 
+#LY is a composite library : 
 * a [lexer](https://github.com/b3b00/csly/wiki/Lexer) component allows to easily write a lexer/ scanner
 * a parser component allows to write parsers with
    - [BNF notation](https://github.com/b3b00/csly/wiki/BNF-Parser)
