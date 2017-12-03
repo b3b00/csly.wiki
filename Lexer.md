@@ -3,7 +3,7 @@
 CSLY comes with  two kinds of lexer :
  * a regex based lexer inpired by this  [post](https://blogs.msdn.microsoft.com/drew/2009/12/31/a-simple-lexer-in-c-that-uses-regular-expressions/) 
 So it's not a very efficient lexer. Indeed this lexer is slow and is the bottleneck of the whole lexer/parser.  
- * **from version 2.0.0**, a "generic" lexer that restrict the lexer possibilities but offers way better performance. 
+ * **from version 2.0.0**, a "generic" lexer that restrict the lexer possibilities but offers better performance. 
 
 
 ### General configuration ###
@@ -26,7 +26,7 @@ The idea of a regex lexer is to associate to every lexeme a matching regex. So a
 **generic lexer** : 
 the idea of the generic lexer is to start from a limited set of classical lexemes and to refine this set to fit your needs.
 The basic lexemes are :
- - ```GenericToken.Identifier```: an identifier : only alpha caharacters are accepted (A-Z and a-z). Here may relies the biggest limitation of the generic lexer.
+ - ```GenericToken.Identifier```: an identifier : only alpha caharacters are allowed (A-Z and a-z). Here may relies the biggest limitation of the generic lexer.
  - ```GenericToken.String``` : a classical string delimited by double quotes "
  - ```GenericToken.Int``` : an int (i.e. a serie of one or more digit)
  - ```GenericToken.Double``` : a float number (decimal separator is dot '.' )
