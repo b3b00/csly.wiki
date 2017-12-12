@@ -26,7 +26,10 @@ The idea of a regex lexer is to associate to every lexeme a matching regex. So a
 **generic lexer** : 
 the idea of the generic lexer is to start from a limited set of classical lexemes and to refine this set to fit your needs.
 The basic lexemes are :
- - ```GenericToken.Identifier```: an identifier : only alpha caharacters are allowed (A-Z and a-z). Here may relies the biggest limitation of the generic lexer.
+ - ```GenericToken.Identifier```: an identifier :  ```Identifier``` accepts an extra parameter to specify an identifier pattern :
+	- ```IdentifierType.Alpha``` : only alpha characters (default value)
+	- ```IdentifierType.AlphaNum``` : starting with an alpha char and then alpha or numeric char
+	- ```IdentifierType.AlphaNumDash``` : starting with an alpha or '_'(underscore) char and then alphanumeric or '-'(minus) or '_' (underscore) char
  - ```GenericToken.String``` : a classical string delimited by double quotes "
  - ```GenericToken.Int``` : an int (i.e. a serie of one or more digit)
  - ```GenericToken.Double``` : a float number (decimal separator is dot '.' )
@@ -151,7 +154,8 @@ public enum ExpressionToken
 
         #region literals 20 -> 29
 
-        [Lexeme(GenericToken.Identifier)]
+        // identifier with ```IdentifierType.AlphaNumDash pattern```
+        [Lexeme(GenericToken.Identifier, IdentifierType.AlphaNumDash)]
         IDENTIFIER = 20,
 
         [Lexeme(GenericToken.String)]
