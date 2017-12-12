@@ -26,8 +26,8 @@ The idea of a regex lexer is to associate to every lexeme a matching regex. So a
 **generic lexer** : 
 the idea of the generic lexer is to start from a limited set of classical lexemes and to refine this set to fit your needs.
 The basic lexemes are :
- - ```GenericToken.Identifier```: an identifier :  ```Identifier``` accepts an extra parameter to specify an identifier pattern :
-	- ```IdentifierType.Alpha``` : only alpha characters (default value)
+ - ```GenericToken.Identifier```: an identifier. From version 2.0.3 ```Identifier``` accepts an extra parameter to specify an identifier pattern :
+	- ```IdentifierType.Alpha``` : only alpha  characters (default value, only pattern available before version 2.0.3)
 	- ```IdentifierType.AlphaNum``` : starting with an alpha char and then alpha or numeric char
 	- ```IdentifierType.AlphaNumDash``` : starting with an alpha or '_'(underscore) char and then alphanumeric or '-'(minus) or '_' (underscore) char
  - ```GenericToken.String``` : a classical string delimited by double quotes "
