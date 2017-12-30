@@ -147,7 +147,7 @@ public enum ExpressionToken
         [Lexeme(GenericToken.KeyWord, "or")]
         OR = 11,
 
-        [Lexeme(GenericToken.KeyWord, "(print)")]
+        [Lexeme(GenericToken.KeyWord, "print")]
         PRINT = 12,
 
         #endregion
