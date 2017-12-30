@@ -21,7 +21,7 @@ for example here is a basic example for a numeric expression parser :
 public class SimpleExpressionParser
     {
     
-		[Operation((int)ExpressionToken.TIMES, 2, Associativity.Right, 50)]
+	[Operation((int)ExpressionToken.TIMES, 2, Associativity.Right, 50)]
         [Operation((int)ExpressionToken.DIVIDE, 2, Associativity.Right, 50)]
         public int binaryExpression(int left, Token<ExpressionToken> operation, int right)
         {
