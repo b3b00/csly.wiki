@@ -21,9 +21,9 @@ for example here is a basic example for a numeric expression parser :
 public class SimpleExpressionParser
     {
     
-	[Operation((int)ExpressionToken.TIMES, 2, Associativity.Right, 50)]
-        [Operation((int)ExpressionToken.DIVIDE, 2, Associativity.Right, 50)]
-        public int binaryExpression(int left, Token<ExpressionToken> operation, int right)
+        [Operation((int)ExpressionToken.PLUS, 2, Associativity.Right, 10)]
+        [Operation((int)ExpressionToken.MINUS, 2, Associativity.Left, 10)]
+        public int binaryTermExpression(int left, Token<ExpressionToken> operation, int right)
         {
             int result = 0;
             switch (operation.TokenID)
@@ -38,6 +38,18 @@ public class SimpleExpressionParser
                         result = left - right;
                         break;
                     }
+            }
+            return result;
+        }
+
+        
+        [Operation((int)ExpressionToken.TIMES, 2, Associativity.Right, 50)]
+        [Operation((int)ExpressionToken.DIVIDE, 2, Associativity.Left, 50)]
+        public int binaryFactorExpression(int left, Token<ExpressionToken> operation, int right)
+        {
+            int result = 0;
+            switch (operation.TokenID)
+            {                
                 case ExpressionToken.TIMES:
                     {
                         result = left * right;
@@ -51,7 +63,6 @@ public class SimpleExpressionParser
             }
             return result;
         }
-
 
         [Operation((int)ExpressionToken.MINUS, 1, Associativity.Right, 100)]
         public  int unaryExpression(Token<ExpressionToken> operation, int value)
@@ -97,6 +108,6 @@ As stated above LL grammar (the ones handled by CSLY) cannot managed left associ
 
 To cope with this CSLY acts like this : 
  1. produce a syntaxic tree (right associative)
- 2. if needed (i.e. a left associative operation is found in the syntaxic tree) : reanrage the tree to produce a left associative tree.
+ 2. if needed (i.e. a left associative operation is found in the syntaxic tree) : rearange the tree to produce a left associative tree.
 
 the rearangement process is quite simple. TODO explain the process using tree graphs
