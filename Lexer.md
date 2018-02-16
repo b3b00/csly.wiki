@@ -23,8 +23,10 @@ The idea of a regex lexer is to associate to every lexeme a matching regex. So a
  - ```boolean isSkippable``` (optional, default is ```false```): a boolean ,  true if the lexeme must be ignored ( whitespace for example)
  - ```boolean isLineending``` (optionanl, default is ```false```) : true if the lexeme matches a line end (to allow line counting while lexing).
     
-**generic lexer** : 
-the idea of the generic lexer is to start from a limited set of classical lexemes and to refine this set to fit your needs.
+**Generic lexer** : 
+
+Generic lexer is an FSM (Finite State Machine) backed lexer build for performance first. 
+The idea of the generic lexer is to start from a limited set of classical lexemes and to refine this set to fit your needs.
 The basic lexemes are :
  - ```GenericToken.Identifier```: an identifier. From version 2.0.3 ```Identifier``` accepts an extra parameter to specify an identifier pattern :
 	- ```IdentifierType.Alpha``` : only alpha  characters (default value, only pattern available before version 2.0.3)
