@@ -29,18 +29,18 @@ The basic lexemes are :
  - ```GenericToken.Identifier```: an identifier. From version 2.0.3 ```Identifier``` accepts an extra parameter to specify an identifier pattern :
 	- ```IdentifierType.Alpha``` : only alpha  characters (default value, only pattern available before version 2.0.3)
 	- ```IdentifierType.AlphaNum``` : starting with an alpha char and then alpha or numeric char
-	- ```IdentifierType.AlphaNumDash``` : starting with an alpha or '_'(underscore) char and then alphanumeric or '-'(minus) or '_' (underscore) char
- - ```GenericToken.String``` : a classical string delimited by double quotes "
+	- ```IdentifierType.AlphaNumDash``` : starting with an alpha or '_'(underscore) char and then alphanumeric or '-'(minus) or '_' (underscore) char 
  - ```GenericToken.Int``` : an int (i.e. a serie of one or more digit)
  - ```GenericToken.Double``` : a float number (decimal separator is dot '.' )
  - ```GenericToken.keyWord``` : a keyword is an identifier with a special meaning (it comes with the same constraint as the ```GenericToken.Identifier```. here again performance comes at the price of less flexibility. This lexeme is configurable.
- - ```GenericToken.SugarToken``` : a general purpose lexeme with no special constraint except the use of a leading alpha char. this lexer is configurable.
+ - ```GenericToken.SugarToken``` : a general purpose lexeme with no special constraint except the use of a leading alpha char. this lexem is configurable.
+- ```GenericToken.String``` : a classical string. his lexer is configurable, the parameter is the string delimiter, default is " (double quote). In a string the delimiter character is escaped by a \ (backslash)  
  
  To build a generic lexer Lexeme attribute we have 2 different constructors:
-  - static generic lexeme. this constructor allows to do a 1 to 1 mapping between a generic token and your lexer token. It uses only one parameter that is the mapped generic token :			```[Lexeme(GenericToken.String)]``` (static lexemes are String, Int , Double  and Identifier)  
+  - static generic lexeme. this constructor allows to do a 1 to 1 mapping between a generic token and your lexer token. It uses only one parameter that is the mapped generic token :			```[Lexeme(GenericToken.String)]``` (static lexemes are Int and Double )  
   - configurable lexemes (KeyWord and SugarToken). It takes 2 parameters :
   	* the mapped GenericToken
-    * the value of the keyword or sugar token.
+        * a string parameter whose meaning depends on the token.
             	
 
 
