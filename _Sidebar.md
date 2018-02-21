@@ -1,8 +1,8 @@
  **Menu**
 * [Home](home)
 * Parsers :
-	* [BNF Parser](BNFParser)
 	* [BNF Parser](BNF-Parser)
+	* [BNF Parser](EBNF-parser)
 * [Lexers](Lexer)
 	* [Regex Lexer](RegexLexer)
 	* [Generic Lexer](GenericLexer)

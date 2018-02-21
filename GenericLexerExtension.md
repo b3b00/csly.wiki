@@ -21,8 +21,10 @@ public enum Extensions {
 
 The extensions are build in a callback function called for every token badged with the ```GenericToken.Extension``` value.
 The callback signature is a delegate 
-``` 
+```c#
+ 
 public delegate void BuildExtension<IN>( IN token, LexemeAttribute lexem,  GenericLexer<IN> lexer) where IN : struct;
+
 ```
 where :
 * IN is the enum name used for the lexer (```Extensions``` above)
@@ -46,7 +48,8 @@ callback
 
 #### Building the extended lexer ####
 
-```
+```c#
+
 	BuildExtension<Extensions> extensionBuilder = (Extensions token, LexemeAttribute lexem, GenericLexer<Extensions> lexer) => {
             if (token == Extensions.DATE) {
 				// do something interesting here
@@ -54,4 +57,5 @@ callback
 	}
 	
  var lexerRes = LexerBuilder.BuildLexer<Extensions>(new BuildResult<ILexer<Extensions>>(), extensionBuilder);
-```
+
+ ```
