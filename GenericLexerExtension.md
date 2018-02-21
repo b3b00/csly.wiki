@@ -5,7 +5,7 @@ To extend a lexer we need to add transitions and nodes to the underlying FSM.
 
 New generic tokens are denoted with the specifice ```GenericToken.Extension``` value. For instance we can define a date lexem like this
 
-```
+```c#
 
 public enum Extensions {
 	[Lexeme(GenericToken.Extension)] 
