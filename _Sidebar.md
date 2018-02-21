@@ -2,7 +2,7 @@
 * [Home](home)
 * Parsers :
 	* [BNF Parser](BNF-Parser)
-	* [BNF Parser](EBNF-parser)
+	* [EBNF Parser](EBNF-parser)
 * [Lexers](Lexer)
 	* [Regex Lexer](RegexLexer)
 	* [Generic Lexer](GenericLexer)
