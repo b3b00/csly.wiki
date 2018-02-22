@@ -43,7 +43,7 @@ Here is the predefined FSM that matches all standard tokens (ID, keyword, string
 
 the general form of a transition is :
 
-![FSM](transition.svg)
+![transition](transition.svg)
 
 A transition comes from node "start" and goes to node "end". The character '.' denotes the transition.
 A precondition (a predicate ```Func<string, bool>```) allows to refine the transition check. The precondition checks if the already parsed value matches some condition.
@@ -111,7 +111,7 @@ public enum Extensions {
   * or the 20.02 double value and then ".2018" that failed to match an other lexem
  new lexem date dd.mm.yyyy
  
- ![FSM](transition.svg)
+ ![Extended FSM](extendedfsm.svg)
  
  Before moving from in_double to in_date on char '.' we check if the current parsed value matches the 'dd.mm' pattern using the CheckDate precondition.
  
