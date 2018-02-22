@@ -36,26 +36,52 @@ where :
 
 Here is the predefined FSM that matches all standard tokens (ID, keyword, string , double and sugar)
 
+![FSM](fsm.svg)
 
-diagram representing the maximal predifined FSM.
-list of named nodes.
 
 ##### adding states and transitions #####
 
-API
-goto
-transition* + precondition
-end
-callback
+the general form of a transition is :
+
+![FSM](transition.svg)
+
+A transition comes from node "start" and goes to node "end". The character '.' denotes the transition.
+A precondition (a predicate ```Func<string, bool>```) allows to refine the transition check. The precondition checks if the already parsed value matches some condition.
+Some example will be showned below.
+
+
+Transitions and nodes are added to the FSM through an FSMBuilder.
+Transitions 
+In the BuildExtension callback the FSMBuilder is retrieved through the lexer :
+
+```c#
+var fsmBuilder = lexer.FSMBuilder;
+```
+ Then FSMBuilder exposes a fluent API to create nodes and transitions.
+ 
+Moving to Node :
+  * ```c# GoTo(string nodeName)``` : move to a state 
+Adding transitions. 
+ * ```c# Transition(char token,Func<string,bool> precondition)```  : move to a new state using a given char and optional precondition.
+ * ```c# RangeTransition(char startingToken, char endingToken Func<string,bool> precondition)```  : move to a new state when the char is between startingToken and endingToken.From 'a' to 'z' for example. An optional precondition might used.
+ * ```c# ExceptTransition(char rejectToken, Func<string,bool> precondition)```  : move to a new state when the char is different from rejectToken. An optional precondition might used.
+ * ```c# AnyTransition(Func<string,bool> precondition)```  : the unconditional transition. An optional precondition might used.
+
+Nodes actions : some information might be added to nodes :
+ * ```c# Mark(string name)``` : set a name to the current node. This name could be used later with the GoTo function.
+ * ```c# End(GenericToken genericToken)``` : marks the node as an ending node for the given GenericToken value. When coming to such a node, a token has been matched.genericToken must be GenericToken.Extension when extending a GenericLexer.
+ * ```c# CallBack(Func<FSMMatch<IN>,FSMMatch<IN>>)``` : on an ending node (see above) set a callback that can add the targeted token (from your lexer enum) to the resulting match.
 
 
 #### Building the extended lexer ####
+
+The extended lexer is built exactly the same way a generic lexer is build. Only difference is the BuildExtension callback passed as parameter.
 
 ```c#
 
 	BuildExtension<Extensions> extensionBuilder = (Extensions token, LexemeAttribute lexem, GenericLexer<Extensions> lexer) => {
             if (token == Extensions.DATE) {
-				// do something interesting here
+				// do some fsm modifications here
 			}
 	}
 	
@@ -66,34 +92,62 @@ callback
  
  ### Example ###
  
- new lexem date dd.mm.yyyy
- overlaps double.
- must start after in_double assumin a precondition : value must be "xx.yy"
- then we must find 4 digits
- 
- => new diagram
- 
+ This example will demonstrate how to extend a generic lexer to match a date lexem. 
  ```c#
+
+public enum Extensions {
+	[Lexeme(GenericToken.Extension)] 
+	DATE,
+
+	[Lexeme(GenericToken.Double)] 
+	DOUBLE,
+}
+
+``` 
+ 
+ 
+ The date lexem format is 'dd.mm.yyyy'. This format overlaps the double lexem as "20.02.2018" could be interpreted as 
+  * the 20 of february 2018
+  * or the 20.02 double value and then ".2018" that failed to match an other lexem
+ new lexem date dd.mm.yyyy
+ 
+ ![FSM](transition.svg)
+ 
+ Before moving from in_double to in_date on char '.' we check if the current parsed value matches the 'dd.mm' pattern using the CheckDate precondition.
+ 
+ 
  
 public static void AddExtension(Extensions token, LexemeAttribute lexem, GenericLexer<Extensions> lexer) {
 	if (token == Extensions.DATE) {
 
+		
+		// precondition to check if starting date matches the dd.mm format
+		Func<string, bool> checkDate = (string value) => {
+			 bool ok = false;
+            if (value.Length==5) {
+                ok = char.IsDigit(value[0]);
+                ok = ok && char.IsDigit(value[1]);
+                ok = ok && value[2] == '.';
+                ok = ok && char.IsDigit(value[3]);
+                ok = ok && char.IsDigit(value[4]);
+            }            
+            return ok;
+		}
+
+		// callback on end_date node 
 		NodeCallback<GenericToken> callback = (FSMMatch<GenericToken> match) => 
 		{
+			// this store the token id the the FSMMatch object to be later returned by GenericLexer.Tokenize 
 			 match.Properties[GenericLexer<Extensions>.DerivedToken] = Extensions.DATE;
 			 return match;
 		};
-
-		Func<string, bool> checkDate = (string value) => {
-			Regex
-		}
-
+		
 		var fsmBuilder = lexer.FSMBuilder;
 
-		// TODO
-		fsmBuilder.GoTo(GenericLexer<Extensions>.in_double)
-			.Transition('.',CheckDate)
-			.Mark("start_date")
+		
+		fsmBuilder.GoTo(GenericLexer<Extensions>.in_double) // start a in_double node
+			.Transition('.',CheckDate) // add a transition on '.' with precondition
+			.Mark("start_date") // set the node name
 			.RangeTransition('0','9') // first year digit
 			.Mark("y1")
 			.RangeTransition('0','9') // second year digit
@@ -102,8 +156,8 @@ public static void AddExtension(Extensions token, LexemeAttribute lexem, Generic
 			.Mark("y3")
 			.RangeTransition('0','9') // fourth year digit
 			.Mark("y4")
-			.End(GenericToken.Extension)
-			.CallBack(callback);
+			.End(GenericToken.Extension) // mark as ending node 
+			.CallBack(callback); // set the ending callback
 	}
 }
  
