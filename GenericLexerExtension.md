@@ -109,7 +109,7 @@ public enum Extensions {
  The date lexem format is 'dd.mm.yyyy'. This format overlaps the double lexem as "20.02.2018" could be interpreted as 
   * the 20 of february 2018
   * or the 20.02 double value and then ".2018" that failed to match an other lexem
- new lexem date dd.mm.yyyy
+ 
  
  ![Extended FSM](https://raw.githubusercontent.com/wiki/b3b00/csly/extendedfsm.svg?sanitize=true)
  
