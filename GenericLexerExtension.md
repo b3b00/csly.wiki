@@ -43,7 +43,7 @@ Here is the predefined FSM that matches all standard tokens (ID, keyword, string
 
 the general form of a transition is :
 
-![transition](transition.svg)
+![transition](https://raw.githubusercontent.com/wiki/b3b00/csly/transition.svg)
 
 A transition comes from node "start" and goes to node "end". The character '.' denotes the transition.
 A precondition (a predicate ```Func<string, bool>```) allows to refine the transition check. The precondition checks if the already parsed value matches some condition.
