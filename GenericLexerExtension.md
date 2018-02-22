@@ -111,7 +111,7 @@ public enum Extensions {
   * or the 20.02 double value and then ".2018" that failed to match an other lexem
  new lexem date dd.mm.yyyy
  
- ![Extended FSM](extendedfsm.svg)
+ ![Extended FSM](extendedfsm.png)
  
  Before moving from in_double to in_date on char '.' we check if the current parsed value matches the 'dd.mm' pattern using the CheckDate precondition.
  
