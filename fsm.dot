@@ -1,0 +1,19 @@
+digraph finite_state_machine {
+	rankdir=LR;
+	size="8,5"
+	node [shape = doublecircle]; in_int in_identifier string_end in_double;
+	node [shape = circle];
+	start -> in_int [ label = "[0-9]" ];
+	in_int -> in_int [ label = "[0-9]" ];
+	in_int -> in_double [ label ="."];
+	in_double -> in_double [ label ="[0-9]"];
+	
+	start -> in_identifier [ label = "[a-z] [A-Z]" ];
+	in_identifier -> in_identifier [ label = "[a-z] [A-Z]\n[0-9]?\n_?-?" ];
+	
+	start -> in_string [label = "delimiter"]
+	in_string -> in_string [label = "^delimiter"]
+	in_string -> escape [label = "\""]
+	escape -> in_string [label = "*"]
+	in_string -> string_end [label = "delimiter"]
+}

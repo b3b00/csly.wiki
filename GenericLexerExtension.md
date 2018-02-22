@@ -34,6 +34,9 @@ where :
 
 ##### predefined FSM #####
 
+Here is the predefined FSM that matches all standard tokens (ID, keyword, string , double and sugar)
+
+
 diagram representing the maximal predifined FSM.
 list of named nodes.
 
@@ -58,4 +61,50 @@ callback
 	
  var lexerRes = LexerBuilder.BuildLexer<Extensions>(new BuildResult<ILexer<Extensions>>(), extensionBuilder);
 
+ ```
+ 
+ 
+ ### Example ###
+ 
+ new lexem date dd.mm.yyyy
+ overlaps double.
+ must start after in_double assumin a precondition : value must be "xx.yy"
+ then we must find 4 digits
+ 
+ => new diagram
+ 
+ ```c#
+ 
+public static void AddExtension(Extensions token, LexemeAttribute lexem, GenericLexer<Extensions> lexer) {
+	if (token == Extensions.DATE) {
+
+		NodeCallback<GenericToken> callback = (FSMMatch<GenericToken> match) => 
+		{
+			 match.Properties[GenericLexer<Extensions>.DerivedToken] = Extensions.DATE;
+			 return match;
+		};
+
+		Func<string, bool> checkDate = (string value) => {
+			Regex
+		}
+
+		var fsmBuilder = lexer.FSMBuilder;
+
+		// TODO
+		fsmBuilder.GoTo(GenericLexer<Extensions>.in_double)
+			.Transition('.',CheckDate)
+			.Mark("start_date")
+			.RangeTransition('0','9') // first year digit
+			.Mark("y1")
+			.RangeTransition('0','9') // second year digit
+			.Mark("y2")
+			.RangeTransition('0','9') // third year digit
+			.Mark("y3")
+			.RangeTransition('0','9') // fourth year digit
+			.Mark("y4")
+			.End(GenericToken.Extension)
+			.CallBack(callback);
+	}
+}
+ 
  ```
