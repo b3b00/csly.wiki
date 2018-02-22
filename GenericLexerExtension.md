@@ -115,7 +115,7 @@ public enum Extensions {
  
  Before moving from in_double to in_date on char '.' we check if the current parsed value matches the 'dd.mm' pattern using the CheckDate precondition.
  
- 
+ ```c#
  
 public static void AddExtension(Extensions token, LexemeAttribute lexem, GenericLexer<Extensions> lexer) {
 	if (token == Extensions.DATE) {
