@@ -1,0 +1,17 @@
+digraph transition {
+	
+size="8,5"
+node [shape = doublecircle]; end;
+node [shape = rectangle style="dashed"];precondition;
+node [shape = circle style=solid] start;
+	
+subgraph Rel1 {
+        edge [dir=none]
+		start -> precondition [ label = "'.'" ];
+    }
+	
+	  subgraph Rel2 {
+        precondition -> end [ label = "'.'" ];
+    }
+	
+}
