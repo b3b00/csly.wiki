@@ -6,6 +6,6 @@
 * [Lexers](Lexer)
 	* [Regex Lexer](RegexLexer)
 	* [Generic Lexer](GenericLexer)
-		* [extending the generic lexerGenericLexerExtension](GenericLexerExtension)
+		* [extending the generic lexer](GenericLexerExtension)
 * [Expressions parsing](expression-parsing) 
 * [Full examples. Show me the code !](examples)
