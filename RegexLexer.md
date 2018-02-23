@@ -1,4 +1,5 @@
 ### Regex lexer ###
+This lexer is a poor man regex based lexer inspired by this [post](https://blogs.msdn.microsoft.com/drew/2009/12/31/a-simple-lexer-in-c-that-uses-regular-expressions/) So it's not a very efficient lexer. Indeed this lexer, when used is slow and is the bottleneck of the whole lexer/parser. But it is really flexible and easy to use.
 
 The idea of a regex lexer is to associate to every lexeme a matching regex. So a lexeme needs 3  parameters :
  -  ```string regex``` : a regular expression that captures the lexeme
