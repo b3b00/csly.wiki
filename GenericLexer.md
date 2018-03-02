@@ -19,7 +19,16 @@ The basic lexemes are :
   	* the mapped GenericToken
     * the value of the keyword or sugar token.
             	
+### comments
 
+The generic lexer offers support for comments. It introduces a special```c# [Comments(singleline, multilinestart, multilineend] ``àttribute on enum value that declares the comments delimiters :
+	* singleline : the single line comment delimiter ( "//" for all C derived languages)
+    * multilinestart  : the starting multi line comment delimiter ( "/*" in all C derived language)
+    * multilineend  : the closing multi line delimiter ( "/*" in all C derived language)
+    
+Comments are removed from the token stream before the parse start to ignore them.
+Nevertheless you can get them, for any special purpose, using directly the lexer.
+    
 
 ### full example, for a dumb language (generic token based) ###
 ```c#
@@ -27,7 +36,7 @@ The basic lexemes are :
     {
 
         #region keywords 0 -> 19
-
+        
         [Lexeme(GenericToken.KeyWord,"if")]
         IF = 1,
 
@@ -67,7 +76,7 @@ The basic lexemes are :
 
         #region literals 20 -> 29
 
-        // identifier with ```IdentifierType.AlphaNumDash pattern```
+        // identifier with IdentifierType.AlphaNumDash pattern
         [Lexeme(GenericToken.Identifier, IdentifierType.AlphaNumDash)]
         IDENTIFIER = 20,
 
@@ -114,7 +123,7 @@ The basic lexemes are :
 
         #endregion 
 
-        #region sugar 50 ->
+        #region sugar 50 -> 99
 
         [Lexeme(GenericToken.SugarToken, "(")]
         LPAREN = 50,
@@ -125,7 +134,14 @@ The basic lexemes are :
         [Lexeme(GenericToken.SugarToken, ";")]
         SEMICOLON = 52,
 
-    
+    	#endregion
+        
+        #region comments : C like comments
+        
+        [Comment("//","/*","*/")]
+        COMMENTS = 100
+        
+        #endregion
 
         EOF = 0
 
