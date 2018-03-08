@@ -38,6 +38,8 @@ Here is the predefined FSM that matches all standard tokens (ID, keyword, string
 
 ![FSM](https://raw.githubusercontent.com/wiki/b3b00/csly/fsm.svg?sanitize=true)
 
+As many string lexems may be used all the node are suffixed by a number.
+
 
 ##### adding states and transitions #####
 

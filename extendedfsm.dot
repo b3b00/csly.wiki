@@ -1,8 +1,8 @@
 digraph finite_state_machine {
 	rankdir=LR;
 	size="8,5"
-	node [shape = doublecircle]; in_int in_identifier string_end in_double;
-	node [shape = circle] start in_string escape;
+	node [shape = doublecircle]; in_int in_identifier string_end_1 escaped_self_2 in_double;
+	node [shape = circle] delim_1 start in_string_1 escape_1 in_string_self_2 delim_self_2 escaped_self_2 ;
 	node [shape = rectangle color="red"];checkDate;
 	node [color=red shape=circle] in_date y1 y2 y3;
 	node [color=red shape=doublecircle] end_date;
@@ -14,11 +14,24 @@ digraph finite_state_machine {
 	start -> in_identifier [ label = "[a-z] [A-Z]" ];
 	in_identifier -> in_identifier [ label = "[a-z] [A-Z]\n[0-9]?\n_?-?" ];
 	
-	start -> in_string [label = "delimiter"]
-	in_string -> in_string [label = "^delimiter"]
-	in_string -> escape [label = "\""]
-	escape -> in_string [label = "*"]
-	in_string -> string_end [label = "delimiter"]
+start -> in_string_1 [label = "delimiter"]
+	in_string_1 -> in_string_1 [label = "^delimiter"]
+	in_string_1 -> escape_1 [label = "\""]
+    escape_1 -> delim_1 [label="\""]
+	delim_1 -> in_string_1 [label = "^\""]
+	delim_1 -> escape_1 [label = "^\""]
+	in_string_1 -> string_end_1 [label = "delimiter"]
+
+
+    start -> in_string_self_2 [label = "delimiter"]
+    in_string_self_2 -> escaped_self_2 [label = "delimiter"]
+    in_string_self_2 -> in_string_self_2 [label = "^delimiter"]
+
+    escaped_self_2 -> delim_self_2 [label = "delimiter"]
+    escaped_self_2 -> in_string_self_2 [label = "^delimiter"]
+    
+    delim_self_2 -> escaped_self_2 [label = "delimiter"]
+    delim_self_2 -> in_string_self_2 [label = "^delimiter"]
 	
 	
 	
