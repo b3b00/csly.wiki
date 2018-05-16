@@ -11,7 +11,7 @@ you can use EBNF notation :
  * ```List<TOut>``` for a repeated non terminal
  * ```List<Token<TIn>>``` for a repeated terminal
 
- ```
+ ```c#
         [Production("listElements: value additionalValue*")]
         public JSon listElements(JSon head, List<JSon> tail)
         {
@@ -29,7 +29,7 @@ you can use EBNF notation :
 
  the '?' modifier, on a terminal only, allow optional token. The ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
 
- ```
+ ```c#
     [Production("block: A B? C")]
     public AST listElements(Token<TIn>, a Token<TIn> b, Token<TIn> c)
     {
@@ -50,7 +50,7 @@ So we proposed a way to dismiss this tokens on the visitor methods.
 the ```[d]``` (d for discard) modifier marks a token as ignored.
 here is an exemple for a C block statement:
 
-```
+```c#
         [Production("block: LBRACKET [d] statement* RBRACKET [d]")]
         public AST listElements( List<AST> statements)
         {
