@@ -12,7 +12,7 @@ you can use EBNF notation :
  * ```List<Token<TIn>>``` for a repeated terminal
 
  ```
- [Production("listElements: value additionalValue*")]
+        [Production("listElements: value additionalValue*")]
         public JSon listElements(JSon head, List<JSon> tail)
         {
             JList values = new JList(head);
@@ -51,7 +51,7 @@ the ```[d]``` (d for discard) modifier marks a token as ignored.
 here is an exemple for a C block statement:
 
 ```
-[Production("block: LBRACKET [d] statement* RBRACKET [d]")]
+        [Production("block: LBRACKET [d] statement* RBRACKET [d]")]
         public AST listElements( List<AST> statements)
         {
             // any usefull code
