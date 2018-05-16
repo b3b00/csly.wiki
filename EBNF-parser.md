@@ -27,7 +27,7 @@ you can use EBNF notation :
 
  ### option modifier
 
- the '.' modifier, on a terminal only, allow optional token. The ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
+ the '?' modifier, on a terminal only, allow optional token. The ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
 
 ### ignoring syntax sugar tokens
 
