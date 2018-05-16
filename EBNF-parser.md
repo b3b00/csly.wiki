@@ -29,6 +29,20 @@ you can use EBNF notation :
 
  the '?' modifier, on a terminal only, allow optional token. The ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
 
+ ```
+[Production("block: A B? C")]
+        public AST listElements(Token<TIn>, a Token<TIn> b, Token<TIn> c)
+        {
+            if (b.IsEmpty) {
+                // do something usefull
+            }
+            else {
+                string bValue = b.Value;
+                // do other thing still usefull
+            }
+        }
+```
+
 ### ignoring syntax sugar tokens
 
 Sometimes tokens does not bring any semantic value. For example in C like language, brackets ('{') only denotes beginning of blocks but does add any other information. Their only use is to guide the syntax parser. 
