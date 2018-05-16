@@ -7,7 +7,7 @@ The basic lexemes are :
 	- ```IdentifierType.Alpha``` : only alpha  characters (default value, only pattern available before version 2.0.3)
 	- ```IdentifierType.AlphaNum``` : starting with an alpha char and then alpha or numeric char
 	- ```IdentifierType.AlphaNumDash``` : starting with an alpha or '_'(underscore) char and then alphanumeric or '-'(minus) or '_' (underscore) char
- - ```GenericToken.String``` : a classical string delimited by double quotes "
+ - ```GenericToken.String``` : a classical string delimited by double quotes ". See below for more details.
  - ```GenericToken.Int``` : an int (i.e. a serie of one or more digit)
  - ```GenericToken.Double``` : a float number (decimal separator is dot '.' )
  - ```GenericToken.keyWord``` : a keyword is an identifier with a special meaning (it comes with the same constraint as the ```GenericToken.Identifier```. here again performance comes at the price of less flexibility. This lexeme is configurable.
@@ -18,7 +18,48 @@ The basic lexemes are :
   - configurable lexemes (KeyWord and SugarToken). It takes 2 parameters :
   	* the mapped GenericToken
     * the value of the keyword or sugar token.
-            	
+
+
+#### strings
+
+Strings lexeme definitions take 2 parameters :
+  * a string delimiter char. Default is " (double quote)
+  * an escape delimiter char to allow the use of the delimiter char inside a string. Default is \ (backslash). Use of the same char for delimiter and escape char is allowed.
+
+  *examples*
+```c#
+
+    // matches 'hello \' world' => 'hello ' world'
+  [Lexeme(GenericToken.String,"'","\\")]
+  STRING
+```
+or 
+
+```c#
+  // matches 'that''s my hello world' => 'that's my hello world'
+  [Lexeme(GenericToken.String,"'","'")]
+  STRING
+``` 
+
+*Many string patterns*
+
+Many string patterns are allowes in the same lexer.
+For instance you should want to match double quote delimited string as well as single quote delimiter string.
+For this you can simply apply many lexeme attribute with to the same enum value : 
+
+```c#
+
+    // matches 'hello \' world' => 'hello ' world'
+    // as well as "hello \" world" => "hello " world"
+    [Lexeme(GenericToken.String,"'","'")]
+    [Lexeme(GenericToken.String,"'","\\")]
+    STRING
+
+```
+
+  
+
+
 ### comments
 
 The generic lexer offers support for comments. It introduces a special```c# [Comments(singleline, multilinestart, multilineend] ``àttribute on enum value that declares the comments delimiters :
