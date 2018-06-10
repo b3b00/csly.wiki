@@ -23,13 +23,18 @@ you can use EBNF notation :
 
 
   
- See [EBNFJsonParser.cs](https://github.com/b3b00/csly/blob/master/jsonparser/EBNFJSONParser.cs) for a complete EBNF json parser.
+ See [EBNFJsonParser.cs](https://github.com/b3b00/csly/blob/master/jsonparser/EBNFJSONParser.cs) for a complete EBNF json parser.   
+
 
  ### option modifier
 
- the '?' modifier, on a terminal only, allow optional token. The ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
+ the '?' modifier allow optional token or non-erminal.
+  * for tokens the ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
+  * for nonterminal the visitor method get an ```OptionValue<TOut>``` instead of TOut. Then the parameter can be tested for emptyness with IsNone property. 
 
  ```c#
+//option token
+
     [Production("block: A B? C")]
     public AST listElements(Token<TIn>, a Token<TIn> b, Token<TIn> c)
     {
@@ -41,8 +46,24 @@ you can use EBNF notation :
             // do other thing still usefull
         }
     }
-```
 
+// optional non terminal
+
+        [Production("root2 : a B? c ")]
+        public string root2(Token<OptionTestToken> a, ValueOption<string> b, Token<OptionTestToken> c)
+        {
+            StringBuilder r = new StringBuilder();
+            r.Append($"R(");
+            r.Append(a.Value);
+            r.Append(b.Match(v => $",{v}", () => ",<none>"));
+            r.Append($",{c.Value}");
+            r.Append($")");
+            return r.ToString();
+        }
+
+
+
+```
 ### ignoring syntax sugar tokens
 
 Sometimes tokens does not bring any semantic value. For example in C like language, brackets ('{') only denotes beginning of blocks but does add any other information. Their only use is to guide the syntax parser. 
