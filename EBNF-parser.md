@@ -49,17 +49,17 @@ you can use EBNF notation :
 
 // optional non terminal
 
-        [Production("root2 : a B? c ")]
-        public string root2(Token<OptionTestToken> a, ValueOption<string> b, Token<OptionTestToken> c)
-        {
-            StringBuilder r = new StringBuilder();
-            r.Append($"R(");
-            r.Append(a.Value);
-            r.Append(b.Match(v => $",{v}", () => ",<none>"));
-            r.Append($",{c.Value}");
-            r.Append($")");
-            return r.ToString();
-        }
+    [Production("root2 : a B? c ")]
+    public string root2(Token<OptionTestToken> a, ValueOption<string> b, Token<OptionTestToken> c)
+    {
+        StringBuilder r = new StringBuilder();
+        r.Append($"R(");
+        r.Append(a.Value);
+        r.Append(b.Match(v => $",{v}", () => ",<none>"));
+        r.Append($",{c.Value}");
+        r.Append($")");
+        return r.ToString();
+    }
 
 
 
