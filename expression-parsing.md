@@ -3,6 +3,8 @@
 ## defining expressions grammar 
 Writing an expression grammar is a tedious task. A recursive descent parser is hard to maintain when parsing expressions with multiple precedence levels. So CSLY offers a way to express expression parsing using only operator tokens and precedence level. CSLY will then generates production rules to parse expressions.
 
+### operations
+
 An expression operation is noted using the [Operation(token, arity, associativity, precedence)] attribute where
 
  * ```token``` is the int value of a token
@@ -70,6 +72,9 @@ public class SimpleExpressionParser
             return -value;
         }
 ``` 
+
+### operands
+
 The expression parser generator need to identify a production rule for operands (int bool or string scalar values for example). the [Operand] attribute must indicate the Production rule producing basic operands 
 
 ```c# 
@@ -80,7 +85,9 @@ The expression parser generator need to identify a production rule for operands 
         return value.IntValue;
     }
 ```
+### using the expression parser
 
+CSLY generates a non terminal named ```<ParserClassName>_expressions``` where ```<ParserClassName>``` is the C# parser class name (case sensitive).
 
 ## under the hood
 
