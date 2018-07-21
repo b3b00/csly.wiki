@@ -87,7 +87,7 @@ The expression parser generator need to identify a production rule for operands 
 ```
 ### using the expression parser
 
-CSLY generates a non terminal named ```<ParserClassName>_expressions``` where ```<ParserClassName>``` is the C# parser class name (case sensitive).
+CSLY generates a non terminal named ```<ParserClassName>_expressions``` where ```<ParserClassName>``` is the C# parser class name (case sensitive). ```SimpleExpressionParser_expressions``` for the above example.
 
 ## under the hood
 
