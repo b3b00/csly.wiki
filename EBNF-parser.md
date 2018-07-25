@@ -75,7 +75,7 @@ You can define groups (also known as sub-rules) in a production rule. A group is
 the matching method parameter for a group is a ```Group<TIn,TOut>```. A ```Group<TIn,TOut>``` is a list of ```Token<IN>``` or ```TOut```. Values in the Group are listed in the same order as their corresping clauses. ```Group<TIn,TOut>``` exposes method to ease access to values. 
 Groups can be "multiplied" using a modifier.  In this case the value returned is a ```List<Group<TIn,TOut>>```
 
- ```
+ ```c#
       [Production("listElements: value (COMMA [d] value)* ")]
         public JSon listElements(JSon head, List<Group<JsonToken,JSon>> tail)
         {
