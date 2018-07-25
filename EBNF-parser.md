@@ -26,6 +26,9 @@ you can use EBNF notation :
  See [EBNFJsonParser.cs](https://github.com/b3b00/csly/blob/master/jsonparser/EBNFJSONParser.cs) for a complete EBNF json parser.   
 
 
+
+
+
  ### option modifier
 
  the '?' modifier allow optional token or non-erminal.
@@ -64,6 +67,25 @@ you can use EBNF notation :
 
 
 ```
+
+
+ ### groups / sub-rules
+
+You can define groups (also known as sub-rules) in a production rule. A group is a sequence of terminals or non terminals. Modifiers are not allowed within a group, only the discard modifier (see bleow) is allowed on terminals.
+the matching method parameter for a group is a ```Group<TIn,TOut>```. A ```Group<TIn,TOut>``` is a list of ```Token<IN>``` or ```TOut```. Values in the Group are listed in the same order as their corresping clauses. ```Group<TIn,TOut>``` exposes method to ease access to values. 
+Groups can be "multiplied" using a modifier.  In this case the value returned is a ```List<Group<TIn,TOut>>```
+
+ ```
+      [Production("listElements: value (COMMA [d] value)* ")]
+        public JSon listElements(JSon head, List<Group<JsonToken,JSon>> tail)
+        {
+            JList values = new JList(head);
+            values.AddRange(tail.Select((Group<JsonToken,JSon> group) => group.Value(0)).ToList<JSon>());
+            return values;
+        }
+```
+
+
 ### ignoring syntax sugar tokens
 
 Sometimes tokens does not bring any semantic value. For example in C like language, brackets ('{') only denotes beginning of blocks but does add any other information. Their only use is to guide the syntax parser. 
