@@ -73,15 +73,45 @@ you can use EBNF notation :
 
 You can define groups (also known as sub-rules) in a production rule. A group is a sequence of terminals or non terminals. Modifiers are not allowed within a group, only the discard modifier (see bleow) is allowed on terminals.
 the matching method parameter for a group is a ```Group<TIn,TOut>```. A ```Group<TIn,TOut>``` is a list of ```Token<IN>``` or ```TOut```. Values in the Group are listed in the same order as their corresping clauses. ```Group<TIn,TOut>``` exposes method to ease access to values. 
+
+
 Groups can be "multiplied" using a modifier.  In this case the value returned is a ```List<Group<TIn,TOut>>```
 
+Groups can also be optional using the ```?``` operator. Then the returned value is a ```ValueOption<Group<IN,OUT>>```.
+
+
  ```c#
-      [Production("listElements: value (COMMA [d] value)* ")]
+        [Production("listElements: value (COMMA [d] value)* ")]
         public JSon listElements(JSon head, List<Group<JsonToken,JSon>> tail)
         {
             JList values = new JList(head);
             values.AddRange(tail.Select((Group<JsonToken,JSon> group) => group.Value(0)).ToList<JSon>());
             return values;
+        }
+
+        [Production("rootOption : A ( SEMICOLON [d] A )? ")]
+        public string rootOption(Token<GroupTestToken> a, ValueOption<Group<GroupTestToken, string>> option)
+        {
+            StringBuilder builder = new StringBuilder();
+            builder.Append("R(");
+            builder.Append(a.Value);
+            var gg = option.Match(
+                (Group<GroupTestToken, string> group) =>
+                {
+                    var aToken = group.Token(0).Value;
+                    builder.Append($";{aToken}");
+                    return group;
+                },
+            () =>
+            {
+                builder.Append(";");
+                builder.Append("a");
+                var g = new Group<GroupTestToken, string>();
+                g.Add("<none>", "<none>");
+                return g;
+            });            
+            builder.Append(")");
+            return builder.ToString();
         }
 ```
 
