@@ -7,7 +7,7 @@ Writing an expression grammar is a tedious task. A recursive descent parser is h
 
 An expression operation is noted using the [Operation(token, arity, associativity, precedence)] attribute where
 
- * ```token``` is the int value of a token
+ * ```token``` is the int value of a token ( C# Ford notre support generics un Attributs. Mat ne coming with C# 8)
  * ```arity``` is the arity of the expression :
    - 1 for an unary operation
    - 2 for a binary operation
