@@ -15,10 +15,9 @@ I needed a solution for building  parsers and found all existing solution either
 
 SLY is highly inspired by the python lex yacc library ([PLY](http://www.dabeaz.com/ply/))
 
-The parser and lexer implementations fully reside in a single class.
-The class describes 
- - every token definition for the lexer
- - every grammar rule and its associated action to transform the syntaxic tree.  
+The parser and lexer implementations fully reside in a only 2 C# artifacts :
+ - a C# ```enum```  that describes every token ;
+ - a C# ```class``` containing every grammar rule and its associated action to transform the syntaxic tree.  
  
 ## How to use
 

@@ -1,5 +1,8 @@
 
 
+
+
+
 ### Parser typing ###
 
 A parser is  of type Parser<TIn,TOut> where :
@@ -10,9 +13,14 @@ A parser is  of type Parser<TIn,TOut> where :
 
 ### Grammar definition ###
 
-The grammar defining the parser is defined using C# attribute ```[Production("some grammar rule")]``` mapped to methods ( in the same class used for the lexer)
 
-The rules follow the classical BNF notation.
+
+The grammar defining the parser is defined using C# attribute ```[Production("some grammar rule")]``` mapped to methods 
+
+The rules follow the classical BNF notation : `
+```
+<rule_name> : <terminal or non-terminal> <some other terminal or non-terminal> ...
+```
 A terminal notation must exactly matches (case sensitive) an enum value.
 Once the wytaxic tree build, the methods of each rule will be used as a syntaxic tree visitor.
 Each methods takes as many parameters as rule clauses. Each parameter can be typed according to the return value of the clause :
@@ -75,9 +83,8 @@ a mathematical parser calculate a mathematical expression. It takes a string as 
 ``` 
 ## Building a parser and using it ##
 
-as we 've seen above a parser is declared on a single class with static methods that address :
+as we 've seen above a parser is declared on a single class with static methods that address (the lexer is defined in an enum):
 
-- lexer configuration (with the ```[LexerConfiguration]``` attribute )
 
 - grammar rules (with the ```[Production("")]``` attribute )
 
