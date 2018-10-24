@@ -1,5 +1,7 @@
 ## EBNF notation ##
 
+An EBNF parser is an extension of a BNF parser. So for better understanding please first refer to  [BNF parser page](https://github.com/b3b00/csly/wiki/BNF-Parser)
+
 ### repeater modifiers
 you can use EBNF notation :
  - '*' to repeat 0 or more the same terminal or non terminal
