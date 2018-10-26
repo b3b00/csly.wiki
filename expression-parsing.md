@@ -8,8 +8,10 @@ Writing an expression grammar is a tedious task. A recursive descent parser is h
 An expression operation is noted using the [Operation(token, arity, associativity, precedence)] attribute where
 
  * ```token``` is the int value of a token ( C# Ford notre support generics un Attributs. Mat ne coming with C# 8)
- * ```arity``` is the arity of the expression :
-   - 1 for an unary operation
+ * ```affix``` is the affix of the expression :
+   - ```Affix.PreFix``` : for prefix operators such as ```- 3```
+   - ```Affix.PostFix``` : for postfix operators such as ```i ++```
+   - ```Affix.InFix``` : for infix operators such as ``` 2 + 2 ```
    - 2 for a binary operation
  * ```associativity``` is an Associativity enum member
    - ```Associativity.Right``` for right associativity
@@ -23,8 +25,8 @@ for example here is a basic example for a numeric expression parser :
 public class SimpleExpressionParser
     {
     
-        [Operation((int)ExpressionToken.PLUS, 2, Associativity.Right, 10)]
-        [Operation((int)ExpressionToken.MINUS, 2, Associativity.Left, 10)]
+        [Operation((int)ExpressionToken.PLUS, Affix.InFix, Associativity.Right, 10)]
+        [Operation((int)ExpressionToken.MINUS, Affix.InFix,, Associativity.Left, 10)]
         public int binaryTermExpression(int left, Token<ExpressionToken> operation, int right)
         {
             int result = 0;
@@ -45,8 +47,8 @@ public class SimpleExpressionParser
         }
 
         
-        [Operation((int)ExpressionToken.TIMES, 2, Associativity.Right, 50)]
-        [Operation((int)ExpressionToken.DIVIDE, 2, Associativity.Left, 50)]
+        [Operation((int)ExpressionToken.TIMES, Affix.InFix,, Associativity.Right, 50)]
+        [Operation((int)ExpressionToken.DIVIDE, Affix.InFix, Associativity.Left, 50)]
         public int binaryFactorExpression(int left, Token<ExpressionToken> operation, int right)
         {
             int result = 0;
@@ -66,7 +68,7 @@ public class SimpleExpressionParser
             return result;
         }
 
-        [Operation((int)ExpressionToken.MINUS, 1, Associativity.Right, 100)]
+        [Operation((int)ExpressionToken.MINUS, Affix.PreFix,, Associativity.Right, 100)]
         public  int unaryExpression(Token<ExpressionToken> operation, int value)
         {
             return -value;
