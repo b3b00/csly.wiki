@@ -3,7 +3,7 @@
 * Parsers :
 	* [BNF Parser](BNF-Parser)
 	* [EBNF Parser](EBNF-parser)
-              * [EBNF rules grammar](EBNF-rules-grammar)
+        * [EBNF rules grammar](EBNF-rules-grammar)
 * [Lexers](Lexer)
 	* [Regex Lexer](RegexLexer)
 	* [Generic Lexer](GenericLexer)
