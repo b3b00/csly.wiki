@@ -1,3 +1,15 @@
+## lexer
+```
+IDENTIFIER : an id is a sequence of letters
+COLON : ":"
+ZEROORMORE : "*"
+ONEORMORE : "+"
+OPTION : "?"
+DISCARD : "[d]"
+LPAREN :"("
+RPAREN : ")";
+```
+## parser
 ```
 rule : IDENTIFIER COLON clauses
 
