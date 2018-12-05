@@ -14,6 +14,9 @@ The ```enum``` is listing all the possible tokens (no special constraint here ex
 
 Each ```enum``` value has a ```[Lexeme]``` attribute to mark it has a lexeme. 
 
+For better description look at the [Lexer section](GenericLexer)
+
+
 
 
 ### How to use ###
