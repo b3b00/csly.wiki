@@ -140,7 +140,7 @@ the parser returns a ParseResult instance containing the evaluation value or a l
     }
 ```
 
-### example of parsing using a parsing conteext   
+### example of parsing using a parsing context   
 
 A parse using a context is started using the ```ParseWithContext``` of the ```Parser```. the context can be of any type.  the example below extends the expression parser described above to allow the use of variable valued in a dictionary context.
 
