@@ -9,8 +9,6 @@ A parser is  of type Parser<TIn,TOut> where :
 * TIn is the enum token type as seen in [lexer page](https://github.com/b3b00/csly/wiki/Lexer)
 * TOut is the type of object produced bye the parser. Classicaly it will be an Asbtract Syntax Tree (AST) or it may be an int for an expression parser.
 
-
-
 ### Grammar definition ###
 
 
@@ -26,6 +24,13 @@ Once the wytaxic tree build, the methods of each rule will be used as a syntaxic
 Each methods takes as many parameters as rule clauses. Each parameter can be typed according to the return value of the clause :
 - for a terminal : the ```Token<T>``` corresponding to the token
 - for a non terminal : the result of the evaluation of the non terminal, i.e the value returned by the matching static method. As the parser output is typed (TOut as seen before) , the result of an evaluation for a non terminal is necessarily of type TOut.
+
+### Using a context during syntax tree visiting ###
+
+When visiting a syntax tree, we sometimes need some context. As an example, imagine an expression parser allowing the use of variables, which can initialized before parsing.
+In this case an additional parameter is passed at the end of each visitor method.
+And a dedicated ```ParseWithContext(source,context)``` method is used to start a parse with a context ([see below : example of parsing using a parsing context ](#example-of-parsing-using-a-parsing-context))
+
 
   
 ### partial example for a mathematical expression evaluator ###
@@ -133,6 +138,36 @@ the parser returns a ParseResult instance containing the evaluation value or a l
             r.Errors.ForEach(error => Console.WriteLine(error.ErrorMessage));
         }
     }
+```
+
+### example of parsing using a parsing conteext   
+
+A parse using a context is started using the ```ParseWithContext``` of the ```Parser```. the context can be of any type.  the example below extends the expression parser described above to allow the use of variable valued in a dictionary context.
+
+```c#
+// --------------------------------------------------
+//       the additional production rule for  a variable
+// --------------------------------------------------
+
+  [Production("primary_value : IDENTIFIER")]
+        public int OperandVariable(Token<ExpressionToken> identifier,Dictionary<string,int> context)
+        {
+            if (context.ContainsKey(identifier.Value))
+            {
+                return context[identifier.Value];
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+// --------------------------------------------------
+//       calling a parse
+// --------------------------------------------------
+
+var res = parser.ParseWithContext("2 + a", new Dictionary<string, int> {{"a", 2}}); // will return 2
+
 ```
 
 ### access lexer and parsers
