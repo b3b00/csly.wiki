@@ -21,7 +21,9 @@ public enum Extensions {
 #### Defining callbacks ####
 
 All callbacks are static method of a single  class. Callbacks are methods taking a ```Token<IN>``` as parameter and returning a ```Token<IN>```.
-Every callback method is tagged with the ```TokenCallback``` attribute. this attributes has 1 parameter which is the int value of the tokens enum.
+Every callback method is tagged with the ```TokenCallback``` attribute. this attributes has 1 parameter which is the int value of the tokens enum (sadly C# does not allow generics on attributes).
+
+
 
 ```c#
 
@@ -60,14 +62,62 @@ public class TestCallbacks
 
 ##### linking lexer to callbacks #####
 
+Once callbacks defined we can link the lexer enum to its callback class.
+THis is done with the ```CallBacks``` attribute on the lexer enum. It takes the type of the callbacks class as parameter
+
 ```c#
 
-public enum Extensions {
-	[Lexeme(GenericToken.Extension)] 
-	DATE,
-
-	[Lexeme(GenericToken.Double)] 
-	DOUBLE,
+[CallBacks(typeof(TestCallbacks))]
+public enum CallbackTokens
+{
+		...
 }
 
 ``` 
+
+##### Full example for a prolog identifiers management ##### 
+
+```C#
+
+[CallBacks(typeof(TestCallbacks))]
+public enum CallbackTokens
+{
+	[Lexeme(GenericToken.Identifier)] 
+	IDENTIFIER = 1,
+
+	VARIABLE = 2,
+
+	ATOM = 3
+}
+
+public class TestCallbacks
+    {
+
+		public enum CallbackTokens
+		{
+
+			 [Lexeme(GenericToken.Identifier)] 
+			 IDENTIFIER = 1,
+
+			 VARIABLE = 2,
+
+			 ATOM = 3
+
+		}
+
+        [TokenCallback((int)CallbackTokens.IDENTIFIER)]
+        public static Token<CallbackTokens> TranslateIdentifier(Token<CallbackTokens> token)
+        {
+            if (char.IsUpper(token.Value[0]))
+            {
+                token.TokenID = CallbackTokens.VARIABLE;
+            }
+			else {
+				token.TokenID = CallbackTokens.ATOM;
+			}
+            
+            return token;
+        } 
+        
+    }
+	```
