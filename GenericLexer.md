@@ -1,6 +1,15 @@
 ### Generic Lexer ### 
 The generic lexer aims at solving the performance issues with the Regex Lexer.
-The idea is to start from a limited set of classical lexemes and to refine this set to fit your needs. Those lexemes are recognize through a Finite State Machine, way more efficient than looping through a set of regexes.
+The idea is to start from a limited set of classical lexemes and to refine this set to fit your needs. 
+
+Those lexemes are recognize through a Finite State Machine, way more efficient than looping through a set of regexes.
+
+- [Generic Lexer ###](#generic-lexer)
+  - [Basic lexemes](#basic-lexemes)
+  - [Strings](#strings)
+  - [Comments](#comments)
+
+#### Basic lexemes
 
 The basic lexemes are :
  - ```GenericToken.Identifier```: an identifier. From version 2.0.3 ```Identifier``` accepts an extra parameter to specify an identifier pattern :
@@ -20,7 +29,7 @@ The basic lexemes are :
     * the value of the keyword or sugar token.
 
 
-#### strings
+#### Strings
 
 Strings lexeme definitions take 2 parameters :
   * a string delimiter char. Default is " (double quote)
@@ -60,16 +69,40 @@ For this you can simply apply many lexeme attribute with to the same enum value 
   
 
 
-### comments
+#### Comments
 
-The generic lexer offers support for comments. It introduces a special```c# [Comments(singleline, multilinestart, multilineend] ``àttribute on enum value that declares the comments delimiters :
-	* singleline : the single line comment delimiter ( "//" for all C derived languages)
-    * multilinestart  : the starting multi line comment delimiter ( "/*" in all C derived language)
-    * multilineend  : the closing multi line delimiter ( "/*" in all C derived language)
-    
+The generic lexer offers support for comments. 
+
 Comments are removed from the token stream before the parse start to ignore them.
 Nevertheless you can get them, for any special purpose, using directly the lexer.
-    
+
+
+*Comment eclaration*
+
+Comments use dedicated attributes on enum value that declares the comment delimiters
+
+
+```c#
+ [Comments(singleline, multilinestart, multilineend)] 
+ COMMENT,
+ ```
+* singleline : the single line comment delimiter ( "//" for all C derived languages)
+* multilinestart  : the starting multi line comment delimiter ( "/*" in all C derived language)
+* multilineend  : the closing multi line delimiter ( "/*" in all C derived language)
+
+```c#
+ [SingleLine(singleline)] 
+ SINGlE_LINE_COMMENT,
+ ```
+ * singleline : the single line comment delimiter ( "//" for all C derived languages)
+
+```c#
+ [MultiLineComment(multilinestart, multilineend)] 
+ MULTI_LINE_COMMENT,
+ ```
+* multilinestart  : the starting multi line comment delimiter ( "/*" in all C derived language)
+* multilineend  : the closing multi line delimiter ( "/*" in all C derived language)
+
 
 ### full example, for a dumb language (generic token based) ###
 ```c#
@@ -110,7 +143,7 @@ Nevertheless you can get them, for any special purpose, using directly the lexer
         [Lexeme(GenericToken.KeyWord, "or")]
         OR = 11,
 
-        [Lexeme(GenericToken.KeyWord, "(print)")]
+        [Lexeme(GenericToken.KeyWord, "print")]
         PRINT = 12,
 
         #endregion
