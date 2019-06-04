@@ -1,6 +1,6 @@
 ### Generic Lexer Callbacks ### 
 
-Sometimes it could be usefull to discriminate tokens after the lexer scan. 
+Sometimes it could be usefull to discriminate tokens after the lexer have scaned them. 
 For example [Prolog](https://fr.wikipedia.org/wiki/Prolog) discriminates variable and atom identifier base on the first letter (upper case for variables, and lower for atoms)
 GenericLexer does not allow many pattern for identifier, so we can hook the lexer result before it get send to the parser and subtype tokens as wanted.
 
