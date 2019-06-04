@@ -126,10 +126,14 @@ Groups can also be optional using the ```?``` operator. Then the returned value 
 ### ignoring syntax sugar tokens
 
 Sometimes tokens do not bring any semantic value. Their only value is to denotes syntaxic structure.
+
 For example in C like language, brackets ('{') only denotes beginning of blocks but does add any other information. Their only use is to guide the syntax parser. 
 So we proposed a way to dismiss this tokens on the visitor methods.
+
 the ```[d]``` (d for discard) modifier marks a token as ignored.
-here is an exemple for a C block statement:
+```[d]``` modifier only make sens when applied to a token. If applied to a nonterminal it will simply be ignored.
+
+Here is an exemple for a C block statement:
 
 ```c#
         [Production("block: LBRACKET [d] statement* RBRACKET [d]")]
