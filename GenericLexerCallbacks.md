@@ -79,7 +79,7 @@ public enum CallbackTokens
 
 ```C#
 
-[CallBacks(typeof(TestCallbacks))]
+[CallBacks(typeof(PrologTokensCallbacks))]
 public enum PrologTokens
 {
 	[Lexeme(GenericToken.Identifier)] 
