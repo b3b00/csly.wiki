@@ -93,18 +93,6 @@ public enum PrologTokens
 public class TestCallbacks
 {
 
-	public enum CallbackTokens
-	{
-
-			[Lexeme(GenericToken.Identifier)] 
-			IDENTIFIER = 1,
-
-			VARIABLE = 2,
-
-			ATOM = 3
-
-	}
-
 	[TokenCallback((int)CallbackTokens.IDENTIFIER)]
 	public static Token<CallbackTokens> TranslateIdentifier(Token<CallbackTokens> token)
 	{
