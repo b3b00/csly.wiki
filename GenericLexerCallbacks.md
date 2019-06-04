@@ -27,36 +27,36 @@ Every callback method is tagged with the ```TokenCallback``` attribute. this att
 
 ```c#
 
+public enum CallbackTokens
+{
+
+	[Lexeme(GenericToken.Identifier)] 
+	IDENTIFIER = 1,
+
+	VARIABLE = 2,
+
+	ATOM = 3
+
+}
+
 public class TestCallbacks
-    {
+{
 
-		public enum CallbackTokens
+	[TokenCallback((int)CallbackTokens.IDENTIFIER)]
+	public static Token<CallbackTokens> TranslateIdentifier(Token<CallbackTokens> token)
+	{
+		if (char.IsUpper(token.Value[0]))
 		{
-
-			 [Lexeme(GenericToken.Identifier)] 
-			 IDENTIFIER = 1,
-
-			 VARIABLE = 2,
-
-			 ATOM = 3
-
+			token.TokenID = CallbackTokens.VARIABLE;
 		}
-
-        [TokenCallback((int)CallbackTokens.IDENTIFIER)]
-        public static Token<CallbackTokens> TranslateIdentifier(Token<CallbackTokens> token)
-        {
-            if (char.IsUpper(token.Value[0]))
-            {
-                token.TokenID = CallbackTokens.VARIABLE;
-            }
-			else {
-				token.TokenID = CallbackTokens.ATOM;
-			}
-            
-            return token;
-        } 
-        
-    }
+		else {
+			token.TokenID = CallbackTokens.ATOM;
+		}
+		
+		return token;
+	} 
+	
+}
 
 ``` 
 
