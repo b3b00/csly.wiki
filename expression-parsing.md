@@ -8,13 +8,19 @@ Writing an expression grammar is a tedious task. A recursive descent parser is h
 An expression operation is noted using the ```[Operation(token, affix, associativity, precedence)]``` attribute where
 
  * ```token``` is the int value of a token ( C# does not support generics on attributes. May be coming with C# 8)
+
+
  * ```affix``` is the affix of the expression :
    - ```Affix.PreFix``` : for prefix operators such as : ```- 3```
    - ```Affix.PostFix``` : for postfix operators such as  : ```i ++```
    - ```Affix.InFix``` : for infix operators such as : ``` 2 + 2 ```   
+
+
  * ```associativity``` is an Associativity enum member
    - ```Associativity.Right``` for right associativity
    -  ```Associativity.Left``` for left associativity
+
+
  * ```precedence``` is an int stating the precedence level : the higher the int is the higher the precedence is.
 Each attribute is associated to a method that will act as the syntax tree visitor for the matching operation.
 
