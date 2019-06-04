@@ -7,7 +7,7 @@ Writing an expression grammar is a tedious task. A recursive descent parser is h
 
 An expression operation is noted using the [Operation(token, arity, associativity, precedence)] attribute where
 
- * ```token``` is the int value of a token ( C# Ford notre support generics un Attributs. Mat ne coming with C# 8)
+ * ```token``` is the int value of a token ( C# does not support generics on attributes. May be coming with C# 8)
  * ```affix``` is the affix of the expression :
    - ```Affix.PreFix``` : for prefix operators such as ```- 3```
    - ```Affix.PostFix``` : for postfix operators such as ```i ++```
