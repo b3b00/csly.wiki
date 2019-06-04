@@ -27,7 +27,7 @@ Every callback method is tagged with the ```TokenCallback``` attribute. this att
 
 ```c#
 
-public enum CallbackTokens
+public enum PrologTokens
 {
 
 	[Lexeme(GenericToken.Identifier)] 
@@ -39,18 +39,18 @@ public enum CallbackTokens
 
 }
 
-public class TestCallbacks
+public class PrologTokensCallbacks
 {
 
-	[TokenCallback((int)CallbackTokens.IDENTIFIER)]
-	public static Token<CallbackTokens> TranslateIdentifier(Token<CallbackTokens> token)
+	[TokenCallback((int)PrologTokens.IDENTIFIER)]
+	public static Token<PrologTokens> TranslateIdentifier(Token<CallbackTokens> token)
 	{
 		if (char.IsUpper(token.Value[0]))
 		{
-			token.TokenID = CallbackTokens.VARIABLE;
+			token.TokenID = PrologTokens.VARIABLE;
 		}
 		else {
-			token.TokenID = CallbackTokens.ATOM;
+			token.TokenID = PrologTokens.ATOM;
 		}
 		
 		return token;
@@ -80,7 +80,7 @@ public enum CallbackTokens
 ```C#
 
 [CallBacks(typeof(TestCallbacks))]
-public enum CallbackTokens
+public enum PrologTokens
 {
 	[Lexeme(GenericToken.Identifier)] 
 	IDENTIFIER = 1,
@@ -91,33 +91,33 @@ public enum CallbackTokens
 }
 
 public class TestCallbacks
-    {
+{
 
-		public enum CallbackTokens
+	public enum CallbackTokens
+	{
+
+			[Lexeme(GenericToken.Identifier)] 
+			IDENTIFIER = 1,
+
+			VARIABLE = 2,
+
+			ATOM = 3
+
+	}
+
+	[TokenCallback((int)CallbackTokens.IDENTIFIER)]
+	public static Token<CallbackTokens> TranslateIdentifier(Token<CallbackTokens> token)
+	{
+		if (char.IsUpper(token.Value[0]))
 		{
-
-			 [Lexeme(GenericToken.Identifier)] 
-			 IDENTIFIER = 1,
-
-			 VARIABLE = 2,
-
-			 ATOM = 3
-
+			token.TokenID = CallbackTokens.VARIABLE;
 		}
-
-        [TokenCallback((int)CallbackTokens.IDENTIFIER)]
-        public static Token<CallbackTokens> TranslateIdentifier(Token<CallbackTokens> token)
-        {
-            if (char.IsUpper(token.Value[0]))
-            {
-                token.TokenID = CallbackTokens.VARIABLE;
-            }
-			else {
-				token.TokenID = CallbackTokens.ATOM;
-			}
-            
-            return token;
-        } 
-        
-    }
+		else {
+			token.TokenID = CallbackTokens.ATOM;
+		}
+		
+		return token;
+	} 
+	
+}
 	```
