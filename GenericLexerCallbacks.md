@@ -90,7 +90,7 @@ public enum PrologTokens
 	ATOM = 3
 }
 
-public class TestCallbacks
+public class PrologTokensCallbacks
 {
 
 	[TokenCallback((int)CallbackTokens.IDENTIFIER)]
