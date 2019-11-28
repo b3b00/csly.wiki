@@ -1,26 +1,35 @@
-### Generic Lexer ### 
-The generic lexer aims at solving the performance issues with the Regex Lexer.
-The idea is to start from a limited set of classical lexemes and to refine this set to fit your needs. 
+### Generic Lexer ###
+The generic lexer aims at solving the performance issues with the Regex Lexer. The idea is to start from a limited set of classical lexemes and to refine this set to fit your needs. 
 
 Those lexemes are recognize through a Finite State Machine, way more efficient than looping through a set of regexes.
 
-- [Generic Lexer ###](#generic-lexer)
+- [Generic Lexer](#generic-lexer)
+  - [Lexer configuration](#lexer-configuration)
   - [Basic lexemes](#basic-lexemes)
   - [Strings](#strings)
   - [Comments](#comments)
 
+#### Lexer configuration
+
+The lexer can be configured with a `[Lexer]` attribute, and is available from version 2.4.0.6. The `[Lexer]` attribute has several properties:
+  - `IgnoreWS`: Ignore whitespace characters. If `false`, any whitespace occuring in the lexed text must be explicitly handled in the lexer. Default is `true`.
+  - `IgnoreEOL`: Ignore end of line characters. If `false`, any end of line characters occuring in the lexed text must be explicitly handled in the lexer. Default is `true`.
+  - `WhiteSpace`: An array of characters that are considered whitespace if `IgnoreWS` is `true`. Default is ' ' (space) and '\t` (tab).
+  - `KeyWordIgnoreCase`: If `true`, any keywords (`[Lexeme(GenericToken.Keyword, "...")]`) are matched ignoring case. That is, the keyword `if` also matches `IF`, `If`, etc. Default is `false`.
+
 #### Basic lexemes
 
 The basic lexemes are :
- - ```GenericToken.Identifier```: an identifier. From version 2.0.3 ```Identifier``` accepts an extra parameter to specify an identifier pattern :
-	- ```IdentifierType.Alpha``` : only alpha  characters (default value, only pattern available before version 2.0.3)
-	- ```IdentifierType.AlphaNum``` : starting with an alpha char and then alpha or numeric char
-	- ```IdentifierType.AlphaNumDash``` : starting with an alpha or '_'(underscore) char and then alphanumeric or '-'(minus) or '_' (underscore) char
- - ```GenericToken.String``` : a classical string delimited by double quotes ". See below for more details.
- - ```GenericToken.Int``` : an int (i.e. a serie of one or more digit)
- - ```GenericToken.Double``` : a float number (decimal separator is dot '.' )
- - ```GenericToken.keyWord``` : a keyword is an identifier with a special meaning (it comes with the same constraint as the ```GenericToken.Identifier```. here again performance comes at the price of less flexibility. This lexeme is configurable.
- - ```GenericToken.SugarToken``` : a general purpose lexeme with no special constraint except the use of a leading alpha char. this lexer is configurable.
+ - `GenericToken.Identifier`: An identifier. From version 2.0.3 `Identifier` accepts an extra parameter to specify an identifier pattern:
+	- `IdentifierType.Alpha`: Only alpha characters (default value, only pattern available before version 2.0.3).
+	- `IdentifierType.AlphaNum`: Starting with an alpha char and then alpha or numeric char.
+	- `IdentifierType.AlphaNumDash`: Starting with an alpha or '\_' (underscore) char and then alphanumeric or '-'(minus) or '\_' (underscore) char.
+	- `IdentifierType.Custom`: Accepts two parameters; the _starting_ character pattern and the _rest_ character pattern. The pattern string contains '_c_' (allowed char) and '_l-u_' (allowed char range). If '-' (dash) should be an allowed char, it should be the first character in the pattern. An example that duplicates `IdentifierType.AlphaNumDash` is `[Lexeme(GenericToken.Identifier, IdentifierType.Custom, "_A-Za-z", "-_0-9A-Za-z")]`. _(From version 2.4.0.6)_
+ - `GenericToken.String`: A classical string delimited by double quotes ". See below for more details.
+ - `GenericToken.Int`: An int (i.e. a serie of one or more digit).
+ - `GenericToken.Double`: A float number (decimal separator is dot '.').
+ - `GenericToken.KeyWord`: A keyword is an identifier with a special meaning (it comes with the same constraint as the `GenericToken.Identifier`. Here again performance comes at the price of less flexibility. This lexeme is configurable.
+ - `GenericToken.SugarToken`: A general purpose lexeme with no special constraint except the use of a leading alpha char. This lexer is configurable.
  
  To build a generic lexer Lexeme attribute we have 2 different constructors:
   - static generic lexeme. this constructor allows to do a 1 to 1 mapping between a generic token and your lexer token. It uses only one parameter that is the mapped generic token :			```[Lexeme(GenericToken.String)]``` (static lexemes are String, Int , Double  and Identifier)  
@@ -37,13 +46,11 @@ Strings lexeme definitions take 2 parameters :
 
   *examples*
 ```c#
-
     // matches 'hello \' world' => 'hello ' world'
   [Lexeme(GenericToken.String,"'","\\")]
   STRING
 ```
-or 
-
+or
 ```c#
   // matches 'that''s my hello world' => 'that's my hello world'
   [Lexeme(GenericToken.String,"'","'")]
@@ -57,16 +64,13 @@ For instance you should want to match double quote delimited string as well as s
 For this you can simply apply many lexeme attribute with to the same enum value : 
 
 ```c#
-
     // matches 'hello \' world' => 'hello ' world'
     // as well as "hello \" world" => "hello " world"
     [Lexeme(GenericToken.String,"'","'")]
     [Lexeme(GenericToken.String,"'","\\")]
     STRING
-
 ```
 
-  
 
 
 #### Comments
@@ -77,7 +81,7 @@ Comments are removed from the token stream before the parse start to ignore them
 Nevertheless you can get them, for any special purpose, using directly the lexer.
 
 
-*Comment eclaration*
+*Comment declaration*
 
 Comments use dedicated attributes on enum value that declares the comment delimiters
 
@@ -104,7 +108,7 @@ Comments use dedicated attributes on enum value that declares the comment delimi
 * multilineend  : the closing multi line delimiter ( "/*" in all C derived language)
 
 
-### full example, for a dumb language (generic token based) ###
+### Full example, for a dumb language (generic token based) ### <!-- omit in toc --> 
 ```c#
   public enum WhileTokenGeneric
     {
