@@ -140,8 +140,20 @@ public class AlternateChoiceTestTerminal
 ```
 
 ⚠️  __Warning !__ a choice group can only contain terminal or non-terminal and they can not be mixed.
-Repeated choice groups ar not allowed.
 
+? + and * modifiers are allowed :
+
+```c#
+
+public class AlternateChoiceTestTerminal
+    {
+        [Production("choice : [ a | b | c]*")]
+        public string Choice(List<Token<OptionTestToken>> c)
+        {
+            return c.Value;
+        }
+    }
+```
 
 ### ignoring syntax sugar tokens
 
