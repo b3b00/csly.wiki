@@ -139,8 +139,8 @@ public class AlternateChoiceTestTerminal
     }
 ```
 
-⚠️  __Warning !__ in a same choice group terminal and non terminal can not be mixed.
-Repeater can not be use inside and outside of a alternate group.
+⚠️  __Warning !__ a choice group can only contain terminal or non-terminal and they can not be mixed.
+Repeated choice groups ar not allowed.
 
 
 ### ignoring syntax sugar tokens
