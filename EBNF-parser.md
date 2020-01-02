@@ -122,6 +122,25 @@ Groups can also be optional using the ```?``` operator. Then the returned value 
         }
 ```
 
+### alternate choice
+
+In some case you just don't want to write many production rules when those rules only differ with a single terminal or non terminal clause.
+For these case you can use the | operator.
+Alternate choices are grouped together between brackets [ ... ]. a pipe | separate each different choice :
+```c#
+
+public class AlternateChoiceTestTerminal
+    {
+        [Production("choice : [ a | b | c]")]
+        public string Choice(Token<OptionTestToken> c)
+        {
+            return c.Value;
+        }
+    }
+```
+
+Caution ! in a same choice group terminal and non terminal can not be mixed.
+
 
 ### ignoring syntax sugar tokens
 
