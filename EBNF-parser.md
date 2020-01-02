@@ -139,7 +139,7 @@ public class AlternateChoiceTestTerminal
     }
 ```
 
-Caution ! in a same choice group terminal and non terminal can not be mixed.
+__Caution !__ in a same choice group terminal and non terminal can not be mixed.
 
 
 ### ignoring syntax sugar tokens
