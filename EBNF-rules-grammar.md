@@ -23,6 +23,14 @@ clause : IDENTIFIER ONEORMORE
 clause : IDENTIFIER OPTION
 clause : IDENTIFIER DISCARD
 clause : IDENTIFIER
+clause : choiceclause
+clause : choiceclause DISCARD
+
+# alternate choice
+
+choiceclause : LCROG  choices RCROG
+choices : IDENTIFIER
+choices : IDENTIFIER OR choices
 
 # group
 
