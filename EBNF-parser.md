@@ -161,8 +161,8 @@ terminal (and only terminal) choice group can be ignored with the [d] specifier 
 
 public class AlternateChoiceTestTerminal
     {
-        [Production("choice : [ a | b | c]*")]
-        public string Choice(List<Token<OptionTestToken>> c)
+        [Production("choice : a [ a | b | c] [d]")]
+        public string Choice(Token<OptionTestToken> firstTokenOnly )
         {
             return c.Value;
         }
