@@ -155,6 +155,20 @@ public class AlternateChoiceTestTerminal
     }
 ```
 
+terminal (and only terminal) choice group can be ignored with the [d] specifier (see [ignoring syntax sugar tokens](#ignoring-syntax-sugar-tokens)):
+
+```c#
+
+public class AlternateChoiceTestTerminal
+    {
+        [Production("choice : [ a | b | c]*")]
+        public string Choice(List<Token<OptionTestToken>> c)
+        {
+            return c.Value;
+        }
+    }
+```
+
 ### ignoring syntax sugar tokens
 
 Sometimes tokens do not bring any semantic value. Their only value is to denotes syntaxic structure.
