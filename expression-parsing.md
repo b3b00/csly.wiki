@@ -7,7 +7,9 @@ Writing an expression grammar is a tedious task. A recursive descent parser is h
 
 An expression operation is noted using the ```[Operation(token, affix, associativity, precedence)]``` attribute where
 
- * ```token``` is the int value of a token ( C# does not support generics on attributes. May be coming with C# 8)
+ * ```token``` is 
+   * the int value of a token ( C# does not support generics on attributes. May be coming with C# 8)
+   * or the string representation of the token.
 
 
  * ```affix``` is the affix of the expression :
@@ -31,7 +33,7 @@ public class SimpleExpressionParser
     {
     
         [Operation((int)ExpressionToken.PLUS, Affix.InFix, Associativity.Right, 10)]
-        [Operation((int)ExpressionToken.MINUS, Affix.InFix,, Associativity.Left, 10)]
+        [Operation("MINUS", Affix.InFix,, Associativity.Left, 10)]
         public int binaryTermExpression(int left, Token<ExpressionToken> operation, int right)
         {
             int result = 0;
@@ -53,7 +55,7 @@ public class SimpleExpressionParser
 
         
         [Operation((int)ExpressionToken.TIMES, Affix.InFix,, Associativity.Right, 50)]
-        [Operation((int)ExpressionToken.DIVIDE, Affix.InFix, Associativity.Left, 50)]
+        [Operation("DIVIDE", Affix.InFix, Associativity.Left, 50)]
         public int binaryFactorExpression(int left, Token<ExpressionToken> operation, int right)
         {
             int result = 0;
