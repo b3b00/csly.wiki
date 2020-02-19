@@ -32,7 +32,9 @@ for example here is a basic example for a numeric expression parser :
 public class SimpleExpressionParser
     {
     
+        // using token int value
         [Operation((int)ExpressionToken.PLUS, Affix.InFix, Associativity.Right, 10)]
+        // using token string representation
         [Operation("MINUS", Affix.InFix,, Associativity.Left, 10)]
         public int binaryTermExpression(int left, Token<ExpressionToken> operation, int right)
         {
