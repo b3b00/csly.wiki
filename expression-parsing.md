@@ -54,7 +54,9 @@ public class SimpleExpressionParser
         }
 
         
+        // using token int value
         [Operation((int)ExpressionToken.TIMES, Affix.InFix,, Associativity.Right, 50)]
+        // using token string representation
         [Operation("DIVIDE", Affix.InFix, Associativity.Left, 50)]
         public int binaryFactorExpression(int left, Token<ExpressionToken> operation, int right)
         {
