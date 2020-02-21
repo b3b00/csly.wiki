@@ -30,6 +30,7 @@ Each methods takes as many parameters as rule clauses. Each parameter can be typ
 When visiting a syntax tree, we sometimes need some context. As an example, imagine an expression parser allowing the use of variables, which can initialized before parsing.
 In this case an additional parameter is passed at the end of each visitor method.
 And a dedicated ```ParseWithContext(source,context)``` method is used to start a parse with a context ([see below : example of parsing using a parsing context ](#example-of-parsing-using-a-parsing-context))
+This context is a way to ensure that the parser is thread-safe as it avoids use any state in the visitor methods. 
 
 
   
