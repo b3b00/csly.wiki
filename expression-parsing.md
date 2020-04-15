@@ -3,6 +3,11 @@
 ## defining expressions grammar 
 Writing an expression grammar is a tedious task. A recursive descent parser is hard to maintain when parsing expressions with multiple precedence levels. So CSLY offers a way to express expression parsing using only operator tokens and precedence level. CSLY will then generates production rules to parse expressions.
 
+⚠️ When using expressions generator you MUST build the grammar with ```EBNF_LL_RECURSIVE_DESCENT```type as : 
+```c#
+Parser = builder.BuildParser(parserInstance, ParserType.EBNF_LL_RECURSIVE_DESCENT, StartingRule); 
+```
+
 ### operations
 
 An expression operation is noted using the ```[Operation(token, affix, associativity, precedence)]``` attribute where
