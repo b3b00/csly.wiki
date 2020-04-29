@@ -24,7 +24,7 @@ or with dotnet core
 ## scan expressions and extract token
 
 the first stage of a parser is the scanning step. From a source it extract tokens  or words of the language.
-An expression language as few words :
+Our language has really few words :
  * numbers : we will stay with integers
  * the + operator
  * that's all
