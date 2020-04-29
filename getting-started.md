@@ -103,7 +103,9 @@ public class SomeClass {
 
         var parserInstance = new ExpressionParser();
         var builder = new ParserBuilder<ExpressionToken, int>();
-        Parser = builder.BuildParser(parserInstance, ParserType.LL_RECURSIVE_DESCENT, "expression").Result;
+        var Parser = builder.BuildParser(parserInstance, ParserType.LL_RECURSIVE_DESCENT, "expression").Result;
+
+        return Parser;
     }
 
 }
@@ -112,11 +114,28 @@ public class SomeClass {
 ### parse an addition
 
 ```c#
-public class Test {
+public class SomeTest {
 
     public void TestCSLY() {
-        int x = Parser.Parse("42+42");
-        // x == 84
+
+        string expression = "42  + 42";
+
+        var Parser = SomeClass.GetParser();
+        var r = Parser.Parse(expression);
+
+        if (!r.IsError && r.Result != null && r.Result is int)
+        {
+            Console.WriteLine($"result of <{expression}>  is {(int)r.Result}");
+            // outputs : result of <42 + 42>  is 84"
+        }
+        else
+        {
+            if (r.Errors !=null && r.Errors.Any())
+            {
+                // display errors
+                r.Errors.ForEach(error => Console.WriteLine(error.ErrorMessage));
+            }
+        }
     }
 
 }
