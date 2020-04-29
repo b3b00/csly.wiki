@@ -2,7 +2,7 @@
 
 ## the project
 
-This getting started will guide us in the implementation of really really simple parser : its goal is to parse additions and returns the sum.
+This getting started will guide us through the implementation of really really simple parser : its goal is to parse additions and returns the sum.
 
 For example 
 ```
