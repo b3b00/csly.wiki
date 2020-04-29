@@ -6,7 +6,7 @@ This getting started will guide us through the implementation of really really s
 
 For example 
 ```
-1 + 2 + 3 
+"1 + 2 + 3"
 will be parsed to 
 6
 ```
