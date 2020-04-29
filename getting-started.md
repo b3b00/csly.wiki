@@ -1,5 +1,3 @@
-# Getting Started
-
 ## the project
 
 This getting started will guide us through the implementation of really really simple parser : its goal is to parse additions and returns the sum.
