@@ -95,7 +95,7 @@ Comments use dedicated attributes on enum value that declares the comment delimi
 * multilineend  : the closing multi line delimiter ( "/*" in all C derived language)
 
 ```c#
- [SingleLine(singleline)] 
+ [SingleLineComment(singleline)] 
  SINGlE_LINE_COMMENT,
  ```
  * singleline : the single line comment delimiter ( "//" for all C derived languages)
