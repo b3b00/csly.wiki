@@ -103,6 +103,26 @@ The expression parser generator need to identify a production rule for operands 
         return value.IntValue;
     }
 ```
+
+You can define many ```[Operand]``` visitor methods. As in : 
+
+```c# 
+    [Operand]
+    [Production("operand : INT")]
+    public int operand(Token<ExpressionToken> value)
+    {
+        return value.IntValue;
+    }
+
+    [Operand]
+    [Production("operand : double")]
+    public int operand(Token<ExpressionToken> value)
+    {
+        return value.IntValue;
+    }
+```
+
+
 ### using the expression parser
 
 CSLY generates a non terminal named ```<ParserClassName>_expressions``` where ```<ParserClassName>``` is the C# parser class name (case sensitive). ```SimpleExpressionParser_expressions``` for the above example.
