@@ -108,14 +108,14 @@ You can define many ```[Operand]``` visitor methods. As in :
 
 ```c# 
     [Operand]
-    [Production("operand : INT")]
+    [Production("operand_int : INT")]
     public int operand(Token<ExpressionToken> value)
     {
         return value.IntValue;
     }
 
     [Operand]
-    [Production("operand : double")]
+    [Production("operand_double : double")]
     public int operand(Token<ExpressionToken> value)
     {
         return value.IntValue;

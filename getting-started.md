@@ -50,7 +50,8 @@ our grammar is quite easy (BNF notation) :
 
 ```
 expression : INT 
-expression : expression PLUS expression
+expression : term PLUS expression
+term : INT
 
 ```
 
@@ -59,7 +60,7 @@ Visitor methods have the following properties :
   * return type is the type of the parse result : ```int``` for our language
   * parameters matches each clause of the right hand side of a rule
 
-**TODO : distinction entre token et nt**
+>#  ⚠️ read carefully the [typing section](typing) to correctly write your visitor methods
 
 here is the visitor for the first rule
 ```c#
@@ -84,6 +85,11 @@ public class ExpressionParser
         [Production("expression : term PLUS expression")]
         public int Expression(int left, Token<ExpressionToken> operatorToken, int right) {
             return left + right;
+        }
+
+        [Production("term : INT")]
+        public int Expression(Token<ExpressionToken> intToken) {
+            return intToken.IntValue;
         }
     }
 ```
