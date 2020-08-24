@@ -1,6 +1,7 @@
  **Menu**
 * [Home](home)
 * Parsers :
+	* [parser typing](typing)
 	* [BNF Parser](BNF-Parser)
 	* [EBNF Parser](EBNF-parser)
         * [EBNF rules grammar](EBNF-rules-grammar)
