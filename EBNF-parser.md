@@ -40,7 +40,7 @@ you can use EBNF notation :
 
  the '?' modifier allow optional token or non-erminal.
   * for tokens the ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
-  * for nonterminal the visitor method get an ```OptionValue<TOut>``` instead of TOut. Then the parameter can be tested for emptyness with IsNone property. 
+  * for nonterminal the visitor method get an ```ValueOption<TOut>``` instead of TOut. Then the parameter can be tested for emptyness with IsNone property. 
 
  ```c#
 //option token
