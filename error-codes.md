@@ -16,6 +16,14 @@ All error code are defined in [ErrorCodes.cs](https://github.com/b3b00/csly/blob
 | LEXER_TOO_MANY_SINGLELINE_COMMNENT    | 5 | cannot define many single line comment with ```[SingleLineComment]``` attribute||
 | LEXER_CANNOT_MIX_COMMENT_AND_SINGLE_OR_MULTI     | 6 | can not mix ```[Comment]``` with ```[MultiLineComment]``` or ```[SingleLineComment]``` |
 | LEXER_SAME_VALUE_USED_MANY_TIME      | 7 | the same int value have been used for many lexeme. this could lead to misbehaving  lexer|
+|LEXER_STRING_DELIMITER_MUST_BE_1_CHAR |   8|  a string delimiter must be exactly 1 char long   |
+|LEXER_STRING_DELIMITER_CANNOT_BE_LETTER_OR_DIGIT |   9|  a string delimiter cannot be a letter or digit |
+|LEXER_STRING_ESCAPE_CHAR_MUST_BE_1_CHAR |   10|  a string escape char must be exactly 1 char long   |
+|LEXER_STRING_ESCAPE_CHAR_CANNOT_BE_LETTER_OR_DIGIT |   11| a string escape char cannot be a letter or digit    |
+|LEXER_CHAR_DELIMITER_MUST_BE_1_CHAR |   12|  a char delimiter must be exactly 1 char long   |
+|LEXER_CHAR_DELIMITER_CANNOT_BE_LETTER |   13|   a char delimiter cannot be a letter or digit  |
+|LEXER_CHAR_ESCAPE_CHAR_MUST_BE_1_CHAR |   14|  a char escape char must be exactly 1 char long    |
+|LEXER_CHAR_ESCAPE_CHAR_CANNOT_BE_LETTER_OR_DIGIT |   15|   a char escape char cannot be a letter or digit  |
 
 ## parser
 
