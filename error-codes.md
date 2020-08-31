@@ -24,7 +24,7 @@ All error code are defined in [ErrorCodes.cs](https://github.com/b3b00/csly/blob
 | PARSER_UNKNOWN_ERROR | 100|  an unknown error occured   |
 | PARSER_MISSING_OPERAND | 101|  when using parser expression generator an ```|Operand]``` is mandatory    |
 | PARSER_REFERENCE_NOT_FOUND | 102 | a rule references a non terminal that is not defined     |
-| PARSER_MIXED_CHOICES | 103| a choice clause ( exemple : ```[ A | B | C]```) mixed terminal and non terminal (see [alternat choice](EBNF-parser#alternate-choice))   |
+| PARSER_MIXED_CHOICES | 103| a choice clause can not mix terminal and non terminal (see [alternat choice](EBNF-parser#alternate-choice))   |
 | PARSER_NON_TERMINAL_CHOICE_CANNOT_BE_DISCARDED | 104| a non terminal choice clause can not e discarded (see [alternat choice](EBNF-parser#alternate-choice))     |
 | PARSER_INCORRECT_VISITOR_RETURN_TYPE | 105|  visitor return type does not respect typing rules (see [typing](typing)))   |
 | PARSER_INCORRECT_VISITOR_PARAMETER_TYPE | 106| visitor parameter type does not respect typing rules (see [typing](typing)))    |
