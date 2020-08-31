@@ -4,6 +4,7 @@ CSLY comes with  two kinds of lexer :
  * a [regex based lexer](RegexLexer) inpired by this  [post](https://blogs.msdn.microsoft.com/drew/2009/12/31/a-simple-lexer-in-c-that-uses-regular-expressions/) 
 So it's not a very efficient lexer. Indeed this lexer is slow and is the bottleneck of the whole lexer/parser.  
  * **from version 2.0.0**, a "[GenericLexer](GenericLexer)" that is an FSM backed lexer designed for performance though restricting the lexer. 
+ * Generic and Regex lexemes can not be mixed 
 
 
 ### General configuration ###
