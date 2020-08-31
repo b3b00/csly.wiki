@@ -15,7 +15,7 @@ All error code are defined in [ErrorCodes.cs](https://github.com/b3b00/csly/blob
 | LEXER_TOO_MANY_MULTILINE_COMMNENT    | 4 |cannot define many multi line comment with ```[MultiLineComment]``` attribute| |
 | LEXER_TOO_MANY_SINGLELINE_COMMNENT    | 5 | cannot define many single line comment with ```[SingleLineComment]``` attribute||
 | LEXER_CANNOT_MIX_COMMENT_AND_SINGLE_OR_MULTI     | 6 | can not mix ```[Comment]``` with ```[MultiLineComment]``` or ```[SingleLineComment]``` |
-| LEXER_SAME_VALUE_USED_MANY_TIME      | 7 | the same int value have been used for many lexeme. this could lead to misbehiouving  lexer|
+| LEXER_SAME_VALUE_USED_MANY_TIME      | 7 | the same int value have been used for many lexeme. this could lead to misbehaving  lexer|
 
 ## parser
 
