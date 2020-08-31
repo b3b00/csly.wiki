@@ -89,7 +89,7 @@ a mathematical parser calculate a mathematical expression. It takes a string as 
 ``` 
 ## Building a parser and using it ##
 
-as we 've seen above a parser is declared on a single class with static methods that address (the lexer is defined in an enum):
+as we 've seen above a parser is declared on a single class with  methods that address (the lexer is defined in an enum):
 
 
 - grammar rules (with the ```[Production("")]``` attribute )
@@ -103,16 +103,37 @@ Once the class with all its methods has been written, it can be used to build th
     - ```ParserType.EBNF_LL_RECURSIVE_DESCENT``` : a [EBNF](https://fr.wikipedia.org/wiki/Extended_Backus-Naur_Form) notation grammar parser. EBNF notation provides additional multiplier notation (* and + for now)
 3. the root rule for the parser.   
 
-the parser is typed according to the token type.
+The parser is typed according to the token type and parser return type.
+
+When calling ParserBuilder.BuildParser() you get :
+* a flag stating if parser has correctly been built.
+* a parser if everything went fine.
+* a list of errors if something went bad. Errors contain 
+    * an error code : seed [error code](error-codes).       
+    * an error message. 
+
 
 ```c#
+Parser<ExpressionToken,int> parser = null;
+
 ExpressionParser expressionParserDefinition = new ExpressionParser()
 // here see the typing :
 //  ExpressionToken is the token enum type
 //  int is the type of a parse evaluation
-Parser<ExpressionToken,int> Parser = ParserBuilder.BuildParser<ExpressionToken,int>(expressionParserDefinition,
+BuildResult<Parser<WhileToken, WhileAST>> ParserResult = ParserBuilder.BuildParser<ExpressionToken,int>(expressionParserDefinition,
                                                                             ParserType.LL_RECURSIVE_DESCENT,
                                                                             "expression");
+if (parserResult.IsOk) {
+    // everythin'fine : we have a configured parser
+    parser = parserResult.Result;
+}
+else {
+    // something's wrong
+    foreach(var error in parserResult.Errors) {
+        Console.WriteLine($"{error.Code} : {error.Message}");
+    }    
+}
+
 
 
 then calling 
