@@ -84,7 +84,7 @@ Groups only accept following items :
   * terminals : ```TERM```
   * discared terminals : ```TERM[d]```
   * non terminals : ```nonterm```
-  * choices : ```[ SOME | TERM |OR | OTHER ]```
+  * choices : ```[ SOME | TERM |OR | OTHER ]``` (see [alternate choices](#alternate choice) )
 
 Modifiers are not allowed within a group (except discard on terminals).
 the matching method parameter for a group is a ```Group<TIn,TOut>```. A ```Group<TIn,TOut>``` is a list of ```Token<IN>``` or ```TOut```. Values in the Group are listed in the same order as their corresping clauses. ```Group<TIn,TOut>``` exposes method to ease access to values. 
