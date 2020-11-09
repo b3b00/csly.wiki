@@ -7,6 +7,7 @@
 	* [EBNF Parser](EBNF-parser)
         * [EBNF rules grammar](EBNF-rules-grammar)
     * [View syntax tree](ViewSyntaxTree)
+    * [About Left Recursion](LeftRecursion)
 * [Lexers](Lexer)
 	* [Regex Lexer](RegexLexer)
 	* [Generic Lexer](GenericLexer)
