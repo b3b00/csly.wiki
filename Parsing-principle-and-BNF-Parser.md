@@ -1,4 +1,24 @@
 
+### General principle
+
+#### Concrete Syntax Tree (CST) production
+
+According to grammar production rules CSLY will produce a concrete syntax tree (nodes ar non-terminal and leaves ar terminals)
+
+#### Grammar definition and visiting CST. 
+
+Once the CST is built, CSLY provides a way to visit it with C# methods.
+
+Grammar rules and visitor methods are defined in a single C# class.
+each method is associated to the production rule that it is in charge to visit.
+See [grammar definition](BNF-Parser#grammar-definition) below for further details.
+
+#### Getting the CST
+You can retrieve the whole CST: see [View syntax tree](ViewSyntaxTree).
+Even though possible, using the visitor mechanism may be way simpler if the grammar gets big. 
+Furthermore  using visitor methods you get type safety, see below.
+
+
 
 
 
@@ -6,8 +26,11 @@
 ### Parser typing ###
 
 A parser is  of type Parser<TIn,TOut> where :
-* TIn is the enum token type as seen in [lexer page](https://github.com/b3b00/csly/wiki/Lexer)
+* TIn is the enum token type as seen in [lexer page](Lexer)
 * TOut is the type of object produced bye the parser. Classicaly it will be an Asbtract Syntax Tree (AST) or it may be an int for an expression parser.
+
+
+
 
 ### Grammar definition ###
 

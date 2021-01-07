@@ -2,8 +2,9 @@
 * [Home](home)
 * [getting started](getting-started)
 * Parsers :
+    * [General principle](parsing-general-principle)
 	* [Parser typing](typing)
-	* [BNF Parser](BNF-Parser)
+	* [Parsing principle and BNF Parser](Parsing-principle-and-BNF-Parser)
 	* [EBNF Parser](EBNF-parser)
         * [EBNF rules grammar](EBNF-rules-grammar)
     * [View syntax tree](ViewSyntaxTree)
