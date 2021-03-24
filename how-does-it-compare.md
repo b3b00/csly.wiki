@@ -32,11 +32,12 @@ OK that's not a library, but you often find some really simple language parsed w
 
 Pros :
  - embedded by nature and no dependency
- -  real error flexible error reporting
+ - real flexible error reporting
 
 
 Cons :
  - repetitive code
  - left recursion  :
    -  handling right associative expressions may be cumbersome
+ - quickly became unsustainable as the grammar grows (really quickly in fact)
 
