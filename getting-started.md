@@ -25,7 +25,8 @@ the first stage of a parser is the scanning step. From a source it extract token
 Our language has really few words :
  * numbers : we will stay with integers
  * the + operator
- * that's all
+ 
+ We also need to add a skippable lexeme WS (which match whitespaces) to makes the lexer ignore whitespace). The  whitespaces will not be sent to the parser to avoid clutter the parser with whitespace terminals.
 
 CSLY encodes this token definitions as a mere C# ```enum``` annotated with C# attributes. Each token is annotated with a regular expressions matching it. Here is the full lexer :
 
@@ -37,7 +38,10 @@ public enum ExpressionToken {
     INT = 1,
 
     [Lexeme("\\+")] 
-    PLUS = 2
+    PLUS = 2,
+
+     [Lexeme("[ \\t]+",isSkippable:true)] // the lexeme is marked isSkippable : it will not be sent to the parser and simply discarded.
+        WS = 3 
 
 }
 
@@ -76,7 +80,7 @@ whole parser is then
 ```c#
 public class ExpressionParser
     {
-        [Production("expresion: INT")]
+        [Production("expression: INT")]
         public int intExpr(Token<ExpressionToken> intToken)
         {
             return intToken.IntValue;
