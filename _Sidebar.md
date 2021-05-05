@@ -1,8 +1,7 @@
  **Menu**
 * [Home](home)
 * [getting started](getting-started)
-* Parsers :
-    * [General principle](parsing-general-principle)
+* Parsers :    
 	* [Parser typing](typing)
 	* [Parsing principle and BNF Parser](Parsing-principle-and-BNF-Parser)
 	* [EBNF Parser](EBNF-parser)
