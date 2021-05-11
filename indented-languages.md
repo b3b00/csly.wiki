@@ -1,6 +1,9 @@
 ### Presentation ###
 
-CSLY can parse indented languages like python or YAML.
+
+
+Since [version 2.7.0.0](https://github.com/b3b00/csly/releases/tag/v2.7.0.0) CSLY can parse indented languages like python or YAML.
+
 With CSLY indentations are always relative. if at some point of the parsed source you use 3 spaces ("   ") to indent than you 'll have to use the same 3 spaces for all elements of the same level. You can mix  spaces and tabs as long as you respects relative indents (I've choosed not to take position in the tabs vs spaces war).
 
 

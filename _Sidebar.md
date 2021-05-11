@@ -8,6 +8,7 @@
         * [EBNF rules grammar](EBNF-rules-grammar)
     * [View syntax tree](ViewSyntaxTree)
     * [About Left Recursion](LeftRecursion)
+    * [indented languages](indented-languages) (since v2.7.0.0)
 * [Lexers](Lexer)
 	* [Regex Lexer](RegexLexer)
 	* [Generic Lexer](GenericLexer)
