@@ -153,11 +153,11 @@ public class SomeTest {
 
 CSLY offers much more than this too simple language. Go ahead tothe [wiki](http://github.com/b3b00/csly/wiki) and discover all the features :
   * lexers 
-    *  regex base lexer : slow but fully customizable
-    *  generic lexer : fast and matches almost every lexing use case
+    *  [regex base lexer](RegexLexer) : slow but fully customizable
+    *  [generic lexer](GenericLexer) : fast and matches almost every lexing use case
   * parsers :
-    * BNF notation
-    * EBNF notation  
-    * expression parsing tools
+    * [BNF notation](Parsing-principle-and-BNF-Parser)
+    * [EBNF notation](EBNF-parser)  
+    * [expression parsing tools](expression-parsing)
     
 
