@@ -19,7 +19,7 @@ or with dotnet core
 
 ```dotnet add package sly```
 
-## scan expressions and extract token
+## scan expressions and extract tokens
 
 the first stage of a parser is the scanning step. From a source it extract tokens  or words of the language.
 Our language has really few words :
