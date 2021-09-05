@@ -3,7 +3,7 @@
 
 #### Concrete Syntax Tree (CST) production
 
-According to grammar production rules CSLY will produce a concrete syntax tree (nodes ar non-terminal and leaves ar terminals)
+According to grammar production rules CSLY will produce a concrete syntax tree (nodes are non-terminal and leaves are terminals)
 
 #### Grammar definition and visiting CST. 
 
@@ -15,7 +15,7 @@ See [grammar definition](BNF-Parser#grammar-definition) below for further detail
 
 #### Getting the CST
 You can retrieve the whole CST: see [View syntax tree](ViewSyntaxTree).
-Even though possible, using the visitor mechanism may be way simpler if the grammar gets big. 
+Even though possible, using the visitor mechanism may be way simpler as the grammar gets bigger. 
 Furthermore  using visitor methods you get type safety, see below.
 
 
@@ -50,7 +50,7 @@ Each methods takes as many parameters as rule clauses. Each parameter can be typ
 
 ### Using a context during syntax tree visiting ###
 
-When visiting a syntax tree, we sometimes need some context. As an example, imagine an expression parser allowing the use of variables, which can initialized before parsing.
+When visiting a syntax tree, we sometimes need some context. As an example, imagine an expression parser allowing the use of variables, which can be initialized before parsing.
 In this case an additional parameter is passed at the end of each visitor method.
 And a dedicated ```ParseWithContext(source,context)``` method is used to start a parse with a context ([see below : example of parsing using a parsing context ](#example-of-parsing-using-a-parsing-context))
 This context is a way to ensure that the parser is thread-safe as it avoids use any state in the visitor methods. 
