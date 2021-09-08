@@ -131,7 +131,7 @@ public class SomeTest {
         var Parser = SomeClass.GetParser();
         var r = Parser.Parse(expression);
 
-        if (!r.IsError) <!-- this will never happen (CS0183): && r.Result != null && r.Result is int) -->
+        if (!r.IsError) 
         {
             Console.WriteLine($"result of <{expression}>  is {(int)r.Result}");
             // outputs : result of <42 + 42>  is 84"
