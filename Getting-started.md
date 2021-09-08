@@ -1,6 +1,6 @@
 ## the project
 
-This getting started will guide us through the implementation of really really simple parser : its goal is to parse additions and returns the sum.
+This getting-started page will guide us through the implementation of a very simple parser: parse additions and return the sum.
 
 For example 
 ```
@@ -9,7 +9,7 @@ will be parsed to
 6
 ```
 
-## install CSLY 
+## install csly
 
 Install from the NuGet gallery GUI or with the Package Manager Console using the following command:
 
@@ -19,16 +19,16 @@ or with dotnet core
 
 ```dotnet add package sly```
 
-## scan expressions and extract tokens
+## Scan expressions and extract tokens
 
-the first stage of a parser is the scanning step. From a source it extract tokens  or words of the language.
-Our language has really few words :
- * numbers : we will stay with integers
- * the + operator
+The first stage of a parser is the scanning step. From an input source the scanner extracts your language's tokens (words).
+In this example, our language will have a few simple words:
+ * numbers: we will stay with integers
+ * the "+" operator
  
- We also need to add a skippable lexeme WS (which match whitespaces) to makes the lexer ignore whitespace). The  whitespaces will not be sent to the parser to avoid clutter the parser with whitespace terminals.
+ We also need to add a skippable lexeme whitespace (WS) to makes the lexer ignore trivia. The whitespaces will not be sent to the parser to avoid cluttering the parser with whitespace terminals.
 
-CSLY encodes this token definitions as a mere C# ```enum``` annotated with C# attributes. Each token is annotated with a regular expressions matching it. Here is the full lexer :
+Csly encodes this token definitions as a mere C# ```enum``` annotated with C# attributes. Each token is annotated with a regular expressions matching it. Here is the full lexer:
 
 ```c#
 
@@ -59,10 +59,10 @@ term : INT
 
 ```
 
-CSLY uses BNF notation and attachs visitor methods to each rule. 
-Visitor methods have the following properties :
-  * return type is the type of the parse result : ```int``` for our language
-  * parameters matches each clause of the right hand side of a rule
+Csly uses BNF notation and attaches visitor methods to each rule. 
+Visitor methods have the following properties:
+  * return type is the type of the parse result: ```int``` for our language,
+  * parameters matches each clause of the right-hand side of a rule.
 
 >#  ⚠️ read carefully the [typing section](typing) to correctly write your visitor methods
 
@@ -131,7 +131,7 @@ public class SomeTest {
         var Parser = SomeClass.GetParser();
         var r = Parser.Parse(expression);
 
-        if (!r.IsError && r.Result != null && r.Result is int)
+        if (!r.IsError) <!-- this will never happen: && r.Result != null && r.Result is int) -->
         {
             Console.WriteLine($"result of <{expression}>  is {(int)r.Result}");
             // outputs : result of <42 + 42>  is 84"
@@ -151,11 +151,16 @@ public class SomeTest {
 
 ## Going further
 
-CSLY offers much more than this too simple language. Go ahead tothe [wiki](http://github.com/b3b00/csly/wiki) and discover all the features :
+<!-- remove this
+
+Csly offers much more than this too simple language. Go ahead to the [wiki](http://github.com/b3b00/csly/wiki) and discover all the features:-->
+
+Next steps:
+
   * lexers 
     *  [regex base lexer](RegexLexer) : slow but fully customizable
     *  [generic lexer](GenericLexer) : fast and matches almost every lexing use case
-  * parsers :
+  * parsers:
     * [BNF notation](Parsing-principle-and-BNF-Parser)
     * [EBNF notation](EBNF-parser)  
     * [expression parsing tools](expression-parsing)
