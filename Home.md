@@ -3,7 +3,7 @@ parser combinators-generators like lex and yacc,
 also known from their GNU implementations, [Flex and Bison](https://www.gnu.org/software/bison/).
 
 ## Why?
-I needed a solution for building  parsers and found all existing solution either 
+I needed a solution for building  parsers and found all existing solutions either 
  - too complicated to integrate with an additional build step, such as [ANTLR](http://www.antlr.org/),
  - too different from the classical Backus–Naur form (BNF) notation used in parser combinators like [sprache](https://github.com/sprache/Sprache) or [Eto.Parse](https://github.com/picoe/Eto.Parse). 
  
