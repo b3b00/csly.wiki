@@ -1,6 +1,6 @@
-## the project
+## the simple demo project
 
-This getting-started page will guide us through the implementation of a very simple parser: parse additions and return the sum.
+This getting-started page will guide us through the implementation of a very simple parser. The parser will process simple text expressions adding several numbers. The working program returns the sum contained in the sample string.
 
 For example 
 ```
