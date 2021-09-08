@@ -1,34 +1,27 @@
-Welcome to the csly wiki!
-
-this wiki presents the main functionnality of CSLY.
-
- #LY is a parser generator halfway between parser combinators and parser generator like 
-
+Welcome to the csly wiki! Csly is a parser generator implementing some features of 
+parser combinators-generators like Lex and Yacc, 
+also known from their GNU implementations, [Flex and Bison](https://www.gnu.org/software/bison/).
 
 ## Why?
-
 I needed a solution for building  parsers and found all existing solution either 
- - too complicated to integrate with an additional build step as with [ANTLR](http://www.antlr.org/)   
- - or too different from the classical BNF notation as parser combinators like [sprache](https://github.com/sprache/Sprache) or [Eto.Parse](https://github.com/picoe/Eto.Parse). These tools are great, but I don't feel comfortable with them.
-
-More on this here : [How does it compare](https://github.com/b3b00/csly/wiki/how-does-it-compare)
+ - too complicated to integrate with an additional build step, such as [ANTLR](http://www.antlr.org/),
+ - too different from the classical Backus–Naur form (BNF) notation used in parser combinators like [sprache](https://github.com/sprache/Sprache) or [Eto.Parse](https://github.com/picoe/Eto.Parse). 
+ 
+These tools are great, but I don't feel comfortable with them. More on this at [How does csly compare to other options](https://github.com/b3b00/csly/wiki/How-does-csly-compare).
 
 ## General principle
 
-SLY is highly inspired by the python lex yacc library ([PLY](http://www.dabeaz.com/ply/))
-
-The parser and lexer implementations fully reside in a only 2 C# artifacts :
- - a C# ```enum```  that describes every token ;
+Csly is highly inspired by the python lex yacc library ([PLY](http://www.dabeaz.com/ply/)). The parser and lexer implementations can be invoked from just two C# types:
+ - a C# ```enum```  that describes every token,
  - a C# ```class``` containing every grammar rule and its associated action to transform the syntaxic tree.  
  
-## How to use
+## How to use csly
 
-#LY is a composite library : 
-* a [lexer](https://github.com/b3b00/csly/wiki/Lexer) component allows to easily write a lexer/ scanner
-* a parser component allows to write parsers with
-   - [BNF notation](https://github.com/b3b00/csly/wiki/BNF-Parser)
-   - [EBNF notation](https://github.com/b3b00/csly/wiki/EBNF-Parser)
- * finallly an [expression parsing](https://github.com/b3b00/csly/wiki/expression-parsing) component simplifies the parse of expressions.
+Csly is a composite library containing: 
+* a [lexer](https://github.com/b3b00/csly/wiki/Lexer) component which makes it easy to write a lexer/scanner,
+* a parser component which can be used to write parsers with 
+[BNF](https://github.com/b3b00/csly/wiki/BNF-Parser) or [EBNF notation](https://github.com/b3b00/csly/wiki/EBNF-Parser),
+ * an [expression parsing](https://github.com/b3b00/csly/wiki/expression-parsing) component.
 
 ## Installation
 
@@ -40,3 +33,4 @@ or with dotnet core
 
 ```dotnet add package sly```
 
+Next -> [Getting started](getting-started)
