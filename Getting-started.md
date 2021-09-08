@@ -1,4 +1,4 @@
-## the simple demo project
+## The simple demo project
 
 This getting-started page will guide us through the implementation of a very simple parser. The parser will process simple text expressions adding several numbers. The working program returns the sum contained in the sample string.
 
@@ -9,7 +9,7 @@ will be parsed to
 6
 ```
 
-## install csly
+## Install csly
 
 Install from the NuGet gallery GUI or with the Package Manager Console using the following command:
 
@@ -75,7 +75,7 @@ here is the visitor for the first rule
     }
 ```
 
-whole parser is then 
+The whole parser is then 
 
 ```c#
 public class ExpressionParser
@@ -100,7 +100,7 @@ public class ExpressionParser
 
 ## Build and use the parser
 
-### build using ParserBuilder
+### Build using ParserBuilder
 ```c#
 using sly.parser;
 using sly.parser.generator;
@@ -131,7 +131,7 @@ public class SomeTest {
         var Parser = SomeClass.GetParser();
         var r = Parser.Parse(expression);
 
-        if (!r.IsError) <!-- this will never happen: && r.Result != null && r.Result is int) -->
+        if (!r.IsError) <!-- this will never happen (CS0183): && r.Result != null && r.Result is int) -->
         {
             Console.WriteLine($"result of <{expression}>  is {(int)r.Result}");
             // outputs : result of <42 + 42>  is 84"
