@@ -1,10 +1,10 @@
 ## The simple demo project
 
-This getting-started page will guide us through the implementation of a very simple parser. The parser will process simple text expressions adding several numbers. The working program returns the sum contained in the sample string.
+This getting-started page will guide us through the implementation of a very simple parser. The parser will process simple text expressions containing sums of numbers. The working program returns the sum contained in the sample string.
 
 For example 
 ```
-"1 + 2 + 3"
+"1 + 2 +     3"
 will be parsed to 
 6
 ```
@@ -26,9 +26,9 @@ In this example, our language will have a few simple tokens:
  * numbers (we will stay with integers)
  * the "+" operator
  
- We also need to add a skippable lexeme whitespace (WS) to instruct the lexer ignore certain characters that have no meaning in our lexicon (also known as trivia). The whitespaces will not be reach the parser thus improving performance. This is usually a good idea since it avoids cluttering the parser with whitespace and other trivia.
+ We also need to add a skippable lexeme whitespace (WS) to instruct the lexer to ignore certain characters that have no meaning in our lexicon. These patterns are also known as trivia. The whitespaces will not be reach the parser thus improving its performance. This is usually a good idea since it avoids cluttering the parser with trivia.
 
-Csly encodes this token definitions as a mere C# ```enum``` annotated with C# attributes. Each token is annotated with a regular expressions matching it. Here is the full lexer:
+Csly encodes token definitions in a C# ```enum``` type annotated with C# attributes. Each token is annotated with a regular expression that matches it. Here is the full lexer:
 
 ```c#
 
