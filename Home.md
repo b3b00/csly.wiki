@@ -1,5 +1,5 @@
 Welcome to the csly wiki! Csly is a parser generator implementing some features of 
-parser combinators-generators like Lex and Yacc, 
+parser combinators-generators like lex and yacc, 
 also known from their GNU implementations, [Flex and Bison](https://www.gnu.org/software/bison/).
 
 ## Why?
@@ -11,7 +11,7 @@ These tools are great, but I don't feel comfortable with them. More on this at [
 
 ## General principle
 
-Csly is highly inspired by the python lex yacc library ([PLY](http://www.dabeaz.com/ply/)). The parser and lexer implementations can be invoked from just two C# types:
+Csly is highly inspired by the Python lex yacc library ([PLY](http://www.dabeaz.com/ply/)). The parser and lexer implementations can be invoked from just two C# types:
  - a C# ```enum```  that describes every token,
  - a C# ```class``` containing every grammar rule and its associated action to transform the syntaxic tree.  
  
