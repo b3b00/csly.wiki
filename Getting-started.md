@@ -22,11 +22,11 @@ or with dotnet core
 ## Scan expressions and extract tokens
 
 The first stage of a parser is the scanning step. From an input source the scanner extracts your language's tokens (words).
-In this example, our language will have a few simple words:
- * numbers: we will stay with integers
+In this example, our language will have a few simple tokens:
+ * numbers (we will stay with integers)
  * the "+" operator
  
- We also need to add a skippable lexeme whitespace (WS) to makes the lexer ignore trivia. The whitespaces will not be sent to the parser to avoid cluttering the parser with whitespace terminals.
+ We also need to add a skippable lexeme whitespace (WS) to instruct the lexer ignore certain characters that have no meaning in our lexicon (also known as trivia). The whitespaces will not be reach the parser thus improving performance. This is usually a good idea since it avoids cluttering the parser with whitespace and other trivia.
 
 Csly encodes this token definitions as a mere C# ```enum``` annotated with C# attributes. Each token is annotated with a regular expressions matching it. Here is the full lexer:
 
