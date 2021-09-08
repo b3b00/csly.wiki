@@ -28,7 +28,7 @@ In this example, our language will have a few simple tokens:
  
  We also need to add a skippable lexeme whitespace (WS) to instruct the scanner to ignore certain characters that have no meaning in our lexicon. These patterns are also known as trivia. The whitespaces will not be reach the parser thus improving its performance. This is usually a good idea since it avoids cluttering the parser with trivia.
 
-Csly encodes token definitions in a C# ```enum``` type annotated with C# attributes. Each token is annotated with a regular expression that matches it. Here is the full lexer:
+Csly encodes token definitions in a C# ```enum``` type annotated with custom attributes. Each token is annotated with a regular expression that matches it. Here is the full lexer:
 
 ```c#
 
