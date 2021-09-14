@@ -165,4 +165,6 @@ Next steps:
     * [EBNF notation](EBNF-parser)  
     * [expression parsing tools](expression-parsing)
     
+---
 
+[Home](Home) ⬅️ Getting started ➡️ [Parser typing](Typing)
