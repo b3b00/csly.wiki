@@ -33,4 +33,6 @@ or with dotnet core
 
 ```dotnet add package sly```
 
-Next -> [Getting started](getting-started)
+---
+
+Home ➡️ [Getting started](Getting-started)
