@@ -12,10 +12,11 @@ More information on expression tokens is available in the [Lexer](lexer) page.
 
 The visiting generic types entered at `ParserBuilder` instantiation are checked when `ParserBuilder.BuildParser(...)` is called.  If the build fails no `Exception` will be thrown. Instead, check the `Parser<T, U>.IsError` flag or optionally, if the `Parser<T, U>.Errors` list is not null. A list of error messages will be populated with line and column indicators as well as reason for failure where the parse failed. `todo:` link to documented errors. Additional typing rules are described below.
 
-### `ParserBuilder` generic input and output type convention
+### `ParserBuilder` and `Parser` generic input and output type convention
 
-Since the custom parser type is specified in the ```OUT``` generic parameter, all visitor methods must return a value inheriting from type ```OUT```.
-The same is true for ```IN``` types. Clause rules for both `IN` and `OUT` parameters are formally described as follows:
+Since the custom parser type is specified in both `ParserBuilder` and `Parser` ```OUT``` generic parameters, all visitor methods must return a value inheriting from type ```OUT```. The same is true for ```IN``` types. 
+
+Clause rules for both `IN` and `OUT` parameters are formally described as follows:
    * Token<IN>: for a terminal clause (```rule: MyToken```)
    * OUT: for a non terminal clause (```rule: nonTerminal```)
    * List<Token<IN>>: for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule: MyToken+``` )
