@@ -6,7 +6,7 @@ a user-defined parser is  of type ```Parser<IN,OUT>``` where:
 * ```IN``` is the `enum` type with regex `[Lexeme]` decorators that represent all the tokens (symbols) your language accepts,
 * ```OUT``` is the expected type which your parser instance's `Parse` method will output when invoked. 
 
-The output can be a value or reference type. Traditionally, it will be an Abstract Syntax Tree (AST). In the simple example expression parser provided in the [Getting started](getting-started) section, the output type is an integer containing the result of an arithmetic expression.
+The output can be a value or reference type. Traditionally, it will be an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST). In the simple example expression parser provided in the [Getting started](getting-started) section, the output type is an integer containing the result of an arithmetic expression.
 
 More information on expression tokens is available in the [Lexer](lexer) page.
 
