@@ -14,7 +14,7 @@ More information on expression tokens is available in the [Lexer](lexer) page.
 
 The visiting generic types entered at `ParserBuilder` instantiation are checked when `ParserBuilder.BuildParser(...)` is called.  If the build fails no `Exception` will be thrown. Instead, check the `Parser<T, U>.IsError` flag or optionally, if the `Parser<T, U>.Errors` list is not-null. A list of errors will be populated with line and column indicators if the parse failed. Additional errors will be documented soon. Additional typing rules are described below.
 
-### return and parameters type
+### Return and parameter types
 
 As a parser is defined as returning ```OUT``` , all visitor methods must return a value inheriting from type ```OUT```.
 Conversely, each visitor parameter must be typed according to ```IN``` and ```OUT``` types:
@@ -29,4 +29,4 @@ Conversely, each visitor parameter must be typed according to ```IN``` and ```OU
 
 As [alternate choice](EBNF-parser#alternate-choice) are either non terminal or terminal the same typing rules as for terminal and non terminal apply
 
-[Getting started](getting-started) ⬅️ Parser typing ➡️ [Parsing principles and BNF parser](parsing-principle-and-BNF-Parser)
+[Getting started](getting-started) ⬅️ Defining your parser ➡️ [Parsing principles and BNF parser](parsing-principle-and-BNF-Parser)
