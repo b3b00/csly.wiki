@@ -1,7 +1,7 @@
 
 ## preliminary ##
 
-An EBNF parser is an extension of a BNF parser. So for better understanding please first refer to  [BNF parser page](https://github.com/b3b00/csly/wiki/BNF-Parser) as it contains information shared by both BNF and EBNF parsers.
+An EBNF parser is an extension of a BNF parser. So for better understanding please first refer to  [BNF parser page](Parsing-principle-and-BNF-Parser) as it contains information shared by both BNF and EBNF parsers.
 
 ## EBNF notation ##
 
