@@ -16,14 +16,14 @@ The visiting generic types entered at `ParserBuilder` instantiation are checked 
 
 Since the custom parser type is specified in the ```OUT``` generic parameter, all visitor methods must return a value inheriting from type ```OUT```.
 The same is true for ```IN``` types. Clause rules for both `IN` and `OUT` parameters are formally described as follows:
-   * Token<IN> : for a terminal clause (```rule: MyToken```)
-   * OUT : for a non terminal clause (```rule: nonTerminal```)
-   * List<Token<IN>> : for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule: MyToken+``` )
-   * List<Token<IN>> : for [multiplied non terminal clause](EBNF-parser#repeater-modifiers) (``` rule: nonterminal* ```)
-   * Group<IN,OUT> : for a [group/sub rule clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)```)
-   * ValueOption<OUT> : for an [optional non terminal clause](EBNF-parser#option-modifier) (``` rule: nonTerminal? ```)
-   * ValueOption<Group<IN,OUT>> : for an [optional group clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)? ```)
-   * List<Group<IN,OUT>> : for a [repeated group clause](EBNF-parser#groups--sub-rules) ( ``` rule: (MyToken noTerminal)* ```)
+   * Token<IN>: for a terminal clause (```rule: MyToken```)
+   * OUT: for a non terminal clause (```rule: nonTerminal```)
+   * List<Token<IN>>: for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule: MyToken+``` )
+   * List<Token<IN>>: for [multiplied non terminal clause](EBNF-parser#repeater-modifiers) (``` rule: nonterminal* ```)
+   * Group<IN,OUT>: for a [group/sub rule clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)```)
+   * ValueOption<OUT>: for an [optional non terminal clause](EBNF-parser#option-modifier) (``` rule: nonTerminal? ```)
+   * ValueOption<Group<IN,OUT>>: for an [optional group clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)? ```)
+   * List<Group<IN,OUT>>: for a [repeated group clause](EBNF-parser#groups--sub-rules) ( ``` rule: (MyToken noTerminal)* ```)
 
 `TODO:` provide plain-language examples of the above rules.
 
