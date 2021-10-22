@@ -10,10 +10,9 @@ The output can be a value or reference type. Traditionally, it will be a structu
 
 More information on expression tokens is available in the [Lexer](lexer) page.
 
-## typing rules 
+## Typing rules 
 
-Visitor types are checked at parser building and errors will be reported making fail the build.
-typing rules are described below.
+The visiting generic types entered at `ParserBuilder` instantiation are checked when `ParserBuilder.BuildParser(...)` is called.  If the build fails no `Exception` will be thrown. Instead, check the `Parser<T, U>.IsError` flag or optionally, if the `Parser<T, U>.Errors` list is not-null. A list of errors will be populated with line and column indicators if the parse failed. Additional errors will be documented soon. Additional typing rules are described below.
 
 ### return and parameters type
 
