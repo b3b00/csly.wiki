@@ -28,5 +28,4 @@ Conservely, each visitor parameter must be typed according to ```IN``` and ```OU
 
 As [alternate choice](EBNF-parser#alternate-choice) are either non terminal or terminal the same typing rules as for terminal and non terminal apply
 
-
-
+[Getting started](getting-started) ⬅️ Parser typing ➡️ [Parsing principles and BNF parser](parsing-principle-and-BNF-Parser)
