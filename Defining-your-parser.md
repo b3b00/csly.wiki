@@ -15,7 +15,7 @@ The visiting generic types entered at `ParserBuilder` instantiation are checked 
 ### `ParserBuilder` output type(s) convention
 
 Since the custom parser type is specified in the ```OUT``` generic parameter, all visitor methods must return a value inheriting from type ```OUT```.
-Conversely, each visitor parameter must be typed according to ```IN``` and ```OUT``` types:
+The same is true for ```IN``` types. Clause rules for both `IN` and `OUT` parameters are formally described as follows:
    * Token<IN> : for a terminal clause (```rule: MyToken```)
    * OUT : for a non terminal clause (```rule: nonTerminal```)
    * List<Token<IN>> : for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule: MyToken+``` )
@@ -24,6 +24,8 @@ Conversely, each visitor parameter must be typed according to ```IN``` and ```OU
    * ValueOption<OUT> : for an [optional non terminal clause](EBNF-parser#option-modifier) (``` rule: nonTerminal? ```)
    * ValueOption<Group<IN,OUT>> : for an [optional group clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)? ```)
    * List<Group<IN,OUT>> : for a [repeated group clause](EBNF-parser#groups--sub-rules) ( ``` rule: (MyToken noTerminal)* ```)
+
+`TODO:` provide plain-language examples of the above rules.
 
 Since [alternate choices](EBNF-parser#alternate-choice) are either terminal or non-terminal, the same typing rules apply as in single (terminal) statements.
 
