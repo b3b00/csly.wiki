@@ -8,7 +8,7 @@ a user-defined parser is  of type ```Parser<IN,OUT>``` where:
 
 The output can be a value or reference type. Traditionally, it will be an Abstract Syntax Tree (AST). In the simple example expression parser provided in the [Getting started](getting-started) section, the output type is an integer containing the result of an arithmetic expression.
 
-More information on expression tokens is available in the [Lexer page](lexer)
+More information on expression tokens is available in the [Lexer page](lexer).
 
 ## typing rules 
 
