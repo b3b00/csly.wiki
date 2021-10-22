@@ -167,4 +167,4 @@ Next steps:
     
 ---
 
-[Home](Home) ⬅️ Getting started ➡️ [Parser typing](Typing)
+[Home](Home) ⬅️ Getting started ➡️ [Defining your parser](defining-your-parser)
