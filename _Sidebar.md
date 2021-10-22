@@ -1,6 +1,6 @@
  **Menu**
 * [Home](home)
-* [getting started](getting-started)
+* [Getting started](getting-started)
 * Parsers :    
 	* [Defining your parser](defining-your-parser)
 	* [Parsing principle and BNF Parser](Parsing-principle-and-BNF-Parser)
