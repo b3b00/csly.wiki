@@ -3,7 +3,7 @@
 Csly uses a parser-combinator strategy to generate strongly typed parser instances via the `ParserBuilder.BuildParser<T, U>` method. The `ParserBuilder` definition uses two generic arguments: one contains the expression tokens and the other is the expected parser output type, or promise. More formally,
 
 a user-defined parser is  of type ```Parser<IN,OUT>``` where:
-* ```IN``` is the `enum` type with lexeme decorators that you define yourself and which represents all the tokens (symbols) your language accepts,
+* ```IN``` is the `enum` type with regex `[Lexeme]` decorators that you define yourself and which represents all the tokens (symbols) your language accepts,
 * ```OUT``` is the expected type for objects output by the parser. 
 
 The output can be a value or reference type. Classically, it will be an Abstract Syntax Tree (AST). In the simple example expression parser provided in the [Getting started](getting-started) the output type is an integer.
