@@ -2,7 +2,7 @@
 * [Home](home)
 * [getting started](getting-started)
 * Parsers :    
-	* [Parser typing](typing)
+	* [Defining your parser](defining-your-parser)
 	* [Parsing principle and BNF Parser](Parsing-principle-and-BNF-Parser)
 	* [EBNF Parser](EBNF-parser)
         * [EBNF rules grammar](EBNF-rules-grammar)
