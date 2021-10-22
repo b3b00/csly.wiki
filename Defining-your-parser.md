@@ -10,21 +10,21 @@ More information on expression tokens is available in the [Lexer](lexer) page.
 
 ## Typing rules 
 
-The visiting generic types entered at `ParserBuilder` instantiation are checked when `ParserBuilder.BuildParser(...)` is called.  If the build fails no `Exception` will be thrown. Instead, check the `Parser<T, U>.IsError` flag or optionally, if the `Parser<T, U>.Errors` list is not null. A list of errors will be populated with line and column indicators where the parse failed. Additional errors will be documented soon. Additional typing rules are described below.
+The visiting generic types entered at `ParserBuilder` instantiation are checked when `ParserBuilder.BuildParser(...)` is called.  If the build fails no `Exception` will be thrown. Instead, check the `Parser<T, U>.IsError` flag or optionally, if the `Parser<T, U>.Errors` list is not null. A list of error messages will be populated with line and column indicators as well as reason for failure where the parse failed. `todo:` link to documented errors. Additional typing rules are described below.
 
-### Return and parameter types
+### `ParserBuilder` output type(s) convention
 
-As a parser is defined as returning ```OUT``` , all visitor methods must return a value inheriting from type ```OUT```.
+Since the custom parser type is specified in the ```OUT``` generic parameter, all visitor methods must return a value inheriting from type ```OUT```.
 Conversely, each visitor parameter must be typed according to ```IN``` and ```OUT``` types:
-   * Token<IN> : for a terminal clause (```rule : MyToken```)
-   * OUT : for a non terminal clause (```rule : nonTerminal```)
-   * List<Token<IN>> : for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule : MyToken+``` )
-   * List<Token<IN>> : for [multiplied non terminal clause](EBNF-parser#repeater-modifiers) (``` rule : nonterminal* ```)
-   * Group<IN,OUT> : for a [group / sub rule clause](EBNF-parser#groups--sub-rules) (``` rule : (MyToken nonterminal)```)
-   * ValueOption<OUT> : for an [optional non terminal clause](EBNF-parser#option-modifier) (``` rule : nonTerminal? ```)
-   * ValueOption<Group<IN,OUT>> : for an [optional group clause](EBNF-parser#groups--sub-rules) (``` rule : (MyToken nonterminal)? ```)
-   * List<Group<IN,OUT>> : for a [repeated group clause](EBNF-parser#groups--sub-rules) ( ``` rule : (MyToken noTerminal)* ```)
+   * Token<IN> : for a terminal clause (```rule: MyToken```)
+   * OUT : for a non terminal clause (```rule: nonTerminal```)
+   * List<Token<IN>> : for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule: MyToken+``` )
+   * List<Token<IN>> : for [multiplied non terminal clause](EBNF-parser#repeater-modifiers) (``` rule: nonterminal* ```)
+   * Group<IN,OUT> : for a [group/sub rule clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)```)
+   * ValueOption<OUT> : for an [optional non terminal clause](EBNF-parser#option-modifier) (``` rule: nonTerminal? ```)
+   * ValueOption<Group<IN,OUT>> : for an [optional group clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)? ```)
+   * List<Group<IN,OUT>> : for a [repeated group clause](EBNF-parser#groups--sub-rules) ( ``` rule: (MyToken noTerminal)* ```)
 
-As [alternate choice](EBNF-parser#alternate-choice) are either non terminal or terminal the same typing rules as for terminal and non terminal apply
+Since [alternate choices](EBNF-parser#alternate-choice) are either terminal or non-terminal, the same typing rules apply as in single (terminal) statements.
 
 [Getting started](getting-started) ⬅️ Defining your parser ➡️ [Parsing principles and BNF parser](parsing-principle-and-BNF-Parser)
