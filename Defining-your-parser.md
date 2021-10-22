@@ -1,6 +1,6 @@
 ## Parser types ##
 
-Csly uses a (parser combinator)[https://en.wikipedia.org/wiki/Parser_combinator] strategy to generate strongly typed parser instances via the `ParserBuilder.BuildParser<T, U>` method. The `ParserBuilder` definition uses two generic arguments; one contains the expression tokens and the other is the expected parser output type. More formally,
+Csly uses a [parser combinator](https://en.wikipedia.org/wiki/Parser_combinator) strategy to generate strongly typed parser instances via the `ParserBuilder.BuildParser<T, U>` method. The `ParserBuilder` definition uses two generic arguments; one contains the expression tokens and the other is the expected parser output type. More formally,
 
 a user-defined parser is  of type ```Parser<IN,OUT>``` where:
 * ```IN``` is the `enum` type with regex `[Lexeme]` decorators that you define yourself and which represent all the tokens (symbols) your language accepts,
@@ -12,13 +12,13 @@ More information on expression tokens is available in the [Lexer page](lexer)
 
 ## typing rules 
 
-Visitors types are cheked at parser building and errors will be reported making fail the build.
+Visitor types are checked at parser building and errors will be reported making fail the build.
 typing rules are described below.
 
 ### return and parameters type
 
 As a parser is defined as returning ```OUT``` , all visitor methods must return a value inheriting from type ```OUT```.
-Conservely, each visitor parameter must be typed according to ```IN``` and ```OUT``` types:
+Conversely, each visitor parameter must be typed according to ```IN``` and ```OUT``` types:
    * Token<IN> : for a terminal clause (```rule : MyToken```)
    * OUT : for a non terminal clause (```rule : nonTerminal```)
    * List<Token<IN>> : for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule : MyToken+``` )
