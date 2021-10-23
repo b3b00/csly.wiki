@@ -14,11 +14,13 @@ The visiting generic types entered at `ParserBuilder` instantiation are checked 
 
 ### `ParserBuilder` and `Parser` generic input and output type convention
 
-Since the custom parser type is specified in both `ParserBuilder` and `Parser` ```OUT``` generic parameters, all syntax-tree traversal methods must return a value inheriting from type ```OUT```. The same is true for ```IN``` types. 
+Since the custom parser type is specified in both `ParserBuilder` and `Parser` ```OUT``` generic parameters, all syntax-tree traversal methods must return a value inheriting from type ```OUT```. The same is true for ```IN``` types.
 
-Clause rules for both `IN` and `OUT` types are formally described as follows:
-   * Token<IN>: for a terminal clause (```rule: MyToken```)
-   * OUT: for a non terminal clause (```rule: nonTerminal```)
+Before discussing clause rules, it bears noting that syntax trees (the `Parser` output type) has terminal (leaf) and non-terminal (branch) nodes. These nodes represent the "wording" of rules encoded in the syntax tree. Clause rules can be encoded in both `IN` and `OUT` types and are described here because these rules impact tree-traversal methods that you define in your syntax tree.   
+
+Clause rules for both `IN` and `OUT` types can be classified from an object-structured perspective from their patterns:
+   * Token<IN>: for a terminal clause (```rule: MyToken```),
+   * OUT: for a non terminal clause (```rule: nonTerminal```),
    * List<Token<IN>>: for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule: MyToken+``` )
    * List<Token<IN>>: for [multiplied non terminal clause](EBNF-parser#repeater-modifiers) (``` rule: nonterminal* ```)
    * Group<IN,OUT>: for a [group/sub rule clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)```)
@@ -26,8 +28,12 @@ Clause rules for both `IN` and `OUT` types are formally described as follows:
    * ValueOption<Group<IN,OUT>>: for an [optional group clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)? ```)
    * List<Group<IN,OUT>>: for a [repeated group clause](EBNF-parser#groups--sub-rules) ( ``` rule: (MyToken noTerminal)* ```)
 
-`TODO:` provide plain-language examples of the above rules. The clause rules provided above impact tree-traversal methods as well. More information is provided in the next section, [Implementing a BNF Parser](implementing-a-BNF-parser).
+Examples for each clause rule pattern are as follows:
+   * `Token<IN>` represents a simple value type output,
+   * `OUT` meaning that the clause is followed by another.
 
-Since [alternate, or piped (|) choice rules](EBNF-parser#alternate-choice) are also terminal or non-terminal, the same typing rules apply as for single (non-piped) statements.
+An additional way to classify clause rules is as piped or non-piped. Both piped and non-piped rules can also be terminal and non-terminal. Since [alternate, or piped (|) choice rules](EBNF-parser#alternate-choice) are also terminal or non-terminal, the same typing rules apply as for single (non-piped) statements.
+
+More information is provided in the next section, [Implementing a BNF Parser](implementing-a-BNF-parser).
 
 [Getting started](getting-started) ⬅️ Defining your parser ➡️ [Implementing a BNF Parser](implementing-a-BNF-parser)
