@@ -14,9 +14,9 @@ The visiting generic types entered at `ParserBuilder` instantiation are checked 
 
 ### `ParserBuilder` and `Parser` generic input and output type convention
 
-Since the custom parser type is specified in both `ParserBuilder` and `Parser` ```OUT``` generic parameters, all visitor methods must return a value inheriting from type ```OUT```. The same is true for ```IN``` types. 
+Since the custom parser type is specified in both `ParserBuilder` and `Parser` ```OUT``` generic parameters, all syntax-tree traversal methods must return a value inheriting from type ```OUT```. The same is true for ```IN``` types. 
 
-Clause rules for both `IN` and `OUT` parameters are formally described as follows:
+Clause rules for both `IN` and `OUT` types are formally described as follows:
    * Token<IN>: for a terminal clause (```rule: MyToken```)
    * OUT: for a non terminal clause (```rule: nonTerminal```)
    * List<Token<IN>>: for [multiplied terminal clause](EBNF-parser#repeater-modifiers) ( ```rule: MyToken+``` )
@@ -26,7 +26,7 @@ Clause rules for both `IN` and `OUT` parameters are formally described as follow
    * ValueOption<Group<IN,OUT>>: for an [optional group clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)? ```)
    * List<Group<IN,OUT>>: for a [repeated group clause](EBNF-parser#groups--sub-rules) ( ``` rule: (MyToken noTerminal)* ```)
 
-`TODO:` provide plain-language examples of the above rules.
+`TODO:` provide plain-language examples of the above rules. The clause rules provided above impact tree-traversal methods as well. More info at [Parsing principles and BNF parsers](parsing-principles-and-BNF-parsers).
 
 Since [alternate choices](EBNF-parser#alternate-choice) are either terminal or non-terminal, the same typing rules apply as in single (terminal) statements.
 
