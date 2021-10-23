@@ -4,9 +4,9 @@ Csly uses a [parser combinator](https://en.wikipedia.org/wiki/Parser_combinator)
 * ```IN``` is an `enum` type with regex or generic `[Lexeme]` decorators that represent all the tokens (symbols) your language accepts,
 * ```OUT``` is the expected output type for the generated parser instance's `Parse(...)` method once it is invoked. 
 
-The `OUT` type can be a value or reference type. In the sample parser discussed in the [Getting started](getting-started) section, the output type is an integer which happens to contain the result of the arithmetic expression passed to the `Parser.Parse(...)` method.
+The `OUT` type can be a value or reference type. More information on expression tokens is available in the [Lexer](lexer) page. In the sample parser discussed in the [Getting started](getting-started) section, the output type is an integer which happens to contain the result of the arithmetic expression passed to the `Parser.Parse(...)` method.
 
-You can examine the generated syntax tree by examining the parser object's `SyntaxTree` property. The `SyntaxNode` tree will be a structure encoding an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST). More information on expression tokens is available in the [Lexer](lexer) page.
+You can examine the generated syntax tree by examining the parser object's `SyntaxTree` property. The tree structure is made up of `SyntaxNode` objects and encodes an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST). 
 
 ## Typing rules 
 
