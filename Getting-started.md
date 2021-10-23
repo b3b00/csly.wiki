@@ -1,6 +1,6 @@
 ## Simple demo
 
-This getting-started page will guide us through the implementation of a very simple parser. The parser will process simple text expressions containing sums of numbers. The working program returns the sum contained in the sample string.
+This getting-started implements a simple arithmetic parser. The parser will process simple text expressions containing sums of numbers. The working program returns the sum contained in the sample string.
 
 For example 
 ```
@@ -50,7 +50,7 @@ public enum ExpressionToken {
 
 ## Define the language grammar
 
-our grammar is quite easy (BNF notation) : 
+our grammar in BNF notation is quite simple: 
 
 ```
 expression : INT 
@@ -86,12 +86,12 @@ public class ExpressionParser
             return intToken.IntValue;
         }
 
-        [Production("expression : term PLUS expression")]
+        [Production("expression: term PLUS expression")]
         public int Expression(int left, Token<ExpressionToken> operatorToken, int right) {
             return left + right;
         }
 
-        [Production("term : INT")]
+        [Production("term: INT")]
         public int Expression(Token<ExpressionToken> intToken) {
             return intToken.IntValue;
         }
@@ -161,7 +161,7 @@ Next steps:
     *  [regex base lexer](RegexLexer) : slow but fully customizable
     *  [generic lexer](GenericLexer) : fast and matches almost every lexing use case
   * parsers:
-    * [BNF notation](Parsing-principle-and-BNF-Parser)
+    * [BNF notation](parsing-principles-and-BNF-Parsers)
     * [EBNF notation](EBNF-parser)  
     * [expression parsing tools](expression-parsing)
     
