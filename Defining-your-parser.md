@@ -1,6 +1,6 @@
 ## Parser types ##
 
-Csly uses a [parser combinator](https://en.wikipedia.org/wiki/Parser_combinator) strategy to generate strongly typed parser instances via the `ParserBuilder.BuildParser<T, U>` method. The `BuildParser` method includes two generic arguments; one contains the expression tokens you define and the other is the expected parser output type. More formally, a generated parser object of type ```Parser<IN,OUT>``` will use your expression parser methods and generic `IN` and `OUT` types where:
+Csly uses a [parser combinator](https://en.wikipedia.org/wiki/Parser_combinator) strategy to generate strongly typed parser instances via the `ParserBuilder.BuildParser<T, U>` method. The `BuildParser` method includes two generic arguments; one contains the expression tokens you define and the other is the expected parser output type. More formally, a generated parser object of type ```Parser<IN,OUT>``` will use your expression parser (visitor) methods and generic `IN` and `OUT` types where:
 * ```IN``` is an `enum` type with regex or generic `[Lexeme]` decorators that represent all the tokens (symbols) your language accepts,
 * ```OUT``` is the expected output type for the generated parser instance's `Parse(...)` method once it is invoked. 
 
