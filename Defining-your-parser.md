@@ -24,7 +24,9 @@ Clause rules for both `IN` and `OUT` types can be classified from an object-stru
    * `Group<IN,OUT>(rule : (MyToken nonterminal))`: for a [group/sub rule clause](EBNF-parser#groups--sub-rules), 
    * `ValueOption<OUT> (rule : nonTerminal?)`: for an [optional non terminal clause](EBNF-parser#option-modifier), 
    * `ValueOption<Group<IN,OUT>> (rule : (MyToken nonterminal)?)`: for an [optional group clause](EBNF-parser#groups--sub-rules), 
-   * `List<Group<IN,OUT>> (rule : (MyToken noTerminal)*)`: for a [repeated group clause](EBNF-parser#groups--sub-rules). 
+   * `List<Group<IN,OUT>> (rule : (MyToken nonTerminal)*)`: for a [repeated group clause](EBNF-parser#groups--sub-rules). 
+
+`TODO:`Verify these are accurate and link to examples
 
 Illustrations of each clause rule pattern are as follows:
    * `Token<IN> (X)` can be implemented by returning a simple value type,
@@ -34,7 +36,7 @@ Illustrations of each clause rule pattern are as follows:
    * `Group<IN,OUT>(rule : (MyToken nonterminal))` contains a subtree of nodes,
    * `ValueOption<OUT>(rule : nonTerminal?)` specifies that a branch contains an optional closing node,
    * `ValueOption<Group<IN,OUT>>(rule : (MyToken nonterminal)?)` specifies that a subtree may contain optional closing nodes, 
-   * `List<Group<IN,OUT>>(rule : (MyToken noTerminal)*)` implements a fully-specified syntax tree. 
+   * `List<Group<IN,OUT>>(rule : (MyToken nonTerminal)*)` implements multiple non-terminal branches. 
 
 An additional way to classify clause rules is as piped or non-piped. Both piped and non-piped rules can also be terminal and non-terminal. Since [alternate, or piped (|) choice rules](EBNF-parser#alternate-choice) are also terminal or non-terminal, the same typing rules apply as for single (non-piped) statements.
 
