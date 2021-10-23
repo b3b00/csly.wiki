@@ -1,4 +1,4 @@
-## The simple demo project
+## Simple demo
 
 This getting-started page will guide us through the implementation of a very simple parser. The parser will process simple text expressions containing sums of numbers. The working program returns the sum contained in the sample string.
 
@@ -64,9 +64,9 @@ Visitor methods have the following properties:
   * return type is the type of the parse result: ```int``` for our language,
   * parameters matches each clause of the right-hand side of a rule.
 
- ⚠️ Read carefully the [Defining your parser](defining-your-parser) section to correctly implement your traversal methods
+> ⚠️ Read carefully the [Defining your parser](defining-your-parser) section to correctly implement your traversal methods
 
-here is the visitor for the first rule
+here is the traversal method for the first rule:
 ```c#
     [Production("expression: INT")]
     public int Primary(Token<ExpressionToken> intToken)
