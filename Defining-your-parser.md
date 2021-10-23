@@ -16,21 +16,28 @@ The visiting generic types entered at `ParserBuilder` instantiation are checked 
 
 Since the expression token type is specified in both `ParserBuilder` and `Parser` ```OUT``` generic parameters, all syntax-tree traversal methods in your custom parser must return a value inheriting from type ```OUT```. Depending on the nature of the traversal methods defined in your parser, the expected token types must match the ```IN``` generic types defined in `ParserBuilder`. See, for example, the traversal methods defined in the [sample implementation](Getting-started#define-the-language-grammar) of `ExpressionParser`.
 
-The syntax tree generated from your parser implementation will use traversal methods in the parser to implement terminal (leaf) and non-terminal (branch) nodes in a syntax tree. Clause rules can be encoded in both `IN` and `OUT` types.   
+The syntax tree generated from your parser implementation will use traversal methods in the parser that csly will use to implement terminal (leaf) and non-terminal (branch) nodes in a syntax tree. Clause rules can be encoded in both `IN` and `OUT` types.   
 
 Clause rules for both `IN` and `OUT` types can be classified from an object-structured perspective from their patterns:
    * Token<IN> (```rule: MyToken```): for a terminal clause ,
    * OUT (```rule: nonTerminal```): for a-non terminal clause,
-   * List<Token<IN>>( ```rule: MyToken+``` ): for [multiplied terminal clause](EBNF-parser#repeater-modifiers), 
-   * List<Token<IN>>(``` rule: nonterminal* ```): for [multiplied non terminal clause](EBNF-parser#repeater-modifiers), 
-   * Group<IN,OUT>(``` rule: (MyToken nonterminal)```): for a [group/sub rule clause](EBNF-parser#groups--sub-rules), 
-   * ValueOption<OUT>(``` rule: nonTerminal? ```): for an [optional non terminal clause](EBNF-parser#option-modifier), 
-   * ValueOption<Group<IN,OUT>>(``` rule: (MyToken nonterminal)? ```): for an [optional group clause](EBNF-parser#groups--sub-rules), 
-   * List<Group<IN,OUT>>( ``` rule: (MyToken noTerminal)* ```): for a [repeated group clause](EBNF-parser#groups--sub-rules). 
+   * List<Token<IN>> (```rule: MyToken+``` ): for [multiplied terminal clause](EBNF-parser#repeater-modifiers), 
+   * List<Token<IN>> (```rule: nonterminal*```): for [multiplied non terminal clause](EBNF-parser#repeater-modifiers), 
+   * Group<IN,OUT> (```rule: (MyToken nonterminal)```): for a [group/sub rule clause](EBNF-parser#groups--sub-rules), 
+   * ValueOption<OUT> (```rule: nonTerminal?```): for an [optional non terminal clause](EBNF-parser#option-modifier), 
+   * ValueOption<Group<IN,OUT>> (```rule: (MyToken nonterminal)?```): for an [optional group clause](EBNF-parser#groups--sub-rules), 
+   * List<Group<IN,OUT>> ( ```rule: (MyToken noTerminal)*```): for a [repeated group clause](EBNF-parser#groups--sub-rules). 
 
-Examples for each clause rule pattern are as follows:
-   * `Token<IN>` can be implemented as a simple value type output,
-   * `OUT (nonTerminal)` meaning that the clause is followed by another.
+Illustrations of each clause rule pattern are as follows:
+   * `Token<IN> (X)` can be implemented by returning a simple value type,
+   * `OUT (rule: nonTerminal)` means that the clause is followed by another,
+   * `List<Token<IN>>(rule: MyToken+)` contains a complete branch of nodes,
+   * `List<Token<IN>>(rule: nonterminal*)` contains an incomplete subtree of nodes, 
+   * `Group<IN,OUT>(rule: (MyToken nonterminal))` contains a subtree of nodes,
+   * `ValueOption<OUT>(rule: nonTerminal?)` specifies that a branch contains an optional closing node,
+   * `ValueOption<Group<IN,OUT>>(rule: (MyToken nonterminal)?)` specifies that a subtree may contain optional closing nodes, 
+   * `List<Group<IN,OUT>>(rule: (MyToken noTerminal)*)` implements a fully-specified syntax tree. 
+
 
 An additional way to classify clause rules is as piped or non-piped. Both piped and non-piped rules can also be terminal and non-terminal. Since [alternate, or piped (|) choice rules](EBNF-parser#alternate-choice) are also terminal or non-terminal, the same typing rules apply as for single (non-piped) statements.
 
