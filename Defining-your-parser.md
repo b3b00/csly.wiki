@@ -14,7 +14,7 @@ The visiting generic types entered at `ParserBuilder` instantiation are checked 
 
 ### `ParserBuilder` and `Parser` generic input and output type convention
 
-Since the expression token type is specified in both `ParserBuilder` and `Parser` ```OUT``` generic parameters, all syntax-tree traversal methods in your custom parser must return a value inheriting from type ```OUT```. Depending on the nature of the traversal methods defined in your parser, the expected token types must match the ```IN``` generic types defined in `ParserBuilder`. See, for example, the traversal methods defined in the (sample implementation)[Getting-started#define-the-language-grammar] of `ExpressionParser`.
+Since the expression token type is specified in both `ParserBuilder` and `Parser` ```OUT``` generic parameters, all syntax-tree traversal methods in your custom parser must return a value inheriting from type ```OUT```. Depending on the nature of the traversal methods defined in your parser, the expected token types must match the ```IN``` generic types defined in `ParserBuilder`. See, for example, the traversal methods defined in the [sample implementation](Getting-started#define-the-language-grammar) of `ExpressionParser`.
 
 Before discussing clause rules, it bears noting that syntax trees (the `Parser` output type) has terminal (leaf) and non-terminal (branch) nodes. These nodes represent the "wording" of rules encoded in the syntax tree. Clause rules can be encoded in both `IN` and `OUT` types and are described here because these rules impact tree-traversal methods that you define in your syntax tree.   
 
