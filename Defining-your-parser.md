@@ -10,7 +10,7 @@ More information on expression tokens is available in the [Lexer](lexer) page.
 
 ## Typing rules 
 
-The visiting generic types entered at `ParserBuilder` instantiation are checked when `ParserBuilder.BuildParser(...)` is called.  If the build fails no `Exception` will be thrown. Instead, check the `Parser<T, U>.IsError` flag or optionally, whether the `Parser<T, U>.Errors` list is null or not. A non-null list of error messages will be populated with line and column indicators as well as reason for failure where the parse failed. `todo:` link to documented errors. Additional typing rules are described below.
+The generic types entered at `ParserBuilder` instantiation are checked when `ParserBuilder.BuildParser(...)` is called. These types will be used for syntax tree generation and traversal (see below). If the build fails no `Exception` will be thrown. Instead, check the `Parser<T, U>.IsError` flag or optionally, whether the `Parser<T, U>.Errors` list is null or not. A non-null list of error messages will be populated with line and column indicators as well as reason for failure where the parse failed. `todo:` link to documented errors. Additional typing rules are described below.
 
 ### `ParserBuilder` and `Parser` generic input and output type convention
 
