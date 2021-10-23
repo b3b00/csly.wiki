@@ -6,7 +6,7 @@ Csly uses a [parser combinator](https://en.wikipedia.org/wiki/Parser_combinator)
 
 The `OUT` type can be a value or reference type. More information on expression tokens is available in the [Lexer](lexer) page. In the sample parser discussed in the [Getting started](getting-started) section, the output type is an integer which happens to contain the result of the arithmetic expression passed to the `Parser.Parse(...)` method.
 
-You can examine the generated syntax tree by examining the parser object's `SyntaxTree` property. The tree structure is made up of `SyntaxNode` objects and encodes an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST). 
+You can examine the generated syntax tree by debugging or dumping the parser object's `SyntaxTree` property. The tree structure is made up of `SyntaxNode` objects containing the visitor methods in `RuntimeMethodInfo` types, and encodes an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST). 
 
 ## Typing rules 
 
