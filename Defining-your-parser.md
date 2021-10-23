@@ -4,7 +4,7 @@ Csly uses a [parser combinator](https://en.wikipedia.org/wiki/Parser_combinator)
 * ```IN``` is an `enum` type with regex or generic `[Lexeme]` decorators that represent all the tokens (symbols) your language accepts,
 * ```OUT``` is the expected output type for your parser instance's `Parse(...)` method once it is invoked. 
 
-The output generic type can be a value or reference type. Traditionally, it will be a structure encoding an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST). In the sample parser discussed in the [Getting started](getting-started) section, the output type is an integer which happens to contain the result of the arithmetic expression passed to the `Parser.Parse(...)` method.
+The output generic type can be a value or reference type. ~~Traditionally, it will be a structure encoding an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST)~~. In the sample parser discussed in the [Getting started](getting-started) section, the output type is an integer which happens to contain the result of the arithmetic expression passed to the `Parser.Parse(...)` method.
 
 More information on expression tokens is available in the [Lexer](lexer) page.
 
