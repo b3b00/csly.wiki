@@ -64,7 +64,7 @@ Visitor methods have the following properties:
   * return type is the type of the parse result: ```int``` for our language,
   * parameters matches each clause of the right-hand side of a rule.
 
->#  ⚠️ read carefully the [typing section](typing) to correctly write your visitor methods
+ ⚠️ Read carefully the [Defining your parser](defining-your-parser) section to correctly implement your traversal methods
 
 here is the visitor for the first rule
 ```c#
