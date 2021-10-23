@@ -3,7 +3,7 @@
 * [Getting started](getting-started)
 * Parsers :    
 	* [Defining your parser](defining-your-parser)
-	* [Parsing principle and BNF Parser](Parsing-principle-and-BNF-Parser)
+	* [Implementing a BNF Parser](implementing-a-BNF-parser)
 	* [EBNF Parser](EBNF-parser)
         * [EBNF rules grammar](EBNF-rules-grammar)
     * [View syntax tree](ViewSyntaxTree)
