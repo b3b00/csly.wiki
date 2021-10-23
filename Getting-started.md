@@ -56,7 +56,6 @@ our grammar in BNF notation is quite simple:
 expression : INT 
 expression : term PLUS expression
 term : INT
-
 ```
 
 Csly uses BNF notation and attaches visitor methods to each rule. 
@@ -64,9 +63,9 @@ Visitor methods have the following properties:
   * return type is the type of the parse result: ```int``` for our language,
   * parameters matches each clause of the right-hand side of a rule.
 
-> ⚠️ Read carefully the [Defining your parser](defining-your-parser) section to correctly implement your traversal methods
+> ⚠️ Read carefully the [Defining your parser](defining-your-parser) section to correctly implement your expression parser (visitor) methods
 
-here is the traversal method for the first rule:
+here is the visitor method for the first rule:
 ```c#
     [Production("expression: INT")]
     public int Primary(Token<ExpressionToken> intToken)
