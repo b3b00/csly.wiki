@@ -28,6 +28,6 @@ Clause rules for both `IN` and `OUT` types are formally described as follows:
 
 `TODO:` provide plain-language examples of the above rules. The clause rules provided above impact tree-traversal methods as well. More information is provided in the next section, [Implementing a BNF Parser](implementing-a-BNF-parser).
 
-Since [alternate choices](EBNF-parser#alternate-choice) are either terminal or non-terminal, the same typing rules apply as in single (terminal) statements.
+Since [alternate, or piped (|) choice rules](EBNF-parser#alternate-choice) are also terminal or non-terminal, the same typing rules apply as for single (non-piped) statements.
 
 [Getting started](getting-started) ⬅️ Defining your parser ➡️ [Implementing a BNF Parser](implementing-a-BNF-parser)
