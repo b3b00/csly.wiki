@@ -26,8 +26,8 @@ Clause rules for both `IN` and `OUT` types are formally described as follows:
    * ValueOption<Group<IN,OUT>>: for an [optional group clause](EBNF-parser#groups--sub-rules) (``` rule: (MyToken nonterminal)? ```)
    * List<Group<IN,OUT>>: for a [repeated group clause](EBNF-parser#groups--sub-rules) ( ``` rule: (MyToken noTerminal)* ```)
 
-`TODO:` provide plain-language examples of the above rules. The clause rules provided above impact tree-traversal methods as well. More information is provided in the next section, [Implementing a BNF Parser](implementing a BNF parser).
+`TODO:` provide plain-language examples of the above rules. The clause rules provided above impact tree-traversal methods as well. More information is provided in the next section, [Implementing a BNF Parser](implementing-a-BNF-parser).
 
 Since [alternate choices](EBNF-parser#alternate-choice) are either terminal or non-terminal, the same typing rules apply as in single (terminal) statements.
 
-[Getting started](getting-started) ⬅️ Defining your parser ➡️ [Implementing a BNF Parser](implementing a BNF parser)
+[Getting started](getting-started) ⬅️ Defining your parser ➡️ [Implementing a BNF Parser](implementing-a-BNF-parser)
