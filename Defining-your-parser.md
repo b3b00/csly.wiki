@@ -28,16 +28,6 @@ Clause rules for both `IN` and `OUT` types can be classified from an object-stru
 
 `TODO:`Verify these are accurate and link to examples
 
-Illustrations of each clause rule pattern are as follows:
-   * `Token<IN> (X)` can be implemented by returning a simple value type,
-   * `OUT (rule : nonTerminal)` means that the clause is followed by another,
-   * `List<Token<IN>>(rule : MyToken+)` contains a complete branch of nodes,
-   * `List<Token<IN>>(rule : nonterminal*)` contains an incomplete subtree of nodes, 
-   * `Group<IN,OUT>(rule : (MyToken nonterminal))` contains a subtree of nodes,
-   * `ValueOption<OUT>(rule : nonTerminal?)` specifies that a branch contains an optional closing node,
-   * `ValueOption<Group<IN,OUT>>(rule : (MyToken nonterminal)?)` specifies that a subtree may contain optional closing nodes, 
-   * `List<Group<IN,OUT>>(rule : (MyToken nonTerminal)*)` implements multiple non-terminal branches. 
-
 An additional way to classify clause rules is as piped or non-piped. Both piped and non-piped rules can also be terminal and non-terminal. Since [alternate, or piped (|) choice rules](EBNF-parser#alternate-choice) are also terminal or non-terminal, the same typing rules apply as for single (non-piped) statements.
 
 More information is provided in the next section, [Implementing a BNF Parser](implementing-a-BNF-parser).
