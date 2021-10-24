@@ -1,40 +1,18 @@
 
-### General principle
+### General approach
 
-#### Concrete Syntax Tree (CST) production
+#### Concrete Syntax Tree (CST) generation
 
-According to grammar production rules CSLY will produce a concrete syntax tree (nodes are non-terminal and leaves are terminals)
+Per the grammar production rules, csly will generate a concrete syntax tree. We have already defined nodes in csly using the `SyntaxNode` type. Nodes can be terminal or non-terminal. Terminal nodes are referred to as leaves.
 
-#### Grammar definition and visiting CST. 
+#### Grammar definition and CST traversal 
 
-Once the CST is built, CSLY provides a way to visit it with C# methods.
+Grammar rules and visitor methods are defined in a single C# class, the expression parser. Each method that is defined in the clas is associated with a production rule. See [grammar definition](BNF-Parser#grammar-definition) below for further details.
 
-Grammar rules and visitor methods are defined in a single C# class.
-each method is associated to the production rule that it is in charge to visit.
-See [grammar definition](BNF-Parser#grammar-definition) below for further details.
-
-#### Getting the CST
-You can retrieve the whole CST: see [View syntax tree](ViewSyntaxTree).
-Even though possible, using the visitor mechanism may be way simpler as the grammar gets bigger. 
-Furthermore  using visitor methods you get type safety, see below.
-
-
-
-
-
-
-### Parser typing ###
-
-A parser is  of type Parser<TIn,TOut> where :
-* TIn is the enum token type as seen in [lexer page](Lexer)
-* TOut is the type of object produced bye the parser. Classicaly it will be an Asbtract Syntax Tree (AST) or it may be an int for an expression parser.
-
-
-
+#### Inspecting the CST
+You can retrieve the whole CST in a number of ways. Once the CST is built, csly provides a way to visit each node programmatically using LINQ syntax. One way to examine the whole tree is by calling the `SyntaxTree` property from the `ParseResult` object and examining the object with your debugger. `SyntaxTree` is implemented as a single root `SyntaxNode` which can be traversed by iterating the `Children` property. It is also possible to generate a graphical tree representation with a number of tools. See [View syntax tree](ViewSyntaxTree) for an example using VizGraph.
 
 ### Grammar definition ###
-
-
 
 The grammar defining the parser is defined using C# attribute ```[Production("some grammar rule")]``` mapped to methods 
 
@@ -223,3 +201,5 @@ One build a parser expose :
 - the lexer through the Lexer property
 
 - the syntax parser  through the SyntaxParser property (which type is a ```ISyntaxParser```)
+
+[Defining your parser](defining-your-parser) ⬅️ Implementing a BNF Parser ➡️ [EBNF-parser](ebnf-parser)
