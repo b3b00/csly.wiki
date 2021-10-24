@@ -3,11 +3,11 @@
 
 #### Concrete Syntax Tree (CST) generation
 
-Per the grammar production rules, csly will generate a concrete syntax tree. We have already defined nodes in csly using the `SyntaxNode` type. Nodes can be terminal or non-terminal. Terminal nodes are referred to as leaves.
+Per the grammar production rules, csly will generate a concrete syntax tree. In the previous section, we explained how syntax trees are defined in csly using the `SyntaxNode` type. Nodes can be terminal or non-terminal. Terminal nodes are referred to as leaves.
 
 #### Grammar definition and CST traversal 
 
-Grammar rules and visitor methods are defined in a single C# class, the expression parser. Each method that is defined in the clas is associated with a production rule. See [grammar definition](BNF-Parser#grammar-definition) below for further details.
+Grammar rules and visitor methods are defined in a single C# class, the expression parser. Each method that is defined in the class is associated with a production rule. See [grammar definition](BNF-Parser#grammar-definition) below for further details.
 
 #### Inspecting the CST
 You can retrieve the whole CST in a number of ways. Once the CST is built, csly provides a way to visit each node programmatically using LINQ syntax. One way to examine the whole tree is by calling the `SyntaxTree` property from the `ParseResult` object and examining the object with your debugger. `SyntaxTree` is implemented as a single root `SyntaxNode` which can be traversed by iterating the `Children` property. It is also possible to generate a graphical tree representation with a number of tools. See [View syntax tree](ViewSyntaxTree) for an example using VizGraph.
