@@ -23,15 +23,14 @@ The rules follow the classical BNF notation:
 A terminal rule name on the attribute string must exactly match the enum value of your expression tokens. Following C# conventions, the rules are case-sensitive. If the tokens don't match those on the attribute string, a `NullReferenceException` is thrown on the call to `parser.Parse(...)`.
 
 Each method takes as many parameters as rule clauses. Each parameter can be typed according to the return value of the clause:
-- for a terminal : the ```Token<T>``` corresponding to the token
-- for a non terminal : the result of the evaluation of the non terminal, i.e the value returned by the matching static method. As the parser output is typed (TOut as seen before) , the result of an evaluation for a non terminal is necessarily of type TOut.
+- for a terminal: the ```Token<T>``` corresponding to the token,
+- for a non-terminal: the result of the evaluation of the non-terminal, i.e., the value returned by the matching static method. As the parser output is typed (`<TOut>` as seen in the previous section) , the result of an evaluation for a non terminal is necessarily of type <TOut>.
 
-### Using a context during syntax tree visiting ###
+### Using a context during syntax tree traversal ###
 
-When visiting a syntax tree, we sometimes need some context. As an example, imagine an expression parser allowing the use of variables, which can be initialized before parsing.
-In this case an additional parameter is passed at the end of each visitor method.
-And a dedicated ```ParseWithContext(source,context)``` method is used to start a parse with a context ([see below : example of parsing using a parsing context ](#example-of-parsing-using-a-parsing-context))
-This context is a way to ensure that the parser is thread-safe as it avoids use any state in the visitor methods. 
+When visiting a syntax tree, we sometimes need symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing.
+In this case an additional parameter is passed at the end of each visitor method. The ```ParseWithContext(source,context)``` method is thread-safe and ensures that the correct context will be parsed. 
+The parse-with-context provision ensures thread safety, since the parser will prevent multiple threads from accessing the state-dependent implementation in the visitor methods at the same time. See below for example of parsing using a parsing context](#example-of-parsing-using-a-parsing-context)). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or (Jon Skeet)[https://jonskeet.uk/csharp/threads/threadsafe.html]'s excellent expositions on thread-safe C# implementations.
 
 
   
