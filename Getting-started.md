@@ -35,8 +35,8 @@ public enum ExpressionToken {
     [Lexeme("\\+")] 
     PLUS = 2,
 
-     [Lexeme("[ \\t]+",isSkippable:true)] // the lexeme is marked isSkippable : it will not be sent to the parser and simply discarded.
-        WS = 3 
+    [Lexeme("[ \\t]+",isSkippable:true)] // the lexeme is marked isSkippable : it will not be sent to the parser and simply discarded.
+    WS = 3 
 
 }
 
