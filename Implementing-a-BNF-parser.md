@@ -30,7 +30,7 @@ Each method takes as many parameters as rule clauses. Each parameter can be type
 
 When visiting a syntax tree, we sometimes need symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing.
 In this case an additional parameter is passed at the end of each visitor method. The ```ParseWithContext(source,context)``` method is thread-safe and ensures that the correct context will be parsed. 
-The parse-with-context provision ensures thread safety, since the parser will prevent multiple threads from accessing the state-dependent implementation in the visitor methods at the same time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent expositions on thread-safe C# implementations.
+The parse-with-context provision ensures the parser will only allow one thread to access the state-dependent implementation in the visitor methods at any one time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent expositions on thread-safe C# implementations.
 
 
   
