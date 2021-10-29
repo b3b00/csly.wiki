@@ -24,25 +24,20 @@ A terminal rule name on the attribute string must exactly match the enum value o
 
 Each method takes as many parameters as rule clauses. Each parameter can be typed according to the return value of the clause:
 - for a terminal: the ```Token<T>``` corresponding to the token,
-- for a non-terminal: the result of the evaluation of the non-terminal, i.e., the value returned by the matching static method. As the parser output is typed (`<TOut>` as seen in the previous section) , the result of an evaluation for a non terminal is necessarily of type <TOut>.
+- for a non-terminal: the result of the evaluation of the non-terminal, i.e., the value returned by the matching static method. As the parser output is typed `<TOut>`, as seen in the previous section, the result of an evaluation for a non-terminal is necessarily of type `TOut`.
 
-### Using a context during syntax tree traversal ###
+### Using a context during syntax-tree traversal ###
 
-When visiting a syntax tree, we sometimes need symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing.
-In this case an additional parameter is passed at the end of each visitor method. The ```ParseWithContext(source,context)``` method is thread-safe and ensures that the correct context will be parsed. 
-The parse-with-context provision ensures the parser will only allow one thread to access the state-dependent implementation in the visitor methods at any one time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent expositions on thread-safe C# implementations.
+When traversing a syntax tree, the parser sometimes uses a symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing. In the case of a visitor with context, an additional parameter is passed at the end of each visitor method. The ```ParseWithContext(source, context)``` method is thread-safe and ensures that the correct context will be parsed. 
 
+The parse-with-context provision ensures the parser will only allow one thread to access the state-dependent implementation in the visitor method at any one time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent expositions on thread-safe C# implementations.
 
-  
-### partial example for a mathematical expression evaluator ###
+### Example: mathematical expression evaluator ###
 
-a mathematical parser calculate a mathematical expression. It takes a string as input and return a numeric value. So each method of the parser will return a numeric value (an int for simplicity concern)
-
+A mathematical parser evaluates and solves mathematical expressions. It takes a string as input and return a numeric value. Each method of the parser will return a numeric value. For simplicity, in this example we'll continue using whole numbers.
 
 ```c#
-
-
-         [Production("primary: INT")]
+        [Production("primary: INT")]
         public int Primary(Token<ExpressionToken> intToken)
         {
             return intToken.IntValue;
@@ -54,16 +49,12 @@ a mathematical parser calculate a mathematical expression. It takes a string as 
             return groupValue;
         }
 
-
-
         [Production("expression : term PLUS expression")]
         [Production("expression : term MINUS expression")]
-
         public int Expression(int left, Token<ExpressionToken> operatorToken, int  right)
         {
             object result = 0;
             
-
             switch (operatorToken.TokenID)
             {
                 case ExpressionToken.PLUS:
@@ -83,11 +74,9 @@ a mathematical parser calculate a mathematical expression. It takes a string as 
             }
             return result;
         }
-
-       
-
 ``` 
-## Building a parser and using it ##
+
+## Building and using the parser ##
 
 as we 've seen above a parser is declared on a single class with  methods that address (the lexer is defined in an enum):
 
