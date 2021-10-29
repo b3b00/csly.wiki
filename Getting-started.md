@@ -2,7 +2,7 @@
 
 This getting-started implements a simple arithmetic parser. The parser will process simple text expressions containing sums of numbers. The working program returns the sum contained in the sample string.
 
-For example, the string `"1 + 2 +   3"` will be parsed to `6`. Likewise, the string `" 3  "` will be parsed to `3`. Non-numeric characters will produce a lexical error.
+For example, we can set up the rules for the parser: the string ```"1 + 2 +   3"``` will be parsed to `6`. Likewise, the string `" 3  "` will be parsed to `3`. Non-numeric characters will produce a lexical error. Trailing `+` signs will be ignored.
 
 ## Install csly
 
