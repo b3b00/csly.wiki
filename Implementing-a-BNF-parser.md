@@ -7,7 +7,7 @@ Per the grammar production rules, csly will generate a concrete syntax tree. In 
 
 #### Grammar definition and CST traversal 
 
-Grammar rules and visitor methods are defined in a single C# class, the expression parser. Each method that is defined in the class is associated with a production rule. See [grammar definition](BNF-Parser#grammar-definition) below for further details.
+Grammar rules and visitor methods are defined in a single C# class that you provide, the expression parser. Each method that is defined in the class is associated with a production rule. See [grammar definition](BNF-Parser#grammar-definition) below for further details.
 
 #### Inspecting the CST
 You can retrieve the whole CST in a number of ways. Once the CST is built, csly provides a way to visit each node programmatically using LINQ syntax. One way to examine the whole tree is by calling the `SyntaxTree` property from the `ParseResult` object and examining the object with your debugger. `SyntaxTree` is implemented as a single root `SyntaxNode` which can be traversed by iterating the `Children` property. It is also possible to generate a graphical tree representation with a number of tools. See [View syntax tree](ViewSyntaxTree) for an example using VizGraph.
