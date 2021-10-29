@@ -14,15 +14,15 @@ You can retrieve the whole CST in a number of ways. Once the CST is built, csly 
 
 ### Grammar definition ###
 
-The grammar defining the parser is defined using C# attribute ```[Production("some grammar rule")]``` mapped to methods 
+The grammar defining the parser is defined using C# attribute ```[Production("some grammar rule")]``` mapped to methods on your expression parser. 
 
-The rules follow the classical BNF notation : `
+The rules follow the classical BNF notation: 
 ```
 <rule_name> : <terminal or non-terminal> <some other terminal or non-terminal> ...
 ```
-A terminal notation must exactly matches (case sensitive) an enum value.
-Once the wytaxic tree build, the methods of each rule will be used as a syntaxic tree visitor.
-Each methods takes as many parameters as rule clauses. Each parameter can be typed according to the return value of the clause :
+A terminal rule name on the attribute string must exactly match the enum value of your expression tokens. Following C# conventions, the rules are case-sensitive. If the tokens don't match those on the attribute string, a `NullReferenceException` is thrown on the call to `parser.Parse(...)`.
+
+Each method takes as many parameters as rule clauses. Each parameter can be typed according to the return value of the clause:
 - for a terminal : the ```Token<T>``` corresponding to the token
 - for a non terminal : the result of the evaluation of the non terminal, i.e the value returned by the matching static method. As the parser output is typed (TOut as seen before) , the result of an evaluation for a non terminal is necessarily of type TOut.
 
