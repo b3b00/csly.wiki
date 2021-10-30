@@ -14,7 +14,7 @@ You can retrieve the whole CST in a number of ways. Once the CST is built, csly 
 
 ### Grammar definition ###
 
-The grammar defining the parser is defined using C# attribute ```[Production("some grammar rule")]``` mapped to methods on your expression parser. 
+The grammar defining the parser is defined using the C# attribute ```[Production("some grammar rule")]``` mapped to methods on your expression parser. 
 
 The rules follow the classical BNF notation: 
 ```
@@ -28,7 +28,7 @@ Each method takes as many parameters as rule clauses. Each parameter can be type
 
 ### Using a context during syntax-tree traversal ###
 
-When traversing a syntax tree, the parser sometimes uses a symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing. In the case of a visitor with context, an additional parameter is passed at the end of each visitor method. The ```ParseWithContext(source, context)``` method is thread-safe and ensures that the correct context will be parsed. 
+When traversing a syntax tree, the parser sometimes uses a symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing. In the case of a visitor with context, an additional parameter is passed at the end of each visitor method. The ```Parser.ParseWithContext(source, context)``` method is thread-safe and ensures that the correct context will be parsed. 
 
 The parse-with-context provision ensures the parser will only allow one thread to access the state-dependent implementation in the visitor method at any one time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent expositions on thread-safe C# implementations.
 
