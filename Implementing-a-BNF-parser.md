@@ -20,7 +20,7 @@ The rules follow the classical BNF notation:
 ```
 <rule_name> : <terminal or non-terminal> <some other terminal or non-terminal> ...
 ```
-A terminal rule name on the attribute string must exactly match the enum value of your expression tokens. Following C# conventions, the rules are case-sensitive. If the tokens don't match those on the attribute string, a `NullReferenceException` is thrown on the call to `parser.Parse(...)`.
+A terminal rule name on the attribute string must exactly match the enum value of your expression tokens. Following C# conventions, the rules are case-sensitive. If the tokens don't match those on the attribute string, or if the parser cannot be generated, the `builder.BuildParser(...)` method will return null and a `NullReferenceException` will be thrown on the call to `parser.Parse(...)`.
 
 Each method takes as many parameters as rule clauses. Each parameter can be typed according to the return value of the clause:
 - for a terminal: the ```Token<T>``` corresponding to the token,
@@ -30,67 +30,112 @@ Each method takes as many parameters as rule clauses. Each parameter can be type
 
 When traversing a syntax tree, the parser sometimes uses a symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing. In the case of a visitor with context, an additional parameter is passed at the end of each visitor method. The ```Parser.ParseWithContext(source, context)``` method is thread-safe and ensures that the correct context will be parsed. 
 
-The parse-with-context provision ensures the parser will only allow one thread to access the state-dependent implementation in the visitor method at any one time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent expositions on thread-safe C# implementations.
+The parse-with-context provision ensures the parser will only allow one thread to access the state-dependent implementation in the visitor method at any one time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent articles on thread-safe C# implementations.
 
-### Example: mathematical expression evaluator ###
+### Example: Revisiting the mathematical expression evaluator ###
 
-A mathematical parser evaluates and solves mathematical expressions. It takes a string as input and return a numeric value. Each method of the parser will return a numeric value. For simplicity, in this example we'll continue using whole numbers.
+In this section, we continue working on our expression parser from the [Getting started](getting-started) section. We'd like to add parentheses and the subtraction operation to our expression parser. For simplicity, in this example we'll continue using whole numbers. We'll make modifications to our expression parser as follows. For a complete working demo, see the [expression parser sample](https://github.com/b3b00/csly/blob/dev/samples/expressionParser/ExpressionParser.cs) in the repo. Replace your expression parser and token enum with the following code:
 
 ```c#
-        [Production("primary: INT")]
-        public int Primary(Token<ExpressionToken> intToken)
+public enum ExpressionToken
+{
+    [Lexeme("[0-9]+")]
+    INT = 1,
+
+    [Lexeme("\\+")]
+    PLUS = 2,
+
+    [Lexeme("\\-")]
+    MINUS = 3,
+
+    [Lexeme("\\(")]
+    LPAREN = 4,
+
+    [Lexeme("\\)")]
+    RPAREN = 5,
+
+    [Lexeme("[ \\t]+", isSkippable: true)] 
+    WS = 6,
+
+}
+
+public class ExpressionParser
+{
+    [Production("primary: INT")]
+    public int Primary(Token<ExpressionToken> intToken)
+    {
+        return intToken.IntValue;
+    }
+
+    [Production("primary: LPAREN [d] expression RPAREN [d]")]
+    public int Group(int groupValue)
+    {
+        return groupValue;
+    }
+
+    [Production("expression: term PLUS expression")]
+    [Production("expression: term MINUS expression")]
+    public int Expression(int left, Token<ExpressionToken> operatorToken, int right)
+    {
+        var result = 0;
+
+        switch (operatorToken.TokenID)
         {
-            return intToken.IntValue;
+            case ExpressionToken.PLUS:
+                {
+                    result = left + right;
+                    break;
+                }
+            case ExpressionToken.MINUS:
+                {
+                    result = left - right;
+                    break;
+                }
         }
 
-        [Production("primary: LPAREN expression RPAREN")]
-        public int Group(object discaredLParen, int groupValue ,object discardedRParen)
-        {
-            return groupValue;
-        }
+        return result;
+    }
 
-        [Production("expression : term PLUS expression")]
-        [Production("expression : term MINUS expression")]
-        public int Expression(int left, Token<ExpressionToken> operatorToken, int  right)
-        {
-            object result = 0;
-            
-            switch (operatorToken.TokenID)
-            {
-                case ExpressionToken.PLUS:
-                    {
-                        result = left + right;
-                        break;
-                    }
-                case ExpressionToken.MINUS:
-                    {
-                        result = left - right;
-                        break;
-                    }
-                default:
-                    {
-                        break;
-                    }
-            }
-            return result;
-        }
+    [Production("expression: term")]
+    public int Expression_Term(int termValue)
+    {
+        return termValue;
+    }
+
+    [Production("term: factor")]
+    public int Term_Factor(int factorValue)
+    {
+        return factorValue;
+    }
+
+    [Production("factor: primary")]
+    public int primaryFactor(int primValue)
+    {
+        return primValue;
+    }
+
+    [Production("factor: MINUS factor")]
+    public int Factor(Token<ExpressionToken> discardedMinus, int factorValue)
+    {
+        return - factorValue;
+    }
+    
+}
+
 ``` 
+Note that we've added a few more tokens for the right and left parenthesis `(` and `)` as well as a new group method and multiple `Production` decorators to the `Expression(...)` method so that it will handle both addition and subtraction. The grammar rules are implemented with the ```[Production("")]``` attribute.
 
 ## Building and using the parser ##
 
-as we 've seen above a parser is declared on a single class with  methods that address (the lexer is defined in an enum):
+The code to build and use the parser has not changed. The parser instance is obtained by calling `ParserBuilder.BuildParser(...)`. the builder method takes 3 parameters:
 
+1. an instance of the class containing the lexer and parser definitions, 
+2. the kind of parser to be used, 
+3. the root rule for the parser. 
 
-- grammar rules (with the ```[Production("")]``` attribute )
-
-Once the class with all its methods has been written, it can be used to build the effective parser instance calling ParserBuilder.BuildParser. the builder methods takes 3 parameters :
-
-
-1. an instance of the class containing the lexer and parser definition
-2. the kind of parser. Currently only a recursive descent parsers are available. this implementation is limited to LL grammar by construction (no left recursion).There are 2 possible types :
+Currently, only a recursive descent parser is available in csly. The implementation is limited to an [LL grammar](https://en.wikipedia.org/wiki/LL_parser) by construction (no left recursion).There are 2 possible types:
 	- ```ParserType.LL_RECURSIVE_DESCENT``` : a [BNF](https://fr.wikipedia.org/wiki/Forme_de_Backus-Naur) notation grammar parser
-    - ```ParserType.EBNF_LL_RECURSIVE_DESCENT``` : a [EBNF](https://fr.wikipedia.org/wiki/Extended_Backus-Naur_Form) notation grammar parser. EBNF notation provides additional multiplier notation (* and + for now)
-3. the root rule for the parser.   
+    - ```ParserType.EBNF_LL_RECURSIVE_DESCENT``` : a [EBNF](https://fr.wikipedia.org/wiki/Extended_Backus-Naur_Form) notation grammar parser. EBNF notation provides additional multiplier notation (* and + for now).  
 
 The parser is typed according to the token type and parser return type.
 
