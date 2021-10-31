@@ -178,8 +178,8 @@ the parser returns a ParseResult instance containing the evaluation value or a l
 
 Currently, only a recursive descent parser is available in csly. The implementation is limited to an [LL grammar](https://en.wikipedia.org/wiki/LL_parser) with no left recursion. There are two possible LL grammar choices:
 
-    * `ParserType.LL_RECURSIVE_DESCENT`: a [BNF](https://fr.wikipedia.org/wiki/Forme_de_Backus-Naur) notation grammar parser,
-    * `ParserType.EBNF_LL_RECURSIVE_DESCENT`: a [EBNF](https://fr.wikipedia.org/wiki/Extended_Backus-Naur_Form) notation grammar parser. 
+* `ParserType.LL_RECURSIVE_DESCENT`: a [BNF](https://fr.wikipedia.org/wiki/Forme_de_Backus-Naur) notation grammar parser,
+* `ParserType.EBNF_LL_RECURSIVE_DESCENT`: a [EBNF](https://fr.wikipedia.org/wiki/Extended_Backus-Naur_Form) notation grammar parser. 
 
 The EBNF notation in the second case provides the additional multiplier notations `*` and `+`. The generated parser is typed according to the token type and parser return type. When calling the `ParserBuilder.BuildParser()` method you get:
 
