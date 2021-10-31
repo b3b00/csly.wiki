@@ -26,12 +26,6 @@ Each method takes as many parameters as rule clauses. Each parameter can be type
 - for a terminal: the ```Token<T>``` corresponding to the token,
 - for a non-terminal: the result of the evaluation of the non-terminal, i.e., the value returned by the matching static method. As the parser output is typed `<TOut>`, as seen in the previous section, the result of an evaluation for a non-terminal is necessarily of type `TOut`.
 
-### Using a context during syntax-tree traversal ###
-
-When traversing a syntax tree, the parser sometimes uses a symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing. In the case of a visitor with context, an additional parameter is passed at the end of each visitor method. The ```Parser.ParseWithContext(source, context)``` method is thread-safe and ensures that the correct context will be parsed. 
-
-The parse-with-context provision ensures the parser will only allow one thread to access the state-dependent implementation in the visitor method at any one time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent articles on thread-safe C# implementations.
-
 ### Example: Revisiting the mathematical expression evaluator ###
 
 In this section, we continue working on our expression parser from the [Getting started](getting-started) section. We'd like to add parentheses and the subtraction operation to our expression parser. For simplicity, in this example we'll continue using whole numbers. We'll make modifications to our expression parser as follows. For a complete working demo, see the [expression parser sample](https://github.com/b3b00/csly/blob/dev/samples/expressionParser/ExpressionParser.cs) in the repo. Replace your expression parser and token enum with the following code:
@@ -127,25 +121,11 @@ Note that we've added a few more tokens for the right and left parenthesis `(` a
 
 ## Building and using the parser ##
 
-The code to build and use the parser has not changed. The parser instance is obtained by calling `ParserBuilder.BuildParser(...)`. the builder method takes 3 parameters:
+The code to build and use the parser has not changed. The parser instance is obtained by calling `ParserBuilder.BuildParser(...)`. The builder method takes 3 parameters:
 
 1. an instance of the class containing the lexer and parser definitions, 
 2. the kind of parser to be used, 
 3. the root rule for the parser. 
-
-Currently, only a recursive descent parser is available in csly. The implementation is limited to an [LL grammar](https://en.wikipedia.org/wiki/LL_parser) by construction (no left recursion).There are 2 possible types:
-	- ```ParserType.LL_RECURSIVE_DESCENT``` : a [BNF](https://fr.wikipedia.org/wiki/Forme_de_Backus-Naur) notation grammar parser
-    - ```ParserType.EBNF_LL_RECURSIVE_DESCENT``` : a [EBNF](https://fr.wikipedia.org/wiki/Extended_Backus-Naur_Form) notation grammar parser. EBNF notation provides additional multiplier notation (* and + for now).  
-
-The parser is typed according to the token type and parser return type.
-
-When calling ParserBuilder.BuildParser() you get :
-* a flag stating if parser has correctly been built.
-* a parser if everything went fine.
-* a list of errors if something went bad. Errors contain 
-    * an error code : seed [error code](error-codes).       
-    * an error message. 
-
 
 ```c#
 Parser<ExpressionToken,int> parser = null;
@@ -195,6 +175,25 @@ the parser returns a ParseResult instance containing the evaluation value or a l
         }
     }
 ```
+
+Currently, only a recursive descent parser is available in csly. The implementation is limited to an [LL grammar](https://en.wikipedia.org/wiki/LL_parser) with no left recursion. There are two possible LL grammar choices:
+
+    * `ParserType.LL_RECURSIVE_DESCENT`: a [BNF](https://fr.wikipedia.org/wiki/Forme_de_Backus-Naur) notation grammar parser,
+    * `ParserType.EBNF_LL_RECURSIVE_DESCENT`: a [EBNF](https://fr.wikipedia.org/wiki/Extended_Backus-Naur_Form) notation grammar parser. 
+
+The EBNF notation in the second case provides the additional multiplier notations `*` and `+`. The generated parser is typed according to the token type and parser return type. When calling the `ParserBuilder.BuildParser()` method you get:
+
+* ~a flag stating if parser has correctly been built~ `todo:` confirm that this functionality is not available. If the parser build fails a null parser is returned.
+* a parser instance if the generation was successful,
+* ~a list of errors if something went bad. Errors contain~ 
+    * ~an error code : seed [error code](error-codes),~      
+    * ~an error message.~
+
+### Using a context during syntax-tree traversal ###
+
+When traversing a syntax tree, the parser sometimes uses a symbolic context. As an example, imagine an expression parser allowing the use of variables, which can be declared and initialized before parsing. In the case of a visitor with context, an additional parameter is passed at the end of each visitor method. The ```Parser.ParseWithContext(source, context)``` method is thread-safe and ensures that the correct context will be parsed. 
+
+The parse-with-context provision ensures the parser will only allow one thread to access the state-dependent implementation in the visitor method at any one time. See below for example of parsing using a [parsing context](#example-of-parsing-using-a-parsing-context). For more information on thread-safety and concurrency see [Joe Albahari](http://www.albahari.com/threading/part2.aspx#_Thread_Safety) or [Jon Skeet](https://jonskeet.uk/csharp/threads/threadsafe.html)'s excellent articles on thread-safe C# implementations.
 
 ### example of parsing using a parsing context   
 
