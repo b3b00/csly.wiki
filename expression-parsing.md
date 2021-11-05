@@ -31,6 +31,15 @@ An expression operation is noted using the ```[Operation(token, affix, associati
  * ```precedence``` is an int stating the precedence level : the higher the int is the higher the precedence is.
 Each attribute is associated to a method that will act as the syntax tree visitor for the matching operation.
 
+
+### Shorter attributes
+There exist shorter attributes for infix, prefix and postfix operations :
+- ```Infix(token, associativity, precedence)``` : infix operation
+- ```Prefix(token, associativity, precedence)``` : prefix operation
+- ```Postfix(token, associativity, precedence)``` : postfix operation
+
+### example
+
 for example here is a basic example for a numeric expression parser :
 
 ```c# 
@@ -39,8 +48,8 @@ public class SimpleExpressionParser
     
         // using token int value
         [Operation((int)ExpressionToken.PLUS, Affix.InFix, Associativity.Right, 10)]
-        // using token string representation
-        [Operation("MINUS", Affix.InFix,, Associativity.Left, 10)]
+        // using token string representation and Infix attribute
+        [Infix("MINUS", Associativity.Left, 10)]
         public int binaryTermExpression(int left, Token<ExpressionToken> operation, int right)
         {
             int result = 0;
@@ -84,7 +93,7 @@ public class SimpleExpressionParser
             return result;
         }
 
-        [Operation((int)ExpressionToken.MINUS, Affix.PreFix,, Associativity.Right, 100)]
+        [Prefix((int)ExpressionToken.MINUS, Associativity.Right, 100)]
         public  int unaryExpression(Token<ExpressionToken> operation, int value)
         {
             return -value;
