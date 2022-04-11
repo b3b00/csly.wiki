@@ -104,7 +104,7 @@ Comments use dedicated attributes on enum value that declares the comment delimi
  ```
 * singleline : the single line comment delimiter ( "//" for all C derived languages)
 * multilinestart  : the starting multi line comment delimiter ( "/*" in all C derived language)
-* multilineend  : the closing multi line delimiter ( "/*" in all C derived language)
+* multilineend  : the closing multi line delimiter ( "*/" in all C derived language)
 
 ```c#
  [SingleLineComment(singleline)] 
@@ -117,7 +117,7 @@ Comments use dedicated attributes on enum value that declares the comment delimi
  MULTI_LINE_COMMENT,
  ```
 * multilinestart  : the starting multi line comment delimiter ( "/*" in all C derived language)
-* multilineend  : the closing multi line delimiter ( "/*" in all C derived language)
+* multilineend  : the closing multi line delimiter ( "*/" in all C derived language)
 
 
 ### Full example, for a dumb language (generic token based) ### <!-- omit in toc --> 
