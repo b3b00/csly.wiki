@@ -16,4 +16,4 @@
 		* [Generic Lexer Callbacks](GenericLexerCallbacks)
 * [Expressions parsing](expression-parsing) 
 * [Full examples. Show me the code !](examples)
-* [How does it compare ?](how-does-it-compare)
+* [How does it compare ?](How-does-csly-compare)
