@@ -14,6 +14,8 @@
 	* [Generic Lexer](GenericLexer)
 		* [extending the generic lexer](GenericLexerExtension)
 		* [Generic Lexer Callbacks](GenericLexerCallbacks)
+		* [Generic lexer token channels](GenericLexerTokenChannels)
+		* [Generic lexer modes](GenericLexerModes)
 * [Expressions parsing](expression-parsing) 
 * [Full examples. Show me the code !](examples)
 * [How does it compare ?](How-does-csly-compare)
