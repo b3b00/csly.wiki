@@ -7,7 +7,7 @@ ONEORMORE : "+"
 OPTION : "?"
 DISCARD : "[d]"
 LPAREN :"("
-RPAREN : ")";
+RPAREN : ")"
 STRING : "'.*?'"
 ```
 ## parser
