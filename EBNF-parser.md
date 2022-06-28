@@ -197,6 +197,97 @@ Here is an exemple for a C block statement:
         }
 ```
 
+### explicit tokens 
+
+Sometimes it is easier to define lexemes directly in production rules instead of having to define a lexer.
+The EBNF syntax allows to explicitely define a token inside a production rule. 
+This tokens are surrounded by simple quote ```'```.
+
+Still an enum lexer must be defined for compatibility reasons.
+
+Explicit tokens must be : 
+   - either keyword token (in this case the identifier pattern of the lexer is used (default to alpha))
+   - or a sugar token
+
+A really simple parser demonstrating the use of explicit tokens : 
+
+```c#
+
+// the lexer only defines an ID pattern and a double token
+// other tokens will be defined explicitely in grammar rules
+public enum Lex
+    {
+        [AlphaId]
+        Id,
+        
+        [Double]
+        Dbl
+    }
+
+    public class Parse
+    {
+            [Production("program : statement*")]
+        public string Program(List<string> statements)
+        {
+            StringBuilder builder = new StringBuilder();
+            foreach (var statement in statements)
+            {
+                builder.AppendLine(statement);
+            }
+
+            return builder.ToString();
+        }
+
+        [Production("statement : Id '='[d] Parse_expressions ")]
+        public string Assignment(Token<Lex> id, string expression)
+        {
+            return $"{id.Value} = {expression}";
+        }
+        
+        [Production("condition : Id '=='[d] Parse_expressions ")]
+        public string Condition(Token<Lex> id, string expression)
+        {
+            return $"{id.Value} == {expression}";
+        }
+
+        [Production("statement : 'if'[d] condition 'then'[d] statement 'else'[d] statement")]
+        public string IfThenElse(string condition, string thenStatement, string elseStatement)
+        {
+            StringBuilder builder = new StringBuilder();
+            builder.AppendLine($"{condition} :");
+            builder.AppendLine($"    - {thenStatement}");
+            builder.AppendLine($"    - {elseStatement}");
+            return builder.ToString();
+        }
+
+        #region expressions
+
+        [Operand]
+        [Production("operand : Id")]
+        [Production("operand : Dbl")]
+        public string Operand(Token<Lex> oper)
+        {
+            return oper.Value;
+        }
+
+        [Infix("'+'", Associativity.Left, 10)]
+        public string Plus(string left, Token<Lex> oper, string right)
+        {
+            return $"( {left} + {right} )";
+        }
+        
+        [Infix("'*'", Associativity.Left, 20)]
+        public string Times(string left, Token<Lex> oper, string right)
+        {
+            return $"( {left} * {right} )";
+        }
+
+        #endregion
+        
+    }
+    ```
+
+
  
 ### under the hood, meta consideration on EBNF parsers ###
 
