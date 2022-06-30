@@ -7,9 +7,9 @@ This allows to not cluttered the grammar with useless data.
 But sometimes comments are meaningfull and we want to get them back.
 
 To solve this CSLY borrow the ANTLR channel concept. tokens are never skipped, they simply are sent to different channels : 
-    - Main channel (0) : it is the default channel used by the parser to choose grammar rules
-    - WhiteSpaces channels (1): this is the channel containing whitespaces tokens
-    - Comments channel (2) : the channel containing all comments
+* Main channel (0) : it is the default channel used by the parser to choose grammar rules
+* WhiteSpaces channels (1): this is the channel containing whitespaces tokens
+* Comments channel (2) : the channel containing all comments
 
 Channels are defined with an optional parameter on the ```[Lexeme]``` attribute (and all Short code lexeme attributes)
 
