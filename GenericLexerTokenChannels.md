@@ -13,7 +13,11 @@ To solve this CSLY borrow the ANTLR channel concept. tokens are never skipped, t
 
 Channels are defined with an optional parameter on the ```[Lexeme]``` attribute (and all Short code lexeme attributes)
 
-Channels are accessed through Token in production rule visitors. The Token class defines next(int) and Previous(int) methods that return the next or previous token in the given channel. 
+Channels are accessed through Token in production rule visitors. The Token class defines methids to access tokens or other channel : 
+* `Token Next(int channel)` : token on channel `channel`that immediatly follows the token.
+* `Token Next(int channel)` : token on channel `channel`that immediatly precedes the token.
+* `List<Token> NextTokens(int chnnel)` : this list of tokens on channel `channel`that immediatly follow the token.
+* `List<Token> NextTokens(int chnnel)` : this list of tokens on channel `channel`that immediatly precede the token.
 
 let's define a language that's only consist of a list of IDs that could be commented. Our parser goal is to return the list of ids with a comment metadata if a comment precede the id.
 
