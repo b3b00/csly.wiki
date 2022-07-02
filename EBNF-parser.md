@@ -147,7 +147,7 @@ public class AlternateChoiceTestTerminal
     }
 ```
 
-⚠️  __Warning !__ a choice group can only contain terminal or non-terminal and they can not be mixed.
+>#### ⚠️  __Warning !__ a choice group can only contain terminal or non-terminal and they can not be mixed.
 
 ? + and * modifiers are allowed :
 
@@ -200,7 +200,8 @@ Here is an exemple for a C block statement:
 ### explicit tokens 
 
 Sometimes it is easier to define lexemes directly in production rules instead of having to define a lexer.
-#> ⚠ this featur only works when used with a [Generic Lexer](GenericLexer.md). 
+>####  ⚠️ __Warning !__  this feature only works when used with a [Generic Lexer](GenericLexer.md). 
+
 [Regex Lexer](RegexLexer.md) is not supported.
 The EBNF syntax allows to explicitely define a token inside a production rule. 
 This tokens are surrounded by simple quote ```'```.
