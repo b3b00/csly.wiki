@@ -30,6 +30,7 @@ The basic lexemes are :
  - `GenericToken.Double`: A float number (decimal separator is dot '.').
  - `GenericToken.KeyWord`: A keyword is an identifier with a special meaning (it comes with the same constraint as the `GenericToken.Identifier`. Here again performance comes at the price of less flexibility. This lexeme is configurable.
  - `GenericToken.SugarToken`: A general purpose lexeme with no special constraint except the use of a leading alpha char. This lexer is configurable.
+ - `GenericToken.UpTo` : Match all until some patterns are found. For instance `Lexeme(GenericToken.UpTo,"<","{")` will match all characters until `<` or `{'.
  
  To build a generic lexer Lexeme attribute we have 2 different constructors:
   - static generic lexeme. this constructor allows to do a 1 to 1 mapping between a generic token and your lexer token. It uses only one parameter that is the mapped generic token :			```[Lexeme(GenericToken.String)]``` (static lexemes are String, Int , Double  and Identifier)  
