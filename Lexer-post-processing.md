@@ -29,3 +29,15 @@ List<Token> LexerPostProcess(List<Token> tokens)
 the delegate takes the raw token stream and returns a modified token stream.
 
 The lexer post processor for the expression parser [PostProcessedLexer]([csly/PostProcessedLexerParserBuilder.cs at dev · b3b00/csly · GitHub](https://github.com/b3b00/csly/blob/dev/samples/postProcessedLexerParser/PostProcessedLexerParserBuilder.cs#L13))
+
+A lexer post processor can be added when building a lexer or parser : 
+
+* parser : 
+```c# 
+builder.BuildParser(parserInstance, ParserType.EBNF_LL_RECURSIVE_DESCENT, $"{nameof(FormulaParser)}_expressions",
+                lexerPostProcess: postProcessFormula);
+```
+* lexer : 
+```c#
+LexerBuilder.BuildLexer<FormulaToken>(lexerPostProcess: postProcessFormula);
+```
