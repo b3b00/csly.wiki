@@ -47,9 +47,9 @@ There is also short code attributes for each basic lexeme type :
  - `GenericToken.String`: ```[String(delimiterChar, escapeChar)]```
  - `GenericToken.Int`: ```[Int]```
  - `GenericToken.Double`: ```[Double]```
- - `GenericToken.KeyWord`:  ```[Double]```
+ - `GenericToken.KeyWord`: ```[Keyword(pattern)]```
  - `GenericToken.SugarToken`: ```[Sugar(pattern)]```
- - |`GenericToken.UpTo` : `[UpTo(string pattern1, pattern2 .... patternn)]`
+ - `GenericToken.UpTo`: `[UpTo(string pattern1, pattern2 .... patternn)]`
 
 
 #### Strings
@@ -152,6 +152,7 @@ Comments use dedicated attributes on enum value that declares the comment delimi
 
         [Lexeme(GenericToken.KeyWord, "false")]
         FALSE = 8,
+
         [Lexeme(GenericToken.KeyWord, "not")]
         NOT = 9,
 
@@ -318,7 +319,6 @@ The same using short code attributes :
 
         [Sugar( "-")] MINUS = 37,
 
-
         [Sugar( "*")] TIMES = 38,
 
         [Sugar( "/")] DIVIDE = 39,
@@ -332,7 +332,6 @@ The same using short code attributes :
         [Sugar( ")")] RPAREN = 51,
 
         [Sugar( ";")] SEMICOLON = 52,
-
 
         EOF = 0
 
