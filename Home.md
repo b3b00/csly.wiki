@@ -33,6 +33,12 @@ or with dotnet core
 
 ```dotnet add package sly```
 
+## CSLY CLI companion tool
+
+The [CSLY CLI companion tool](https://github.com/b3b00/cslycli) allow to quickly test and debug formal grammar for CSLY.
+Its documentation is still a work in progress. 
+
+
 ---
 
 Home ➡️ [Getting started](Getting-started)
