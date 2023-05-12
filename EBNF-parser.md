@@ -12,8 +12,6 @@ you can use EBNF notation :
  - '*' to repeat 0 or more the same terminal or non terminal
  - '+' to repeat once or more the same terminal or non terminal
  
- 
- 
  for repeated elements values passed to ```[Production]``` methods are :
  * ```List<TOut>``` for a repeated non terminal
  * ```List<Token<TIn>>``` for a repeated terminal
@@ -28,17 +26,11 @@ you can use EBNF notation :
         }
 ```
 
+See [EBNFJsonParser.cs](https://github.com/b3b00/csly/blob/master/jsonparser/EBNFJSONParser.cs) for a complete EBNF json parser.   
 
-  
- See [EBNFJsonParser.cs](https://github.com/b3b00/csly/blob/master/jsonparser/EBNFJSONParser.cs) for a complete EBNF json parser.   
+### option modifier
 
-
-
-
-
- ### option modifier
-
- the '?' modifier allow optional token or non-erminal.
+ the '?' modifier allow optional token or non-terminal.
   * for tokens the ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
   * for nonterminal the visitor method get an ```ValueOption<TOut>``` instead of TOut. Then the parameter can be tested for emptyness with IsNone property. 
 
@@ -70,32 +62,26 @@ you can use EBNF notation :
         r.Append($")");
         return r.ToString();
     }
-
-
-
 ```
 
-
- ### groups / sub-rules
+### groups / sub-rules
 
 You can define groups (also known as sub-rules) in a production rule. A group is a sequence of terminals or non terminals. 
 Groups only accept following items : 
 
   * terminals : ```TERM```
-  * discared terminals : ```TERM[d]```
+  * discarded terminals : ```TERM[d]```
   * non terminals : ```nonterm```
   * choices : ```[ SOME | TERM |OR | OTHER ]``` (see [alternate choices](#alternate choice) )
 
 Modifiers are not allowed within a group (except discard on terminals).
 the matching method parameter for a group is a ```Group<TIn,TOut>```. A ```Group<TIn,TOut>``` is a list of ```Token<IN>``` or ```TOut```. Values in the Group are listed in the same order as their corresping clauses. ```Group<TIn,TOut>``` exposes method to ease access to values. 
 
-
 Groups can be "multiplied" using a modifier.  In this case the value returned is a ```List<Group<TIn,TOut>>```
 
 Groups can also be optional using the ```?``` operator. Then the returned value is a ```ValueOption<Group<IN,OUT>>```.
 
-
- ```c#
+```c#
         [Production("listElements: value (COMMA [d] value)* ")]
         public JSon listElements(JSon head, List<Group<JsonToken,JSon>> tail)
         {
@@ -135,6 +121,7 @@ Groups can also be optional using the ```?``` operator. Then the returned value 
 In some case you just don't want to write many production rules when those rules only differ with a single terminal or non terminal clause.
 For these case you can use the | operator.
 Alternate choices are grouped together between brackets [ ... ]. a pipe | separate each different choice :
+
 ```c#
 
 public class AlternateChoiceTestTerminal
@@ -293,6 +280,6 @@ public enum Lex
 
 ### under the hood, meta consideration on EBNF parsers ###
 
-The EBNF notation has been implemented in CSLY using the BNF notation. The EBNF parser builder is built using the BNF parser builder. Incidently the EBNF parser builder is a good and complete example for BNF parser : [RuleParser.cs](https://github.com/b3b00/csly/blob/master/sly/parser/generator/RuleParser.cs)
+The EBNF notation has been implemented in CSLY using the BNF notation. The EBNF parser builder is built using the BNF parser builder. Incidently the EBNF parser builder is a good and complete example for BNF parser : [RuleParser.cs](https://github.com/b3b00/csly/blob/master/sly/parser/generator/RuleParser.cs).
 
-the full grammar for an EBNF rule is [EBNF rules grammar](EBNF-rules-grammar)
+The full grammar for an EBNF rule is [EBNF rules grammar](EBNF-rules-grammar).
