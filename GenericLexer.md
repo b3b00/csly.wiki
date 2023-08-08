@@ -52,6 +52,7 @@ There is also short code attributes for each basic lexeme type :
  - `GenericToken.String`: ```[String(delimiterChar, escapeChar)]```
  - `GenericToken.Int`: ```[Int]```
  - `GenericToken.Double`: ```[Double]```
+ - `GenericToken.Date`: ```[Date]```
  - `GenericToken.KeyWord`: ```[Keyword(pattern)]```
  - `GenericToken.SugarToken`: ```[Sugar(pattern)]```
  - `GenericToken.UpTo`: `[UpTo(string pattern1, pattern2 .... patternn)]`
