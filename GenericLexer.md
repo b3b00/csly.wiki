@@ -30,8 +30,8 @@ The basic lexemes are :
  - `GenericToken.Double`: A float number (decimal separator can be specified. default decimal separator is dot '.').
  - `GenericToken.Date`: A date. Needs 2 parameters : 
      - format 
-          - either `DateFormat.YYYYMMDD` (default)
-          - or `DateFormat.DDMMYYYY` 
+          - either `DateFormat.YYYYMMDD` 
+          - or `DateFormat.DDMMYYYY` (default)
      - separator char used to separate year, month and day (defualt is '-') 
  - `GenericToken.KeyWord`: A keyword is an identifier with a special meaning (it comes with the same constraint as the `GenericToken.Identifier`. Here again performance comes at the price of less flexibility. This lexeme is configurable.
  - `GenericToken.SugarToken`: A general purpose lexeme with no special constraint except the use of a leading alpha char. This lexer is configurable.
