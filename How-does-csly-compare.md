@@ -9,7 +9,7 @@ ANTLR is the reference for parser generators. It can generate fast parsers for l
 Compared to csly:
 
 Pros:
- -  Powerful and capable: many features (token channels, island grammars) have no equivalent in csly. 
+ -  Powerful and capable: some features have no equivalent in csly. 
  -  It is fast, maybe the fastest!
  -  Grammar is clearly decoupled and readable.
 
