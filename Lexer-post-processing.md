@@ -10,7 +10,7 @@ A basic example could be an expression parser for which  we would like to be abl
 
 There is 2 ways to do so :
 
-* tweak the parser but you will have hard managing associativity and precedence.
+* tweak the parser but you will have hard time managing associativity and precedence.
 
 * insert implicit `*` tokens just after the lexing phase so the token stream will look `INT(2) TIMES IDENTIFIER(x)` instead of `INT(2) IDENTIFIER(x)` and the parser will not have to manage the missing `TIMES` token
 
