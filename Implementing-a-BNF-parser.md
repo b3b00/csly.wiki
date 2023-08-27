@@ -147,11 +147,13 @@ else {
         Console.WriteLine($"{error.Code} : {error.Message}");
     }    
 }
-
+```
 
 
 then calling 
-```C#parser.Parse("some source code")``` 
+```C#
+parser.Parse("some source code")
+``` 
 will return the evaluation of the syntax tree.
 the parser returns a ParseResult instance containing the evaluation value or a list of errors.
 
