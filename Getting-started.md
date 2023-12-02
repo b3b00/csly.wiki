@@ -35,7 +35,7 @@ public enum ExpressionToken {
     [Lexeme("\\+")] 
     PLUS = 2,
 
-    [Lexeme("[ \\t]+",isSkippable:true)] // the lexeme is marked isSkippable : it will not be sent to the parser and simply discarded.
+    [Lexeme("[ \\t]+", isSkippable:true)] // the lexeme is marked isSkippable : it will not be sent to the parser and simply discarded.
     WS = 3 
 
 }
@@ -134,7 +134,7 @@ public class SomeTest {
         }
         else
         {
-            if (r.Errors !=null && r.Errors.Any())
+            if (r.Errors != null && r.Errors.Any())
             {
                 // display errors
                 r.Errors.ForEach(error => Console.WriteLine(error.ErrorMessage));
