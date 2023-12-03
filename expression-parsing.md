@@ -94,7 +94,7 @@ public class SimpleExpressionParser
         }
 
         [Prefix((int)ExpressionToken.MINUS, Associativity.Right, 100)]
-        public  int unaryExpression(Token<ExpressionToken> operation, int value)
+        public int unaryExpression(Token<ExpressionToken> operation, int value)
         {
             return -value;
         }
