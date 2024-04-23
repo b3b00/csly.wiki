@@ -54,12 +54,12 @@ here are the results of some benchmarking with both optimizations. It clearly sh
 
 ## indented while 
 
-| Method        | UseMemoization | BroadenTokenWindow | Mean     | Error    | StdDev   | Gen0    | Allocated |
-|-------------- |-------- |-------- |---------:|---------:|---------:|--------:|----------:|
-| **TestBackTrack** | **False**   | **False**   | **58.32 μs** | **1.388 μs** | **4.005 μs** | **22.0947** |  **90.73 KB** |
-| **TestBackTrack** | **False**   | **True**    | **57.69 μs** | **1.174 μs** | **3.313 μs** | **22.1558** |  **90.63 KB** |
-| **TestBackTrack** | **True**    | **False**   | **56.08 μs** | **1.403 μs** | **4.092 μs** | **22.0947** |  **90.73 KB** |
-| **TestBackTrack** | **True**    | **True**    | **70.44 μs** | **3.085 μs** | **8.951 μs** | **22.1558** |  **90.63 KB** |
+| Method    | Memoize | Broaden | Mean     | Error     | StdDev    | Median   | Gen0     | Gen1     | Gen2     | Allocated |
+|---------- |-------- |-------- |---------:|----------:|----------:|---------:|---------:|---------:|---------:|----------:|
+| **TestWhile** | **False**   | **False**   | **2.864 ms** | **0.1012 ms** | **0.2788 ms** | **2.780 ms** | **964.8438** | **304.6875** |        **-** |    **4.2 MB** |
+| **TestWhile** | **False**   | **True**    | **2.963 ms** | **0.1412 ms** | **0.3816 ms** | **2.883 ms** | **949.2188** | **304.6875** |        **-** |   **4.24 MB** |
+| **TestWhile** | **True**    | **False**   | **7.963 ms** | **0.2302 ms** | **0.6677 ms** | **7.777 ms** | **921.8750** | **453.1250** | **218.7500** |   **5.62 MB** |
+| **TestWhile** | **True**    | **True**    | **9.692 ms** | **0.7434 ms** | **2.1330 ms** | **9.460 ms** | **937.5000** | **421.8750** | **203.1250** |   **5.65 MB** |
 
 ## parser from [#414](https://github.com/b3b00/csly/issues/414)
 
