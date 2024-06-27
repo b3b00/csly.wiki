@@ -157,7 +157,7 @@ Next steps:
     *  [regex base lexer](RegexLexer) : slow but fully customizable
     *  [generic lexer](GenericLexer) : fast and matches almost every lexing use case
   * parsers:
-    * [BNF notation](parsing-principles-and-BNF-Parsers)
+    * [BNF notation](implementing-a-BNF-parser)
     * [EBNF notation](EBNF-parser)  
     * [expression parsing tools](expression-parsing)
     
