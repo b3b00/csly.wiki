@@ -54,7 +54,7 @@ There is also short code attributes for each basic lexeme type :
  - `GenericToken.Double`: ```[Double]```
  - `GenericToken.Date`: ```[Date]```
  - `GenericToken.KeyWord`: ```[Keyword(pattern)]```
- - `GenericToken.SugarToken`: ```[Sugar(pattern)]```
+ - `GenericToken.SugarToken`: ```[Sugar(pattern)]```. ⚠️ a sugar token can not start like a valid identifier (that is letter or `_` or `-`)
  - `GenericToken.UpTo`: `[UpTo(string pattern1, pattern2 .... patternn)]`
 
 
