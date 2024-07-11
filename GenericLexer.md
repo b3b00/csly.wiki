@@ -25,16 +25,17 @@ The basic lexemes are :
 	- `IdentifierType.AlphaNum`: Starting with an alpha char and then alpha or numeric char.
 	- `IdentifierType.AlphaNumDash`: Starting with an alpha or '\_' (underscore) char and then alphanumeric or '-'(minus) or '\_' (underscore) char.
 	- `IdentifierType.Custom`: Accepts two parameters; the _starting_ character pattern and the _rest_ character pattern. The pattern string contains '_c_' (allowed char) and '_l-u_' (allowed char range). If '-' (dash) should be an allowed char, it should be the first character in the pattern. An example that duplicates `IdentifierType.AlphaNumDash` is `[Lexeme(GenericToken.Identifier, IdentifierType.Custom, "_A-Za-z", "-_0-9A-Za-z")]`. _(From version 2.4.0.6)_
- - `GenericToken.String`: A classical string delimited by double quotes ". See below for more details.
+- `GenericToken.String`: A classical string delimited by double quotes ". See below for more details.
  - `GenericToken.Int`: An int (i.e. a serie of one or more digit).
  - `GenericToken.Double`: A float number (decimal separator can be specified. default decimal separator is dot '.').
+ - `GenericToken.Hexa` : an hexadecimal number. Hexa numbers are denoted with a prefix that can be configured (example : "0x"). ⚠️ Beware that badly choosing the prefix can make an hexa decimal number match the identifier lexeme (id used), default prefix is `0x`. 
  - `GenericToken.Date`: A date. Needs 2 parameters : 
      - format 
           - either `DateFormat.YYYYMMDD` 
           - or `DateFormat.DDMMYYYY` (default)
      - separator char used to separate year, month and day (defualt is '-') 
  - `GenericToken.KeyWord`: A keyword is an identifier with a special meaning (it comes with the same constraint as the `GenericToken.Identifier`. Here again performance comes at the price of less flexibility. This lexeme is configurable.
- - `GenericToken.SugarToken`: A general purpose lexeme with no special constraint except the use of a leading alpha char. This lexer is configurable.
+ - `GenericToken.SugarToken`: A general purpose lexeme with no special constraint except the use of a leading alpha char. This lexeme is configurable.
  - `GenericToken.UpTo` : Match all until some patterns are found. For instance `Lexeme(GenericToken.UpTo,"<","{")` will match all characters until `<` or `{`.
  
  To build a generic lexer Lexeme attribute we have 2 different constructors:
@@ -52,6 +53,7 @@ There is also short code attributes for each basic lexeme type :
  - `GenericToken.String`: ```[String(delimiterChar, escapeChar)]```
  - `GenericToken.Int`: ```[Int]```
  - `GenericToken.Double`: ```[Double]```
+ - `GenericToken.Hexa`: ```[Hexa]```
  - `GenericToken.Date`: ```[Date]```
  - `GenericToken.KeyWord`: ```[Keyword(pattern)]```
  - `GenericToken.SugarToken`: ```[Sugar(pattern)]```. ⚠️ a sugar token can not start like a valid identifier (that is letter or `_` or `-`)
