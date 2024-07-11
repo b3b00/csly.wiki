@@ -28,7 +28,7 @@ The basic lexemes are :
 - `GenericToken.String`: A classical string delimited by double quotes ". See below for more details.
  - `GenericToken.Int`: An int (i.e. a serie of one or more digit).
  - `GenericToken.Double`: A float number (decimal separator can be specified. default decimal separator is dot '.').
- - `GenericToken.Hexa` : an hexadecimal number. Hexa numbers are denoted with a prefix that can be configured (example : "0x"). ⚠️ Beware that badly choosing the prefix can make an hexa decimal number match the identifier lexeme (id used), default prefix is `0x`. 
+ - `GenericToken.Hexa` : an hexadecimal number. Hexa numbers are denoted with a prefix that can be configured (example : "0x"). ⚠️ Beware that badly choosing the prefix can make an hexa decimal number match the identifier lexeme (idf used) leading to conflicts and lexing errors, default prefix is `0x`. 
  - `GenericToken.Date`: A date. Needs 2 parameters : 
      - format 
           - either `DateFormat.YYYYMMDD` 
