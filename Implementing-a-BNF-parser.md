@@ -28,7 +28,7 @@ Each method takes as many parameters as rule clauses. Each parameter can be type
 
 ### Example: Revisiting the mathematical expression evaluator ###
 
-In this section, we continue working on our expression parser from the [Getting started](getting-started) section. We'd like to add parentheses and the subtraction operation to our expression parser. For simplicity, in this example we'll continue using whole numbers. We'll make modifications to our expression parser as follows. For a complete working demo, see the [expression parser sample](https://github.com/b3b00/csly/blob/dev/samples/expressionParser/ExpressionParser.cs) in the repo. Replace your expression parser and token enum with the following code:
+In this section, we continue working on our expression parser from the [Getting started](getting-started) section. We'd like to add parentheses and the subtraction operation to our expression parser. For simplicity, in this example we'll continue using whole numbers. We'll make modifications to our expression parser as follows. For a complete working demo, see the [expression parser sample](https://github.com/b3b00/csly/blob/dev/src/samples/expressionParser/ExpressionParser.cs) in the repo. Replace your expression parser and token enum with the following code:
 
 ```c#
 public enum ExpressionToken
