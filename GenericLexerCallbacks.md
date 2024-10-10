@@ -5,19 +5,6 @@ For example [Prolog](https://fr.wikipedia.org/wiki/Prolog) discriminates variabl
 GenericLexer does not allow many pattern for identifier, so we can hook the lexer result before it get send to the parser and subtype tokens as wanted.
 
 
-
-```c#
-
-public enum Extensions {
-	[Lexeme(GenericToken.Extension)] 
-	DATE,
-
-	[Lexeme(GenericToken.Double)] 
-	DOUBLE,
-}
-
-``` 
-
 #### Defining callbacks ####
 
 All callbacks are static method of a single  class. Callbacks are methods taking a ```Token<IN>``` as parameter and returning a ```Token<IN>```.
