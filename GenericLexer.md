@@ -66,6 +66,8 @@ Strings lexeme definitions take 2 parameters :
   * a string delimiter char. Default is " (double quote)
   * an escape delimiter char to allow the use of the delimiter char inside a string. Default is \ (backslash). Use of the same char for delimiter and escape char is allowed.
 
+Important note : when tokenizing, only string delimiters are escaped, escape sequences such as `\n` are not interpreted as they can mean different depending on the context. For example `hello \n \"world\"` will return a token value `hello \n "world"` with no lin feed.
+
   *examples*
 ```c#
     // matches 'hello \' world' => 'hello ' world'
@@ -78,6 +80,7 @@ or
   [Lexeme(GenericToken.String,"'","'")]
   STRING
 ``` 
+
 
 *Many string patterns*
 
