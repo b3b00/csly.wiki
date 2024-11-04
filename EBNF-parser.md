@@ -195,9 +195,12 @@ This tokens are surrounded by simple quote ```'```.
 
 Still an enum lexer must be defined for compatibility reasons.
 
-Explicit tokens must be : 
+Explicit tokens must be :
    - either keyword token (in this case the identifier pattern of the lexer is used (default to alpha))
    - or a sugar token
+
+⚠️ Explicit tokens are implicitly on `Default` [Generic lexer mode](GenericLexerModes.md). They can not be used in another mode.
+
 
 A really simple parser demonstrating the use of explicit tokens : 
 
