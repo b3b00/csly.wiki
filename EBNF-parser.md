@@ -187,9 +187,9 @@ Here is an exemple for a C block statement:
 ### explicit tokens 
 
 Sometimes it is easier to define lexemes directly in production rules instead of having to define a lexer.
->####  ⚠️ __Warning !__  this feature only works when used with a [Generic Lexer](GenericLexer.md). 
+>####  ⚠️ __Warning !__  this feature only works when used with a [Generic Lexer](https://github.com/b3b00/csly/wiki/GenericLexer). 
 
-[Regex Lexer](RegexLexer.md) is not supported.
+[Regex Lexer](https://github.com/b3b00/csly/wiki/RegexLexer) is not supported.
 The EBNF syntax allows to explicitely define a token inside a production rule. 
 This tokens are surrounded by simple quote ```'```.
 
@@ -199,7 +199,7 @@ Explicit tokens must be :
    - either keyword token (in this case the identifier pattern of the lexer is used (default to alpha))
    - or a sugar token
 
-⚠️ Explicit tokens are implicitly on `Default` [Generic lexer mode](GenericLexerModes.md). They can not be used in another mode.
+⚠️ Explicit tokens are implicitly on `Default` [Generic lexer mode](https://github.com/b3b00/csly/wiki/GenericLexerModes). They can not be used in another mode.
 
 
 A really simple parser demonstrating the use of explicit tokens : 

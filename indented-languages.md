@@ -10,7 +10,7 @@ With CSLY indentations are always relative. if at some point of the parsed sourc
 It introduces 2 special tokens INDENT and UINDENT to denote respectively indentation and unindentation.
 These tokens can then be used to surround blocks of code.
 
-Indentation is only supported by the [generic lexer](GenericLexer.md)
+Indentation is only supported by the [generic lexer](https://github.com/b3b00/csly/wiki/GenericLexer)
 
 ### Configuration ###
 
