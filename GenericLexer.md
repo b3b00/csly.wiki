@@ -84,7 +84,7 @@ or
 
 *Many string patterns*
 
-Many string patterns are allowes in the same lexer.
+Many string patterns are allowed in the same lexer.
 For instance you should want to match double quote delimited string as well as single quote delimiter string.
 For this you can simply apply many lexeme attribute with to the same enum value : 
 
