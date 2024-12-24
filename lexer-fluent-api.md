@@ -122,6 +122,5 @@ $ money content €
     }
 
 }
-}
 ```
 
