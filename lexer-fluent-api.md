@@ -102,6 +102,8 @@ public class FluentLexerTest
         var lexerBuilder = FluentLexerBuilder<MyToken>.NewBuilder();
 
         BuildResult<ILexer<MyToken>> lexerResult = lexerBuilder.AlphaId(MyToken.ID)
+            .IgnoreEol(true)   // ignore end of lines
+            .IgnoreWhiteSpace(true) // ignore white spaces
             .Int(MyToken.INT)
             .SingleLineComment(MyToken.COMMENT, "#").OnChannel(Channels.Main) // brings back comment on main channel
             .Sugar(MyToken.DOLLAR,"$").PushToMode("money") // $ opens mode money
