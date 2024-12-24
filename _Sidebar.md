@@ -20,5 +20,8 @@
     * [Generic lexer modes](GenericLexerModes)
    * [Lexer post processing](Lexer-post-processing)
 * [Expressions parsing](expression-parsing) 
+* [Fluent API](fluent-api) 
+  * [Lexer fluent API](lexer-fluent-api)
+  * [Parser fluent API](parser-fluent-api)
 * [Full examples. Show me the code !](examples)
 * [How does it compare ?](How-does-csly-compare)
