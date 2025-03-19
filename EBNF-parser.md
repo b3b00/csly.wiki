@@ -9,8 +9,9 @@ An EBNF parser is an extension of a BNF parser. So for better understanding plea
 
 ### repeater modifiers
 you can use EBNF notation :
- - '*' to repeat 0 or more the same terminal or non terminal
- - '+' to repeat once or more the same terminal or non terminal
+ - '*' to repeat 0 or more the same terminal, non terminal, choice or group
+ - '+' to repeat once or more the same terminal, non terminal , choice or group
+ - {n-m} : to repeat n to m times the same terminal, non terminal , choice or group
  
  for repeated elements values passed to ```[Production]``` methods are :
  * ```List<TOut>``` for a repeated non terminal
