@@ -9,9 +9,10 @@ An EBNF parser is an extension of a BNF parser. So for better understanding plea
 
 ### repeater modifiers
 you can use EBNF notation :
- - '*' to repeat 0 or more the same terminal, non terminal, choice or group
- - '+' to repeat once or more the same terminal, non terminal , choice or group
- - {n-m} : to repeat n to m times the same terminal, non terminal , choice or group
+ - `*` to repeat 0 or more the same terminal, non terminal, choice or group
+ - `+` to repeat once or more the same terminal, non terminal , choice or group
+ - `{n}` : to repeat n times the same terminal, non terminal , choice or group
+ - `{n-m}` : to repeat n (included) to m (included) times the same terminal, non terminal , choice or group
  
  for repeated elements values passed to ```[Production]``` methods are :
  * ```List<TOut>``` for a repeated non terminal
@@ -31,7 +32,7 @@ See [EBNFJsonParser.cs](https://github.com/b3b00/csly/blob/master/jsonparser/EBN
 
 ### option modifier
 
- the '?' modifier allow optional token or non-terminal.
+ the `?` modifier allow optional token or non-terminal.
   * for tokens the ```Token<TIn>``` parameter has a ```IsEmpty``` property set to ```true``` when the matching token is absent.
   * for nonterminal the visitor method get an ```ValueOption<TOut>``` instead of TOut. Then the parameter can be tested for emptyness with IsNone property. 
 
@@ -121,7 +122,7 @@ Groups can also be optional using the ```?``` operator. Then the returned value 
 
 In some case you just don't want to write many production rules when those rules only differ with a single terminal or non terminal clause.
 For these case you can use the | operator.
-Alternate choices are grouped together between brackets [ ... ]. a pipe | separate each different choice :
+Alternate choices are grouped together between brackets ```[ ... ]```. a pipe `|` separate each different choice :
 
 ```c#
 
@@ -137,7 +138,7 @@ public class AlternateChoiceTestTerminal
 
 >#### ⚠️  __Warning !__ a choice group can only contain terminal or non-terminal and they can not be mixed.
 
-? + and * modifiers are allowed :
+`?`, `+`, `*` ,  ``{x}` and `{x-y}` modifiers are allowed :
 
 ```c#
 
