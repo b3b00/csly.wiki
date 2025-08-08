@@ -8,7 +8,7 @@ where tokens are
  - B : `'b'`
  - C : `'c'`
 
-This grammar only recognize the sentence `a b c`
+This grammar only recognizes the sentence `a b c`
 
 Error messages try to be as meaningful and readable as possible.
 
