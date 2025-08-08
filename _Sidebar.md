@@ -2,6 +2,7 @@
 
 * [Home](home)
 * [Getting started](getting-started)
+* [Error messages](error-messages)
 * Parsers :    
   * [Defining your parser](defining-your-parser)
   * [Implementing a BNF Parser](implementing-a-BNF-parser)
