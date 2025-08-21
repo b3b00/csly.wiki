@@ -70,7 +70,7 @@ Sometimes more context on the error localisation is needed (think of CLI tools).
 For these case we have the `ParseError.ContextualErrorMessage` property that display the exact point of the error.
 For the same parse error as above these messages are : 
   - lexical error :
-  ```
+```
 Lexical Error, line 0, column 2 : Unrecognized symbol ',' (44)
   |
 0 |a , c b
