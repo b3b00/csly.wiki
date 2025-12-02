@@ -158,7 +158,7 @@ This scheme can be reproduced with as many precedence level as needed.
 nevertheless CSLY can handle left associativity as explained below
 
 ### about left associativity
-As stated above LL grammar (the ones handled by CSLY) cannot managed left associative operator. Hence for a naive expression parser 1 - 2 - 3  will be understood as 1 - (2 - 3) = 0 and not (1 - 2) - 3 = -4 as expected.
+As stated above LL grammar (the ones handled by CSLY) cannot managed left associative operator. Hence for a naive expression parser 1 - 2 - 3  will be understood as 1 - (2 - 3) = 1 - -1 = 2 and not (1 - 2) - 3 = -1 -3 = -4 as expected.
 
 To cope with this CSLY acts like this : 
  1. produce a syntaxic tree (right associative)
